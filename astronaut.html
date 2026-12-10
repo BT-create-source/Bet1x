@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Astronaut â€” bet1x</title>
+  <title>Astronaut — bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
-  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
+  <script src="assets/js/demo-api.js?v=20261210-demo2"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -418,7 +418,7 @@
           <h1>Astro<span>naut</span></h1>
         </div>
         <div class="as-top-actions">
-          <span class="as-balance" id="asBalance">â‚¹0.00</span>
+          <span class="as-balance" id="asBalance">₹0.00</span>
           <button type="button" class="as-pill-btn" id="asHowBtn">How to play</button>
         </div>
       </div>
@@ -452,12 +452,12 @@
 
   <div class="as-modal" id="asModal" role="dialog" aria-modal="true" aria-labelledby="asModalTitle">
     <div class="as-modal-card">
-      <button type="button" class="as-modal-close" id="asModalClose" aria-label="Close">Ã—</button>
+      <button type="button" class="as-modal-close" id="asModalClose" aria-label="Close">×</button>
       <h2 id="asModalTitle">How to play Astronaut</h2>
       <ol>
         <li>Place a bet during the countdown. You can play two bets per round, one on each panel.</li>
         <li>The astronaut launches and the multiplier climbs from 1.00x.</li>
-        <li>Press <b>CASH OUT</b> before the astronaut is lost in space to win your bet Ã— the multiplier.</li>
+        <li>Press <b>CASH OUT</b> before the astronaut is lost in space to win your bet × the multiplier.</li>
         <li>If the astronaut is lost before you cash out, that bet is lost.</li>
         <li>Bet during a flight to queue it for the next round. A bet can be cancelled until the countdown ends.</li>
       </ol>
@@ -469,8 +469,8 @@
       <h3>Provably fair</h3>
       <p style="margin:0 0 8px;">Every round's crash point is fixed before the countdown, from a secret seed whose SHA-256 hash is shown during the
         countdown. The seed is revealed after the crash, and the crash point is
-        <code>floor(100 Ã— RTP Ã· (1 âˆ’ u)) Ã· 100</code>, where <code>u</code> is the first 13 hex digits of
-        <code>HMAC-SHA256(seed, "astronaut:" + round)</code> Ã· 16Â¹Â³. Click any multiplier in the history strip to check that round.</p>
+        <code>floor(100 × RTP ÷ (1 − u)) ÷ 100</code>, where <code>u</code> is the first 13 hex digits of
+        <code>HMAC-SHA256(seed, "astronaut:" + round)</code> ÷ 16¹³. Click any multiplier in the history strip to check that round.</p>
       <div class="as-verify" id="asVerify">Click a past multiplier above the sky to verify it.</div>
     </div>
   </div>
@@ -479,7 +479,7 @@
   (function () {
     'use strict';
     const $ = (id) => document.getElementById(id);
-    const fmt = (n) => 'â‚¹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmt = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmtX = (m) => Number(m).toFixed(2) + 'x';
     const sfx = (n) => { try { if (window.SoundFX) SoundFX.play(n); } catch (e) {} };
 
@@ -641,7 +641,7 @@
       P.btn.className = 'as-btn cash';
       // Frozen at the moment of the press: the value no longer climbs while the server confirms.
       const pb = myBet(P.p), m = currentMult();
-      P.btn.innerHTML = '<span class="l1">Cashing outâ€¦</span><span class="l2">' + (pb ? fmt(Math.round(pb.amount * m * 100) / 100) : fmtX(m)) + '</span>';
+      P.btn.innerHTML = '<span class="l1">Cashing out…</span><span class="l2">' + (pb ? fmt(Math.round(pb.amount * m * 100) / 100) : fmtX(m)) + '</span>';
       P.btnHtml = null;
       try {
         const data = await api('cashout', { panel: P.p });
@@ -666,7 +666,7 @@
         el.innerHTML =
           '<div class="as-tabs"><div><button type="button" class="as-tab active" data-t="bet">Bet</button><button type="button" class="as-tab" data-t="auto">Auto</button></div></div>' +
           '<div class="as-pbody">' +
-            '<div><div class="as-amount"><button type="button" data-a="-">âˆ’</button><input type="text" inputmode="decimal" value="' + P.amount + '" aria-label="Bet amount, panel ' + P.p + '"><button type="button" data-a="+">+</button></div>' +
+            '<div><div class="as-amount"><button type="button" data-a="-">−</button><input type="text" inputmode="decimal" value="' + P.amount + '" aria-label="Bet amount, panel ' + P.p + '"><button type="button" data-a="+">+</button></div>' +
             '<div class="as-chips">' + [10, 50, 100, 500].map((v) => '<button type="button" class="as-chip" data-v="' + v + '">' + v + '</button>').join('') + '</div></div>' +
             '<button type="button" class="as-btn bet"></button>' +
           '</div>' +
@@ -731,7 +731,7 @@
         P.btn.className = 'as-btn ' + cls + (done ? ' done' : '');
         // Rebuild the button only when its wording changes: replacing it under the player's finger made
         // the browser drop clicks (felt like a laggy Cash Out). The live amount is updated in place.
-        if (P.sending && pending && S.phase === 'flying') return;          // 'Cashing outâ€¦' stays until confirmed
+        if (P.sending && pending && S.phase === 'flying') return;          // 'Cashing out…' stays until confirmed
         const label = cls + '|' + l0 + '|' + l1 + '|' + (cls === 'cash' ? '' : l2);
         if (P.btnHtml !== label) {
           P.btn.innerHTML = (l0 ? '<span class="l0">' + l0 + '</span>' : '') + '<span class="l1">' + l1 + '</span><span class="l2">' + l2 + '</span>';
@@ -757,7 +757,7 @@
         pill.type = 'button';
         pill.className = 'as-hpill ' + (h.crash < 2 ? 'lo' : h.crash < 10 ? 'mid' : 'hi') + (animate && i === 0 ? ' new' : '');
         pill.textContent = fmtX(h.crash);
-        pill.title = 'Round #' + h.round_id + ' â€” click to verify';
+        pill.title = 'Round #' + h.round_id + ' — click to verify';
         pill.onclick = () => { openModal(); verifyRound(h); };
         box.appendChild(pill);
       });
@@ -774,12 +774,12 @@
     }
     function rowHtml(player, amount, status, mult, payout, me) {
       return '<div class="as-row ' + status + (me ? ' me' : '') + '"><span>' + escapeHtml(player) + '</span><span>' + fmt(amount) + '</span>' +
-             '<span class="x">' + (mult ? fmtX(mult) : 'â€“') + '</span><span class="w">' + (status === 'won' ? fmt(payout) : 'â€“') + '</span></div>';
+             '<span class="x">' + (mult ? fmtX(mult) : '–') + '</span><span class="w">' + (status === 'won' ? fmt(payout) : '–') + '</span></div>';
     }
     async function loadSideTab() {
       const list = $('asList'), sum = $('asSideSum');
       if (sideTab === 'all') { renderSide(); return; }
-      list.innerHTML = '<div class="as-empty">Loadingâ€¦</div>'; sum.innerHTML = '';
+      list.innerHTML = '<div class="as-empty">Loading…</div>'; sum.innerHTML = '';
       if (sideTab === 'mine') {
         if (!signedIn) { list.innerHTML = '<div class="as-empty">Sign in to see your bets.</div>'; return; }
         const d = await api('my-bets');
@@ -869,7 +869,7 @@
         const start = S.phase === 'flying' ? S.phase_start : S.phase_start + S.betting_ms;
         const t = Math.max(0, (serverNow() - start) / 1000);
         const pos = flightPos(t, mult);
-        // The whole curve from take-off, recomputed every frame, so it always starts at the origin â€”
+        // The whole curve from take-off, recomputed every frame, so it always starts at the origin —
         // even for a player who opened the page mid-flight (as Vimaan draws it).
         trail = [];
         const steps = Math.max(2, Math.min(90, Math.ceil(t * 6)));
@@ -911,7 +911,7 @@
         const left = Math.max(0, S.phase_start + S.betting_ms - serverNow());
         waitEl.classList.add('show');
         $('asBarFill').style.transform = 'scaleX(' + (left / S.betting_ms) + ')';
-        $('asWaitS').textContent = 'Launch in ' + (left / 1000).toFixed(1) + 's Â· round #' + S.round_id;
+        $('asWaitS').textContent = 'Launch in ' + (left / 1000).toFixed(1) + 's · round #' + S.round_id;
         multEl.className = 'as-mult'; multEl.textContent = '';
         subEl.className = 'as-sub'; subEl.textContent = '';
         const sec = Math.ceil(left / 1000);
@@ -933,7 +933,7 @@
     // ---- rules & fairness -----------------------------------------------------------------------
     function openModal() {
       $('asModal').classList.add('open'); sfx('modalOpen');
-      if (config) $('asRulesFoot').textContent = 'Return to player ' + (config.rtp * 100).toFixed(0) + '%. Bets â‚¹' + config.min_bet + 'â€“â‚¹' +
+      if (config) $('asRulesFoot').textContent = 'Return to player ' + (config.rtp * 100).toFixed(0) + '%. Bets ₹' + config.min_bet + '–₹' +
         config.max_bet.toLocaleString('en-IN') + '. Maximum multiplier ' + config.max_multiplier.toLocaleString('en-IN') +
         'x; maximum win per bet ' + fmt(config.max_win) + ' (cashed out automatically when reached).';
     }
@@ -946,7 +946,7 @@
     async function hex(buf) { return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join(''); }
     async function verifyRound(h) {
       const box = $('asVerify');
-      if (!window.crypto || !crypto.subtle) { box.textContent = 'Seed ' + h.server_seed + ' Â· hash ' + h.seed_hash; return; }
+      if (!window.crypto || !crypto.subtle) { box.textContent = 'Seed ' + h.server_seed + ' · hash ' + h.seed_hash; return; }
       const enc = new TextEncoder();
       const hashOk = (await hex(await crypto.subtle.digest('SHA-256', enc.encode(h.server_seed)))) === h.seed_hash;
       const key = await crypto.subtle.importKey('raw', enc.encode(h.server_seed), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -956,8 +956,8 @@
       crash = Math.max(1, Math.min(config.max_multiplier, 100, crash));
       const ok = Math.abs(crash - h.crash) < 0.005;
       box.innerHTML = 'Round #' + h.round_id + '<br>Seed: ' + escapeHtml(h.server_seed) + '<br>Hash: ' + escapeHtml(h.seed_hash) +
-        ' <span class="' + (hashOk ? 'ok' : 'bad') + '">' + (hashOk ? 'âœ“ matches' : 'âœ— mismatch') + '</span><br>Crash from the seed: ' +
-        crash.toFixed(2) + 'x <span class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'âœ“ matches ' + fmtX(h.crash) : 'âœ— round showed ' + fmtX(h.crash)) + '</span>' +
+        ' <span class="' + (hashOk ? 'ok' : 'bad') + '">' + (hashOk ? '✓ matches' : '✗ mismatch') + '</span><br>Crash from the seed: ' +
+        crash.toFixed(2) + 'x <span class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ matches ' + fmtX(h.crash) : '✗ round showed ' + fmtX(h.crash)) + '</span>' +
         '<br><span style="color:var(--text-dim)">(Computed at the current RTP of ' + (config.rtp * 100).toFixed(0) + '%.)</span>';
     }
 

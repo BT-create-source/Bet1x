@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Keno â€” bet1x</title>
+  <title>Keno — bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
   <link rel="stylesheet" href="assets/css/game-shell.css?v=20261014i">
   <link rel="stylesheet" href="assets/css/originals.css?v=20261110-amount-style">
@@ -28,9 +28,9 @@
     <div id="headerAuthArea"></div>
   </nav>
   <main class="og-wrap" id="og"></main>
-  <div class="footer">bet1x â€” play responsibly; 18+ only.</div>
+  <div class="footer">bet1x — play responsibly; 18+ only.</div>
 
-  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
+  <script src="assets/js/demo-api.js?v=20261210-demo2"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -55,7 +55,7 @@
     function paytable(h, show) {
       const t = (Orig.state.info && Orig.state.info.tables) ? Orig.state.info.tables[picks.length] : null;
       if (!t) { $('knPay').innerHTML = '<span style="min-width:auto;color:var(--text-dim)">Pick 1 to 10 numbers</span>'; return; }
-      $('knPay').innerHTML = t.map((m, i) => '<span class="' + (show && i === h ? 'on' : '') + '"><small>' + i + ' hit' + (i === 1 ? '' : 's') + '</small>' + (m > 0 ? Orig.fmtMult(m) : 'â€”') + '</span>').join('');
+      $('knPay').innerHTML = t.map((m, i) => '<span class="' + (show && i === h ? 'on' : '') + '"><small>' + i + ' hit' + (i === 1 ? '' : 's') + '</small>' + (m > 0 ? Orig.fmtMult(m) : '—') + '</span>').join('');
     }
     function toggle(n) {
       if (Orig.state.busy) return;
@@ -72,7 +72,7 @@
       controls: '<div class="og-field"><div class="og-lbl"><span>Your numbers</span><span id="knCount"></span></div>' +
         '<div class="og-row2"><button type="button" class="og-chipbtn" id="knAuto" data-og-lock>Auto pick</button><button type="button" class="og-chipbtn" id="knClear" data-og-lock>Clear</button></div></div>',
       stage: '<div class="kn-board" id="knBoard"></div><div class="kn-pay" id="knPay"></div>',
-      howto: (info, cfg) => 'Pick <b>1 to 10</b> numbers from 1â€“40, then draw. Ten numbers are drawn; the more of yours they hit, the more you win (see the pay table under the board â€” it changes with how many you pick). ' +
+      howto: (info, cfg) => 'Pick <b>1 to 10</b> numbers from 1–40, then draw. Ten numbers are drawn; the more of yours they hit, the more you win (see the pay table under the board — it changes with how many you pick). ' +
         'Every pay table returns <b>' + (cfg.rtp * 100).toFixed(0) + '%</b> on average.',
       collect: () => { if (!picks.length) throw new Error('Pick at least one number.'); return { picks: picks.slice().sort((a, b) => a - b) }; },
       resultText: (r) => '<b>' + r.result.hits.length + '/' + r.params.picks.length + '</b> hits',

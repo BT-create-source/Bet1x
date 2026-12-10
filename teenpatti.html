@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Teen Patti â€” bet1x</title>
-<meta name="description" content="Play Teen Patti live multiplayer â€” real-time 4-player rooms with server-synced circular table layout">
+<title>Teen Patti — bet1x</title>
+<meta name="description" content="Play Teen Patti live multiplayer — real-time 4-player rooms with server-synced circular table layout">
 <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
 <style>
   body {
@@ -280,7 +280,7 @@
     color: transparent;
   }
   .card-back::after {
-    content: "â™ ";
+    content: "♠";
     position: absolute;
     top: 50%;
     left: 50%;
@@ -451,7 +451,7 @@
     }
   }
 
-  /* Narrow phones (most current handsets are 360-412px logical width) â€” the 540px breakpoint
+  /* Narrow phones (most current handsets are 360-412px logical width) — the 540px breakpoint
      above still leaves 120px-wide cards close enough together that they touch/overlap on these,
      especially the two side seats. Scale everything down further rather than just repositioning. */
   @media (max-width: 400px) {
@@ -535,16 +535,16 @@
 
 <!-- LOBBY SCREEN -->
 <div id="tpLobby" class="tp-lobby">
-  <h1>â™  TEEN PATTI â™¦</h1>
-  <div class="subtitle">Real-Time 4-Player Multiplayer â€” Pick a room and join the action</div>
+  <h1>♠ TEEN PATTI ♦</h1>
+  <div class="subtitle">Real-Time 4-Player Multiplayer — Pick a room and join the action</div>
 
   <div class="tp-user-bar">
     <div style="display:flex; align-items:center; gap:10px;">
       <span style="font-size:12px; color:var(--text-dim);">Username:</span>
       <input type="text" id="tpUsername" placeholder="Enter username...">
     </div>
-    <div class="wallet-badge" id="tpWalletLobby">â‚¹0.00</div>
-    <a href="index.html" style="color:var(--text-dim); font-size:12px; text-decoration:underline;">â† Back to Home</a>
+    <div class="wallet-badge" id="tpWalletLobby">₹0.00</div>
+    <a href="index.html" style="color:var(--text-dim); font-size:12px; text-decoration:underline;">← Back to Home</a>
   </div>
 
   <div id="tpRoomsGrid" class="tp-rooms-grid"></div>
@@ -557,11 +557,11 @@
       <div class="room-title" id="tpGameRoomName">Room</div>
       <div class="game-info">
         <span id="tpGameRound">Round #1</span>
-        <span id="tpGameStake">Stake: â‚¹10</span>
-        <span id="tpGameWallet">Balance: â‚¹0</span>
+        <span id="tpGameStake">Stake: ₹10</span>
+        <span id="tpGameWallet">Balance: ₹0</span>
       </div>
     </div>
-    <button class="leave-btn" onclick="leaveRoom()">âœ• Leave Room</button>
+    <button class="leave-btn" onclick="leaveRoom()">✕ Leave Room</button>
   </div>
 
   <!-- Waiting State -->
@@ -575,8 +575,8 @@
     <div class="circular-table-wrapper">
       <div class="circular-felt">
         <div class="pot-badge-center">
-          <span class="pot-badge" id="potBadge">Pot: â‚¹0</span>
-          <div id="tablePotCoins" style="position: relative; width: 40px; height: 35px; margin-top: 5px; font-size: 28px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.45));">ðŸª™</div>
+          <span class="pot-badge" id="potBadge">Pot: ₹0</span>
+          <div id="tablePotCoins" style="position: relative; width: 40px; height: 35px; margin-top: 5px; font-size: 28px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.45));">🪙</div>
         </div>
       </div>
       <div class="players" id="playersArea"></div>
@@ -597,7 +597,7 @@
      initGameHistoryPanel() in assets/js/ui-common.js, called once that file has loaded. -->
 <div id="teenpatti-history" style="max-width:900px; margin:0 auto; padding:0 14px;"></div>
 
-<script src="assets/js/demo-api.js?v=20261210-demo"></script>
+<script src="assets/js/demo-api.js?v=20261210-demo2"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
 <script src="assets/js/password-eye.js?v=20261104b"></script>
 <script src="assets/js/sound-fx.js"></script>
@@ -611,7 +611,7 @@ let currentRoom = null;
 let pollInterval = null;
 // The seat itself lives entirely server-side and survives a refresh untouched; this is only the
 // CLIENT remembering which room to look at. Without it, `currentRoom` resets to null on every page
-// load (it's a plain JS variable) and DOMContentLoaded always falls through to the lobby â€” a
+// load (it's a plain JS variable) and DOMContentLoaded always falls through to the lobby — a
 // refresh mid-hand looked like the seat had been lost, even though the server still held it.
 const TP_CURRENT_ROOM_KEY = 'bet1x_tp_current_room';
 // No local isOfflineMode here on purpose: a page-scoped `let` of that name shadows the guarded
@@ -631,7 +631,7 @@ const offlineRoomsData = [
 ];
 
 const SUITS = ['S', 'C', 'H', 'D'];
-const SUIT_SYMBOLS = { S: 'â™ ', C: 'â™£', H: 'â™¥', D: 'â™¦' };
+const SUIT_SYMBOLS = { S: '♠', C: '♣', H: '♥', D: '♦' };
 const RANK_LABELS = { 2:'2', 3:'3', 4:'4', 5:'5', 6:'6', 7:'7', 8:'8', 9:'9', 10:'10', 11:'J', 12:'Q', 13:'K', 14:'A' };
 
 // === Teen Patti Hand Evaluator ===
@@ -705,7 +705,7 @@ async function loadLobby() {
     const wRes = await fetch(`api/wallet/balance?username=${encodeURIComponent(username)}`);
     const wData = await wRes.json();
     const balance = wData.balance !== undefined ? wData.balance : 0;
-    document.getElementById('tpWalletLobby').textContent = `â‚¹${balance.toFixed(2)}`;
+    document.getElementById('tpWalletLobby').textContent = `₹${balance.toFixed(2)}`;
     
     // Sync back to local storage wallet chips
     if (wData.balance !== undefined) {
@@ -746,7 +746,7 @@ function renderRooms(rooms) {
       btnDisabled = 'disabled style="background: rgba(168,85,247,0.15); color: #c084fc; cursor: not-allowed; border: 1px solid rgba(168,85,247,0.35); font-weight:700;"';
       cardOnclick = '';
     } else if (isFinished) {
-      btnText = 'ðŸ† ROUND ENDED';
+      btnText = '🏆 ROUND ENDED';
       btnDisabled = 'disabled style="background: rgba(201,160,84,0.2); color: #c9a054; cursor: not-allowed; border: 1px solid rgba(201,160,84,0.4); font-weight:700;"';
       cardOnclick = '';
     } else {
@@ -768,11 +768,11 @@ function renderRooms(rooms) {
     // Status badge
     let statusBadge;
     if (isFinished) {
-      statusBadge = '<div class="room-status" style="background:rgba(201,160,84,0.2); color:#c9a054; border:1px solid rgba(201,160,84,0.4); font-weight:700;">ðŸ† FINISHED</div>';
+      statusBadge = '<div class="room-status" style="background:rgba(201,160,84,0.2); color:#c9a054; border:1px solid rgba(201,160,84,0.4); font-weight:700;">🏆 FINISHED</div>';
     } else if (isPlaying || isFull) {
-      statusBadge = `<div class="room-status" style="background:rgba(168,85,247,0.2); color:#c084fc; border:1px solid rgba(168,85,247,0.4); font-weight:700;">ðŸŸ£ PLAYING (${r.player_count}/4)</div>`;
+      statusBadge = `<div class="room-status" style="background:rgba(168,85,247,0.2); color:#c084fc; border:1px solid rgba(168,85,247,0.4); font-weight:700;">🟣 PLAYING (${r.player_count}/4)</div>`;
     } else {
-      statusBadge = `<div class="room-status" style="background:rgba(16,185,129,0.2); color:#10b981; border:1px solid rgba(16,185,129,0.4); font-weight:700;">ðŸŸ¢ OPEN (${r.player_count}/4)</div>`;
+      statusBadge = `<div class="room-status" style="background:rgba(16,185,129,0.2); color:#10b981; border:1px solid rgba(16,185,129,0.4); font-weight:700;">🟢 OPEN (${r.player_count}/4)</div>`;
     }
 
     // Room name color
@@ -788,14 +788,14 @@ function renderRooms(rooms) {
         ${statusBadge}
         <div class="room-name" style="${nameColor}">${r.name}</div>
         <div class="room-meta">
-          <span>Boot: â‚¹${r.boot_amount}</span>
+          <span>Boot: ₹${r.boot_amount}</span>
           <span style="${playerCountColor}">${r.player_count}/4 Players</span>
         </div>
         <div class="room-meta">
           <span>Round #${r.round}</span>
-          ${r.pot > 0 ? `<span style="color:var(--green);">Pot: â‚¹${r.pot}</span>` : ''}
+          ${r.pot > 0 ? `<span style="color:var(--green);">Pot: ₹${r.pot}</span>` : ''}
         </div>
-        ${(isFinished && r.winner_name) ? `<div class="room-meta" style="margin-top:2px;"><span style="color:#c9a054; font-weight:700; font-size:11px;">ðŸ† Winner: ${r.winner_name}</span></div>` : ''}
+        ${(isFinished && r.winner_name) ? `<div class="room-meta" style="margin-top:2px;"><span style="color:#c9a054; font-weight:700; font-size:11px;">🏆 Winner: ${r.winner_name}</span></div>` : ''}
         <div class="room-players">${seatDots}</div>
         <button class="join-btn" ${btnDisabled}>${btnText}</button>
       </div>
@@ -833,7 +833,7 @@ async function joinRoom(roomId) {
 
 /**
  * Called once on page load, before the lobby is shown. If the player refreshed mid-hand, their
- * seat is still sitting there server-side â€” this checks for it and, if found, jumps straight to
+ * seat is still sitting there server-side — this checks for it and, if found, jumps straight to
  * the room view instead of defaulting to the lobby the way a fresh visit would.
  *
  * Returns true if a room was restored (caller should skip loadLobby()), false otherwise.
@@ -850,7 +850,7 @@ async function tryRestoreTeenPattiRoom() {
     const state = await res.json();
 
     // No such room any more, or the seat is gone (hand ended and the table reset, the presence
-    // sweep evicted an idle seat, etc.) â€” nothing to restore, so fall back to the lobby like normal.
+    // sweep evicted an idle seat, etc.) — nothing to restore, so fall back to the lobby like normal.
     if (state.error || state.my_seat === null || state.my_seat === undefined) {
       localStorage.removeItem(TP_CURRENT_ROOM_KEY);
       return false;
@@ -865,7 +865,7 @@ async function tryRestoreTeenPattiRoom() {
     pollInterval = setInterval(pollGameState, 2000);
     return true;
   } catch (e) {
-    // A network hiccup here shouldn't strand the player on a blank page â€” fall back to the lobby,
+    // A network hiccup here shouldn't strand the player on a blank page — fall back to the lobby,
     // exactly as a fresh visit would behave.
     return false;
   }
@@ -1019,8 +1019,8 @@ async function startOfflineRound() {
 
   offlineRoomState.log = [
     `Round #${offlineRoomState.round} started!`,
-    `Boot amount â‚¹${boot} placed in Pot.`,
-    `Total Pot is now â‚¹${offlineRoomState.pot}.`,
+    `Boot amount ₹${boot} placed in Pot.`,
+    `Total Pot is now ₹${offlineRoomState.pot}.`,
     `Your cards have been dealt (Blind). Click cards to see.`
   ];
 
@@ -1088,12 +1088,12 @@ function playOfflineBotTurn(bot) {
   if (action === 'chaal') {
     bot.balance -= stake;
     offlineRoomState.pot += stake;
-    offlineRoomState.log.push(`${bot.username} played Chaal (â‚¹${stake}).`);
+    offlineRoomState.log.push(`${bot.username} played Chaal (₹${stake}).`);
     nextOfflineTurn();
   } else if (action === 'show') {
     offlineRoomState.pot += stake;
     bot.balance -= stake;
-    offlineRoomState.log.push(`${bot.username} paid â‚¹${stake} for Show.`);
+    offlineRoomState.log.push(`${bot.username} paid ₹${stake} for Show.`);
     
     const active = offlineRoomState.seats.filter(s => !s.folded);
     const evaluation0 = evalHand(active[0].cards);
@@ -1123,7 +1123,7 @@ function endOfflineGame(winnerSeat) {
     if (typeof renderWalletChips === 'function') renderWalletChips();
   }
 
-  offlineRoomState.log.push(`ðŸ† ${winner.username} won the pot of â‚¹${offlineRoomState.pot}!`);
+  offlineRoomState.log.push(`🏆 ${winner.username} won the pot of ₹${offlineRoomState.pot}!`);
   renderGameState(offlineRoomState);
 
   setTimeout(() => {
@@ -1205,9 +1205,9 @@ function renderGameState(state) {
   // Header Info
   document.getElementById('tpGameRoomName').textContent = state.name;
   document.getElementById('tpGameRound').textContent = `Round #${state.round}`;
-  document.getElementById('tpGameStake').textContent = `Stake: â‚¹${state.current_stake}`;
+  document.getElementById('tpGameStake').textContent = `Stake: ₹${state.current_stake}`;
   const balance = state.wallet_balance !== undefined ? state.wallet_balance : 0;
-  document.getElementById('tpGameWallet').textContent = `Balance: â‚¹${balance.toFixed(2)}`;
+  document.getElementById('tpGameWallet').textContent = `Balance: ₹${balance.toFixed(2)}`;
 
   // Sync back to local storage wallet chips
   if (state.wallet_balance !== undefined) {
@@ -1215,9 +1215,9 @@ function renderGameState(state) {
     if (typeof renderWalletChips === 'function') renderWalletChips();
   }
 
-  // Edge-triggered sound cues for round transitions â€” waiting -> playing is the shuffle+deal,
+  // Edge-triggered sound cues for round transitions — waiting -> playing is the shuffle+deal,
   // and any transition into 'finished' is the showdown settling (once per player, personal
-  // win/lose â€” a big pot gets the fuller jackpot fanfare instead of a plain win chime).
+  // win/lose — a big pot gets the fuller jackpot fanfare instead of a plain win chime).
   if (state.status === 'playing' && tpLastRenderedStatus === 'waiting') {
     SoundFX.play('cardShuffle');
     setTimeout(() => SoundFX.play('cardDeal'), 380);
@@ -1243,7 +1243,7 @@ function renderGameState(state) {
 
   const waitingOccupiedCount = (state.seats || []).filter(s => s.username).length;
   if (state.status === 'waiting' && waitingOccupiedCount === 0) {
-    // Nobody at all in this room yet (bots included) â€” the generic "waiting" placeholder is
+    // Nobody at all in this room yet (bots included) — the generic "waiting" placeholder is
     // correct here; there is nothing to show at the table.
     waitingEl.style.display = 'block';
     tableEl.style.display = 'none';
@@ -1253,13 +1253,13 @@ function renderGameState(state) {
 
   // A 'waiting' room with 1-3 seats already occupied (bots and/or a real player) falls through to
   // the same seat rendering as 'playing'/'finished' below, so whoever is already seated is visibly
-  // sitting at the table instead of being hidden behind a generic spinner â€” the status message
+  // sitting at the table instead of being hidden behind a generic spinner — the status message
   // further down says "Waiting for the Nth player" instead of a turn/result line in this case.
   waitingEl.style.display = 'none';
   tableEl.style.display = 'block';
 
   // Pot Badge
-  document.getElementById('potBadge').textContent = `Pot: â‚¹${state.pot}`;
+  document.getElementById('potBadge').textContent = `Pot: ₹${state.pot}`;
 
   // Winner Popup Banner
   const existingWinnerBanner = document.getElementById('tpWinnerBanner');
@@ -1267,12 +1267,12 @@ function renderGameState(state) {
 
   if (state.status === 'finished' && state.winner_name) {
     const isMeWinner = state.winner_name.toLowerCase() === getUsername().toLowerCase();
-    const winnerTitle = isMeWinner ? 'ðŸŽ‰ YOU WON THE GAME!' : `ðŸ† WINNER: ${state.winner_name}`;
+    const winnerTitle = isMeWinner ? '🎉 YOU WON THE GAME!' : `🏆 WINNER: ${state.winner_name}`;
     const banner = document.createElement('div');
     banner.id = 'tpWinnerBanner';
     banner.style.cssText = 'position:absolute; top:40%; left:50%; transform:translate(-50%, -50%); z-index:100; background:linear-gradient(135deg, rgba(201,160,84,0.98), rgba(180,130,50,0.98)); color:#0f172a; padding:14px 28px; border-radius:12px; font-weight:800; font-size:17px; box-shadow:0 0 25px rgba(201,160,84,0.7); text-align:center; border:2px solid #fff; pointer-events:none;';
     const riggedLine = '';
-    banner.innerHTML = `${winnerTitle}<br><span style="font-size:13px; font-weight:700; color:#1e293b;">Won Pot of â‚¹${state.pot}!</span>${riggedLine}`;
+    banner.innerHTML = `${winnerTitle}<br><span style="font-size:13px; font-weight:700; color:#1e293b;">Won Pot of ₹${state.pot}!</span>${riggedLine}`;
     tableEl.appendChild(banner);
   }
 
@@ -1317,7 +1317,7 @@ function renderGameState(state) {
     }
     cardsHtml += '</div>';
 
-    // No seat is ever labeled as a bot to players â€” every occupant reads as a regular player.
+    // No seat is ever labeled as a bot to players — every occupant reads as a regular player.
     const badgeHtml = s.seen || (s.cards && s.cards[0] !== null) ? '<span class="player-badge-seen">Seen</span>' : '<span class="player-badge-blind">Blind</span>';
 
     let label = '';
@@ -1329,7 +1329,7 @@ function renderGameState(state) {
       label = (s.seen || (s.cards && s.cards[0] !== null) ? 'Playing' : 'Playing Blind');
     }
 
-    const timerHtml = isMyTurn && !s.folded ? `<div class="turn-timer">â± ${state.time_left}s</div>` : '';
+    const timerHtml = isMyTurn && !s.folded ? `<div class="turn-timer">⏱ ${state.time_left}s</div>` : '';
 
     return `
       <div class="${classes}" id="seat-offset-${relOffset}" style="${positionStyles[relOffset]}">
@@ -1348,21 +1348,21 @@ function renderGameState(state) {
   const statusMsg = document.getElementById('statusMsg');
 
   if (state.status === 'playing') {
-    statusMsg.innerHTML = `Turn: <strong style="color:var(--gold)">${turnName}</strong> â€” ${state.time_left}s remaining`;
+    statusMsg.innerHTML = `Turn: <strong style="color:var(--gold)">${turnName}</strong> — ${state.time_left}s remaining`;
   } else if (state.status === 'finished') {
     const isMeWinner = state.winner_name && state.winner_name.toLowerCase() === getUsername().toLowerCase();
     const rigNote = '';
     statusMsg.innerHTML = (isMeWinner
-      ? `<span style="color:var(--green)">ðŸ† YOU WON! â‚¹${state.pot} ðŸŽ‰</span>`
-      : `<span style="color:var(--green)">ðŸ† ${state.winner_name} WON! â‚¹${state.pot}</span>`) + rigNote;
+      ? `<span style="color:var(--green)">🏆 YOU WON! ₹${state.pot} 🎉</span>`
+      : `<span style="color:var(--green)">🏆 ${state.winner_name} WON! ₹${state.pot}</span>`) + rigNote;
   } else {
-    // 'waiting' with 1-3 seats already filled (see waitingOccupiedCount above) â€” tell the player
+    // 'waiting' with 1-3 seats already filled (see waitingOccupiedCount above) — tell the player
     // exactly how many more are needed rather than a generic message, since they can now see who
     // is already seated at the table.
     const seatedCount = state.seats.filter(s => s.username).length;
     const stillNeeded = 4 - seatedCount;
     statusMsg.textContent = stillNeeded > 0
-      ? `${seatedCount}/4 players â€” waiting for ${stillNeeded === 1 ? 'the 4th player' : stillNeeded + ' more players'} to join...`
+      ? `${seatedCount}/4 players — waiting for ${stillNeeded === 1 ? 'the 4th player' : stillNeeded + ' more players'} to join...`
       : 'Waiting for players...';
   }
 
@@ -1377,10 +1377,10 @@ function renderGameState(state) {
     controls.innerHTML = `<button class="btn btn-gold" disabled>Round Finished</button>`;
   } else if (myTurn && !amFolded) {
     const showBtn = activePlayers === 2
-      ? `<button class="btn btn-gold" onclick="doAction('show')">Show (â‚¹${state.current_stake})</button>`
+      ? `<button class="btn btn-gold" onclick="doAction('show')">Show (₹${state.current_stake})</button>`
       : '';
     controls.innerHTML = `
-      <button class="btn btn-primary" onclick="doAction('chaal')">Chaal (â‚¹${state.current_stake})</button>
+      <button class="btn btn-primary" onclick="doAction('chaal')">Chaal (₹${state.current_stake})</button>
       <button class="btn btn-ghost" style="color:var(--red); border-color:rgba(255,75,110,0.4)" onclick="doAction('fold')">Pack (Fold)</button>
       ${showBtn}
     `;
@@ -1438,7 +1438,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // A refresh mid-hand should show the same table the player was just looking at, not bounce them
-  // back to the lobby â€” their seat is still sitting there server-side.
+  // back to the lobby — their seat is still sitting there server-side.
   const restored = await tryRestoreTeenPattiRoom();
   if (!restored) loadLobby();
 

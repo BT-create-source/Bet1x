@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Slots â€” bet1x</title>
+  <title>Slots — bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
   <link rel="stylesheet" href="assets/css/game-shell.css?v=20261014i">
   <link rel="stylesheet" href="assets/css/originals.css?v=20261110-amount-style">
@@ -35,9 +35,9 @@
     <div id="headerAuthArea"></div>
   </nav>
   <main class="og-wrap" id="og"></main>
-  <div class="footer">bet1x â€” play responsibly; 18+ only.</div>
+  <div class="footer">bet1x — play responsibly; 18+ only.</div>
 
-  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
+  <script src="assets/js/demo-api.js?v=20261210-demo2"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -45,7 +45,7 @@
   <script>
   (function () {
     const $ = (id) => document.getElementById(id);
-    const SYM = { ten: '10', jack: 'J', queen: 'Q', king: 'K', gem: 'ðŸ’Ž', crown: 'ðŸ‘‘', seven: '7', wild: '<span class="sym-wild">WILD</span>', scatter: '<span class="sym-scatter">â­</span>' };
+    const SYM = { ten: '10', jack: 'J', queen: 'Q', king: 'K', gem: '💎', crown: '👑', seven: '7', wild: '<span class="sym-wild">WILD</span>', scatter: '<span class="sym-scatter">⭐</span>' };
     const KEYS = Object.keys(SYM);
     const symHTML = (s) => '<span class="sym-' + s + '">' + SYM[s] + '</span>';
     let grid = [['ten', 'king', 'jack'], ['gem', 'seven', 'queen'], ['crown', 'wild', 'ten'], ['jack', 'scatter', 'king'], ['queen', 'ten', 'gem']];
@@ -94,10 +94,10 @@
     }
 
     Orig.mount({
-      game: 'slots', title: 'Slots', sub: '5 reels Â· 10 lines Â· free spins', playLabel: 'Spin',
+      game: 'slots', title: 'Slots', sub: '5 reels · 10 lines · free spins', playLabel: 'Spin',
       stage: '<div class="sl-frame"><div class="sl-grid" id="slGrid"></div></div><div class="sl-info"><span class="sl-free" id="slFree"></span></div>',
       howto: (info, cfg) => 'Spin 5 reels across <b>10 paylines</b> (your bet is split evenly across them). 3, 4 or 5 matching symbols from the left on a line win; ' +
-        '<b>WILD</b> stands in for any symbol. <b>3 or more â­ anywhere</b> give <b>' + (info.free_spins || 5) + ' free spins</b> with every win <b>x' + (info.free_multiplier || 3) + '</b>. ' +
+        '<b>WILD</b> stands in for any symbol. <b>3 or more ⭐ anywhere</b> give <b>' + (info.free_spins || 5) + ' free spins</b> with every win <b>x' + (info.free_multiplier || 3) + '</b>. ' +
         'Returns <b>' + (cfg.rtp * 100).toFixed(0) + '%</b> on average. Pays below are multiples of your total bet for 3 / 4 / 5 of a kind:' + paytable(info),
       collect: () => ({}),
       resultText: (r) => (r.result.wins.length ? '<b>' + r.result.wins.length + ' line' + (r.result.wins.length > 1 ? 's' : '') + '</b>' : '<span style="color:var(--text-dim)">no line</span>') +
@@ -124,15 +124,15 @@
         }
         if (r.free_spins && r.free_spins.length) {
           $('slFree').classList.add('show');
-          Orig.banner(true, 'â­ FREE SPINS!', r.free_spins.length + ' spins, every win x3');
+          Orig.banner(true, '⭐ FREE SPINS!', r.free_spins.length + ' spins, every win x3');
           Orig.sound('bigWin');
           await Orig.sleep(1400);
           let tot = 0;
           for (let i = 0; i < r.free_spins.length; i++) {
             const f = r.free_spins[i];
-            $('slFree').textContent = 'Free spin ' + (i + 1) + ' / ' + r.free_spins.length + ' Â· won ' + Orig.money(tot);
+            $('slFree').textContent = 'Free spin ' + (i + 1) + ' / ' + r.free_spins.length + ' · won ' + Orig.money(tot);
             await spinTo(f.grid);
-            if (f.wins.length) { showWins(f.wins); tot += f.win; $('slFree').textContent = 'Free spin ' + (i + 1) + ' / ' + r.free_spins.length + ' Â· won ' + Orig.money(tot); await Orig.sleep(700); }
+            if (f.wins.length) { showWins(f.wins); tot += f.win; $('slFree').textContent = 'Free spin ' + (i + 1) + ' / ' + r.free_spins.length + ' · won ' + Orig.money(tot); await Orig.sleep(700); }
             await Orig.sleep(350);
           }
         }

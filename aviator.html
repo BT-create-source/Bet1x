@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aviator â€” bet1x</title>
+<title>Aviator — bet1x</title>
 <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
 <style>
-  /* Deliberately no flex/flex-direction on body here â€” every other page uses the plain block
+  /* Deliberately no flex/flex-direction on body here — every other page uses the plain block
      body from style.css, and turning this into a column flex container is what forced .container
      wider than the viewport on mobile: a non-shrinking descendant (the multiplier-history strip,
      the quick-bet grid) hit flexbox's default min-width:auto content floor and dragged every
@@ -89,8 +89,8 @@
     <div class="card live-bets-card">
       <div class="panel-title">
         <span>All Bets</span>
-        <!-- Placeholder only â€” replaced with the real count on load. Never ship a fabricated figure. -->
-        <span style="font-family: var(--font-mono); color: var(--green); font-size: 12px;" id="livePlayersCount">â€”</span>
+        <!-- Placeholder only — replaced with the real count on load. Never ship a fabricated figure. -->
+        <span style="font-family: var(--font-mono); color: var(--green); font-size: 12px;" id="livePlayersCount">—</span>
       </div>
       <div class="live-bets-list" id="liveBetsList">
         <!-- Live bets will be populated dynamically -->
@@ -103,7 +103,7 @@
       <div class="aviator-mult-history" id="multHistory">
         <!-- Populated dynamically -->
       </div>
-      <div class="aviator-round-label" id="topRoundLabel">Round: #â€”</div>
+      <div class="aviator-round-label" id="topRoundLabel">Round: #—</div>
       <!-- the player's balance on the flight area, beside the menu button (like Astronaut); kept live by ui-common.js -->
       <span class="av-balance" id="avBalance" data-wallet-chip hidden></span>
 
@@ -127,7 +127,7 @@
           <div class="console-body">
             <div class="console-left">
               <div class="input-stepper">
-                <button type="button" onclick="stepBet(1, -10)">âˆ’</button>
+                <button type="button" onclick="stepBet(1, -10)">−</button>
                 <input type="number" id="betAmount1" value="50" min="1" step="1">
                 <button type="button" onclick="stepBet(1, 10)">+</button>
               </div>
@@ -141,7 +141,7 @@
             <div class="console-right">
               <button class="big-bet-btn bet" id="actionBtn1" onclick="handleBtnClick(1)">
                 <span class="label">Place Bet</span>
-                <span class="sub-label">â‚¹50.00</span>
+                <span class="sub-label">₹50.00</span>
               </button>
             </div>
           </div>
@@ -164,7 +164,7 @@
           <div class="console-body">
             <div class="console-left">
               <div class="input-stepper">
-                <button type="button" onclick="stepBet(2, -10)">âˆ’</button>
+                <button type="button" onclick="stepBet(2, -10)">−</button>
                 <input type="number" id="betAmount2" value="100" min="1" step="1">
                 <button type="button" onclick="stepBet(2, 10)">+</button>
               </div>
@@ -178,7 +178,7 @@
             <div class="console-right">
               <button class="big-bet-btn bet" id="actionBtn2" onclick="handleBtnClick(2)">
                 <span class="label">Place Bet</span>
-                <span class="sub-label">â‚¹100.00</span>
+                <span class="sub-label">₹100.00</span>
               </button>
             </div>
           </div>
@@ -196,7 +196,7 @@
       <!-- Round reference shown for support lookups. -->
       <div class="provably-fair-bar">
         <span class="title">Round reference</span>
-        <span class="seed-hash" id="seedCommitment">â€”</span>
+        <span class="seed-hash" id="seedCommitment">—</span>
       </div>
     </div>
   </div>
@@ -207,10 +207,10 @@
 </div>
 
 <div class="footer">
-  bet1x â€” Vimaan crash room. Play responsibly; 18+ only.
+  bet1x — Vimaan crash room. Play responsibly; 18+ only.
 </div>
 
-<script src="assets/js/demo-api.js?v=20261210-demo"></script>
+<script src="assets/js/demo-api.js?v=20261210-demo2"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
 <script src="assets/js/password-eye.js?v=20261104b"></script>
 <script src="assets/js/sound-fx.js"></script>
@@ -345,7 +345,7 @@ let phaseStart = Date.now();
 let currentMultiplier = 1.00;
 let crashPoint = 1.85;
 let roundId = (typeof getOfflineAviatorRoundId === 'function') ? getOfflineAviatorRoundId() : 99246958;
-// (Former client-side seed variables removed â€” they never influenced the crash point.)
+// (Former client-side seed variables removed — they never influenced the crash point.)
 
 // Sync initial state with localStorage if active shared round exists
 (function initAviatorSyncState() {
@@ -484,18 +484,18 @@ function renderLiveBets() {
     if (p.status === 'won') {
       item.classList.add('won');
       const payout = p.amount * p.cashedMultiplier;
-      resultHTML = `<div class="amount-payout" style="color:var(--green)">â‚¹${payout.toFixed(2)}<span class="payout-mult">${p.cashedMultiplier.toFixed(2)}x</span></div>`;
+      resultHTML = `<div class="amount-payout" style="color:var(--green)">₹${payout.toFixed(2)}<span class="payout-mult">${p.cashedMultiplier.toFixed(2)}x</span></div>`;
     } else if (p.status === 'lost') {
       item.classList.add('crashed');
       resultHTML = `<div class="amount-payout" style="color:var(--red); font-weight:normal;">Busted</div>`;
     } else {
-      resultHTML = `<div class="amount-payout" style="color:var(--text-dim)">â‚¹${p.amount.toFixed(0)}</div>`;
+      resultHTML = `<div class="amount-payout" style="color:var(--text-dim)">₹${p.amount.toFixed(0)}</div>`;
     }
     
     item.innerHTML = `
       <div class="user">
         <span>${p.name}</span>
-        <span class="user-meta">Bet: â‚¹${p.amount.toFixed(0)}</span>
+        <span class="user-meta">Bet: ₹${p.amount.toFixed(0)}</span>
       </div>
       ${resultHTML}
     `;
@@ -525,7 +525,7 @@ function updateBtnLabels(consoleId) {
   const actionBtn = document.getElementById(`actionBtn${consoleId}`);
   const b = bets[consoleId];
   if (b.status === 'none') {
-    actionBtn.querySelector('.sub-label').textContent = 'â‚¹' + parseFloat(input.value).toFixed(2);
+    actionBtn.querySelector('.sub-label').textContent = '₹' + parseFloat(input.value).toFixed(2);
   }
 }
 
@@ -625,7 +625,7 @@ window.handleBtnClick = function(consoleId) {
         });
       }
       updateAviatorLiveStateStorage();
-      showAlert('success', `Bet placed: â‚¹${amount.toFixed(2)}`);
+      showAlert('success', `Bet placed: ₹${amount.toFixed(2)}`);
       return;
     }
     
@@ -662,7 +662,7 @@ window.handleBtnClick = function(consoleId) {
             category: 'Crash', value: 'Bet', amount: amount, status: 'pending'
           });
         }
-        showAlert('success', `Bet placed: â‚¹${amount.toFixed(2)}`);
+        showAlert('success', `Bet placed: ₹${amount.toFixed(2)}`);
       }
     })
     .catch(err => {
@@ -688,7 +688,7 @@ window.handleBtnClick = function(consoleId) {
     actionBtn.className = 'big-bet-btn bet';
     actionBtn.innerHTML = `
       <span class="label">Place Bet</span>
-      <span class="sub-label">â‚¹${amount.toFixed(2)}</span>
+      <span class="sub-label">₹${amount.toFixed(2)}</span>
     `;
   } else if (b.status === 'active') {
     // Cashout! A big multiplier gets the fuller jackpot fanfare instead of the plain chime.
@@ -715,10 +715,10 @@ window.handleBtnClick = function(consoleId) {
       actionBtn.className = 'big-bet-btn bet';
       actionBtn.innerHTML = `
         <span class="label">Cashed Out</span>
-        <span class="sub-label" style="color:var(--green)">+â‚¹${payout.toFixed(2)}</span>
+        <span class="sub-label" style="color:var(--green)">+₹${payout.toFixed(2)}</span>
       `;
       
-      showAlert('success', `Cashed out at ${currentMultiplier.toFixed(2)}x (+â‚¹${payout.toFixed(2)})!`);
+      showAlert('success', `Cashed out at ${currentMultiplier.toFixed(2)}x (+₹${payout.toFixed(2)})!`);
       triggerWinShower(document.querySelector('.aviator-stage'));
       if (typeof ResultPopup !== 'undefined') ResultPopup.show({ outcome: 'win', amount: payout, big: currentMultiplier >= 5 });
       return;
@@ -756,10 +756,10 @@ window.handleBtnClick = function(consoleId) {
         actionBtn.className = 'big-bet-btn bet';
         actionBtn.innerHTML = `
           <span class="label">Cashed Out</span>
-          <span class="sub-label" style="color:var(--green)">+â‚¹${data.payout.toFixed(2)}</span>
+          <span class="sub-label" style="color:var(--green)">+₹${data.payout.toFixed(2)}</span>
         `;
         
-        showAlert('success', `Cashed out at ${data.multiplier.toFixed(2)}x (+â‚¹${data.payout.toFixed(2)})!`);
+        showAlert('success', `Cashed out at ${data.multiplier.toFixed(2)}x (+₹${data.payout.toFixed(2)})!`);
         triggerWinShower(document.querySelector('.aviator-stage'));
         if (typeof ResultPopup !== 'undefined') ResultPopup.show({ outcome: 'win', amount: data.payout, big: data.multiplier >= 5 });
       }
@@ -786,14 +786,14 @@ function resetConsolesForNewRound() {
       actionBtn.className = 'big-bet-btn cashout';
       actionBtn.innerHTML = `
         <span class="label">Cash Out</span>
-        <span class="sub-label" id="cashoutVal${i}">â‚¹${(b.wagered * 1.0).toFixed(2)}</span>
+        <span class="sub-label" id="cashoutVal${i}">₹${(b.wagered * 1.0).toFixed(2)}</span>
       `;
     } else {
       b.status = 'none';
       actionBtn.className = 'big-bet-btn bet';
       actionBtn.innerHTML = `
         <span class="label">Place Bet</span>
-        <span class="sub-label">â‚¹${amount.toFixed(2)}</span>
+        <span class="sub-label">₹${amount.toFixed(2)}</span>
       `;
     }
   }
@@ -818,7 +818,7 @@ function updateConsoleCashoutValues(mult) {
     if (b.status === 'active') {
       const lbl = document.getElementById(`cashoutVal${i}`);
       if (lbl) {
-        lbl.textContent = 'â‚¹' + (b.wagered * mult).toFixed(2);
+        lbl.textContent = '₹' + (b.wagered * mult).toFixed(2);
       }
     }
   }
@@ -855,7 +855,7 @@ function handleRoundLosses() {
       actionBtn.disabled = true;
       actionBtn.innerHTML = `
         <span class="label">Busted</span>
-        <span class="sub-label" style="color:var(--red)">Lost â‚¹${b.wagered.toFixed(2)}</span>
+        <span class="sub-label" style="color:var(--red)">Lost ₹${b.wagered.toFixed(2)}</span>
       `;
       if (typeof ResultPopup !== 'undefined') ResultPopup.show({ outcome: 'lose', amount: b.wagered });
     }
@@ -937,7 +937,7 @@ function syncAviator() {
           if (data.current_multiplier) currentMultiplier = data.current_multiplier;
 
           // Keep the on-screen round number in lockstep with the server's authoritative round_id
-          // (the same value the admin panel reads) â€” generateNewSeed() only sets these once at
+          // (the same value the admin panel reads) — generateNewSeed() only sets these once at
           // page load, so without this they'd stay frozen at that first, non-server value.
           const refEl = document.getElementById('seedCommitment');
           if (refEl) refEl.textContent = `Round #${roundId}`;
@@ -988,7 +988,7 @@ function syncAviator() {
                   // (updateConsoleCashoutValues) overwrote it with the correct figure.
                   actionBtn.innerHTML = `
                     <span class="label">Cash Out</span>
-                    <span class="sub-label" id="cashoutVal${i}">â‚¹${(serverBet.amount * 1.0).toFixed(2)}</span>
+                    <span class="sub-label" id="cashoutVal${i}">₹${(serverBet.amount * 1.0).toFixed(2)}</span>
                   `;
                 }
               } else if (serverBet.status === 'won') {
@@ -998,7 +998,7 @@ function syncAviator() {
                   actionBtn.disabled = true;
                   actionBtn.innerHTML = `
                     <span class="label">Cashed Out</span>
-                    <span class="sub-label" style="color:var(--green)">+â‚¹${(serverBet.amount * serverBet.cashed_multiplier).toFixed(2)}</span>
+                    <span class="sub-label" style="color:var(--green)">+₹${(serverBet.amount * serverBet.cashed_multiplier).toFixed(2)}</span>
                   `;
                 }
               } else if (serverBet.status === 'lost') {
@@ -1008,10 +1008,10 @@ function syncAviator() {
                   actionBtn.disabled = true;
                   actionBtn.innerHTML = `
                     <span class="label">Busted</span>
-                    <span class="sub-label" style="color:var(--red)">Lost â‚¹${serverBet.amount.toFixed(2)}</span>
+                    <span class="sub-label" style="color:var(--red)">Lost ₹${serverBet.amount.toFixed(2)}</span>
                   `;
                   // Fallback for a page that (re)loaded after the crash already happened locally
-                  // (e.g. a refresh mid-flight) â€” handleRoundLosses' own popup call never ran for
+                  // (e.g. a refresh mid-flight) — handleRoundLosses' own popup call never ran for
                   // this bet, so this is the only place the loss is ever surfaced to the player.
                   if (typeof ResultPopup !== 'undefined') ResultPopup.show({ outcome: 'lose', amount: serverBet.amount });
                 }
@@ -1024,7 +1024,7 @@ function syncAviator() {
                 actionBtn.className = 'big-bet-btn bet';
                 actionBtn.innerHTML = `
                   <span class="label">Place Bet</span>
-                  <span class="sub-label">â‚¹${amount.toFixed(2)}</span>
+                  <span class="sub-label">₹${amount.toFixed(2)}</span>
                 `;
               }
             }
@@ -1117,7 +1117,7 @@ function gameTick() {
       updateMockBets(currentMultiplier);
       startEngineSound(currentMultiplier);
 
-      // A sparse bright "ding" the instant the multiplier crosses a milestone â€”
+      // A sparse bright "ding" the instant the multiplier crosses a milestone —
       // never more than once per step, so it can't spam on 60fps re-renders.
       const nextStep = MILESTONE_STEPS.find(s => s > lastMilestoneMult);
       if (nextStep && currentMultiplier >= nextStep) {
@@ -1363,7 +1363,7 @@ function drawCrashedCanvas() {
     
     ctx.font = '700 14px var(--font-mono, monospace)';
     ctx.fillStyle = '#ef4444';
-    ctx.fillText('ðŸ’¥ FLEW AWAY', tailX + 12, tailY + 4);
+    ctx.fillText('💥 FLEW AWAY', tailX + 12, tailY + 4);
   }
 }
 

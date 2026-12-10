@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>bet1x â€” Cashier & Wallet</title>
+  <title>bet1x — Cashier & Wallet</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
   <style>
     .cashier-card {
@@ -362,7 +362,7 @@
     <div class="balance-banner">
       <div>
         <div class="balance-label">Total Wallet Balance</div>
-        <div class="balance-value" id="cashierWalletDisplay">â‚¹ â€”</div>
+        <div class="balance-value" id="cashierWalletDisplay">₹ —</div>
       </div>
       <div style="text-align: right;">
         <span class="badge completed" style="font-size: 11px;">Verified Account</span>
@@ -371,7 +371,7 @@
 
     <div class="cashier-card">
       <div class="cashier-tabs">
-        <button class="cashier-tab-btn active" onclick="switchCashierTab('deposit')">ðŸ’° Deposit</button>
+        <button class="cashier-tab-btn active" onclick="switchCashierTab('deposit')">💰 Deposit</button>
         <button class="cashier-tab-btn" onclick="switchCashierTab('withdraw')">Withdraw</button>
         <button class="cashier-tab-btn" onclick="switchCashierTab('history')">History</button>
       </div>
@@ -381,12 +381,12 @@
         <h3 style="margin-bottom:12px; font-size:16px;">Add Funds to Wallet</h3>
         
         <div class="amount-grid">
-          <button class="amount-btn" onclick="selectDepositAmount(100)">â‚¹ 100</button>
-          <button class="amount-btn" onclick="selectDepositAmount(500)">â‚¹ 500</button>
-          <button class="amount-btn active" onclick="selectDepositAmount(1000)">â‚¹ 1,000</button>
-          <button class="amount-btn" onclick="selectDepositAmount(2000)">â‚¹ 2,000</button>
-          <button class="amount-btn" onclick="selectDepositAmount(5000)">â‚¹ 5,000</button>
-          <button class="amount-btn" onclick="selectDepositAmount(10000)">â‚¹ 10,000</button>
+          <button class="amount-btn" onclick="selectDepositAmount(100)">₹ 100</button>
+          <button class="amount-btn" onclick="selectDepositAmount(500)">₹ 500</button>
+          <button class="amount-btn active" onclick="selectDepositAmount(1000)">₹ 1,000</button>
+          <button class="amount-btn" onclick="selectDepositAmount(2000)">₹ 2,000</button>
+          <button class="amount-btn" onclick="selectDepositAmount(5000)">₹ 5,000</button>
+          <button class="amount-btn" onclick="selectDepositAmount(10000)">₹ 10,000</button>
         </div>
 
         <div class="cashier-input-group">
@@ -397,7 +397,7 @@
         <h4 style="margin-bottom:12px; font-size:14px; color:var(--text-dim);">Payment Method</h4>
         <div class="method-grid" style="grid-template-columns: 1fr;">
           <div class="method-card active" id="method-upi" style="border-color:var(--gold); background:rgba(201,160,84,0.08); padding:16px;">
-            <span class="method-icon" style="font-size:26px;">ðŸ“±</span>
+            <span class="method-icon" style="font-size:26px;">📱</span>
             <span class="method-title" style="font-size:15px; color:var(--gold-deep);">UPI Payment (QR Code & UTR Verification)</span>
             <span class="method-desc" style="font-size:12px;">Instant Platform QR / Gallery Upload & Admin UTR Verification</span>
           </div>
@@ -488,7 +488,7 @@
   <div class="gateway-overlay" id="gateway-qr-overlay">
     <div class="gateway-card" style="max-width: 480px;">
       <div class="gateway-header">
-        <span class="gateway-title">ðŸ“± bet1x UPI Payment QR</span>
+        <span class="gateway-title">📱 bet1x UPI Payment QR</span>
         <button class="gateway-close" onclick="closeGateway('qr')">&times;</button>
       </div>
       <div class="gateway-body" id="qr-main-body">
@@ -497,7 +497,7 @@
         <div style="background:var(--surface-2); padding:12px 16px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border:1px solid var(--border);">
           <div>
             <span style="font-size:11px; color:var(--text-dim); text-transform:uppercase; font-weight:700;">Deposit Amount</span>
-            <div id="upiPayableAmt" style="font-size:20px; font-weight:800; color:var(--gold-deep); font-family:var(--font-mono);">â‚¹ 1,000.00</div>
+            <div id="upiPayableAmt" style="font-size:20px; font-weight:800; color:var(--gold-deep); font-family:var(--font-mono);">₹ 1,000.00</div>
           </div>
           <div class="countdown-banner" style="margin-bottom:0; padding:4px 10px; font-size:12px;">
             Timer: <span id="qrTimer">05:00</span>
@@ -506,11 +506,11 @@
 
         <!-- QR Source Selector Tabs (Pre-uploaded vs Upload from Gallery) -->
         <div style="display:flex; gap:8px; margin-bottom:16px;">
-          <button id="qrTabDefault" type="button" class="cashier-tab-btn active" style="flex:1; padding:8px 6px; font-size:12px; text-align:center;" onclick="switchQrSource('default')">ðŸ–¼ï¸ Platform QR</button>
-          <button id="qrTabCustom" type="button" class="cashier-tab-btn" style="flex:1; padding:8px 6px; font-size:12px; text-align:center;" onclick="switchQrSource('custom')">ðŸ“ Upload from Gallery</button>
+          <button id="qrTabDefault" type="button" class="cashier-tab-btn active" style="flex:1; padding:8px 6px; font-size:12px; text-align:center;" onclick="switchQrSource('default')">🖼️ Platform QR</button>
+          <button id="qrTabCustom" type="button" class="cashier-tab-btn" style="flex:1; padding:8px 6px; font-size:12px; text-align:center;" onclick="switchQrSource('custom')">📁 Upload from Gallery</button>
         </div>
 
-        <!-- Option 1: Platform QR â€” a real, scannable UPI QR built from the operator's configured
+        <!-- Option 1: Platform QR — a real, scannable UPI QR built from the operator's configured
              UPI ID (see admin.html's Payment Settings tab), not a decorative placeholder. -->
         <div id="qrSourceDefaultView">
           <div class="qr-canvas-mock" id="upiQrContainer">
@@ -520,7 +520,7 @@
           <div id="upiAddressBlock" style="text-align: center; margin-bottom: 16px;">
             <div style="font-size:11.5px; color:var(--text-dim); margin-bottom:4px;">UPI Address for payment:</div>
             <div style="display:flex; justify-content:center; align-items:center; gap:8px;">
-              <code style="font-family:var(--font-mono); color:var(--gold-deep); font-size:14px; font-weight:700; background:var(--surface-2); padding:4px 8px; border-radius:4px; border:1px solid var(--border);" id="upiAddressText">â€”</code>
+              <code style="font-family:var(--font-mono); color:var(--gold-deep); font-size:14px; font-weight:700; background:var(--surface-2); padding:4px 8px; border-radius:4px; border:1px solid var(--border);" id="upiAddressText">—</code>
               <button class="btn" style="padding:4px 8px; font-size:11px;" onclick="copyUpiText()">Copy</button>
             </div>
           </div>
@@ -531,9 +531,9 @@
           <div style="border:2px dashed var(--border); border-radius:8px; padding:16px; background:var(--surface-2); margin-bottom:10px;">
             <input type="file" id="customQrFileInput" accept="image/*" style="display:none;" onchange="handleCustomQrUpload(event)">
             <div id="customQrPreviewArea">
-              <span style="font-size:32px; display:block; margin-bottom:6px;">ðŸ“±</span>
+              <span style="font-size:32px; display:block; margin-bottom:6px;">📱</span>
               <p style="font-size:13px; color:var(--text); margin-bottom:8px; font-weight:600;">Select QR Code or Receipt Image from Gallery</p>
-              <button type="button" class="btn btn-ghost" style="font-size:12px; padding:6px 14px;" onclick="document.getElementById('customQrFileInput').click()">ðŸ“ Choose Image File</button>
+              <button type="button" class="btn btn-ghost" style="font-size:12px; padding:6px 14px;" onclick="document.getElementById('customQrFileInput').click()">📁 Choose Image File</button>
             </div>
           </div>
           <div style="font-size:11px; color:var(--text-dim);">Supported formats: PNG, JPG, JPEG, WebP</div>
@@ -541,12 +541,12 @@
 
         <!-- Payment instructions -->
         <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:10px 12px; margin-bottom:16px; font-size:12px;">
-          <div style="color:var(--gold-deep); font-weight:700; margin-bottom:4px;">ðŸ’¡ Payment Instructions:</div>
+          <div style="color:var(--gold-deep); font-weight:700; margin-bottom:4px;">💡 Payment Instructions:</div>
           <ol style="margin:0; padding-left:18px; color:var(--text-dim); line-height:1.4;">
             <li>Scan the QR code using Google Pay, PhonePe, Paytm, or BHIM app.</li>
             <li>Complete the payment of the selected amount.</li>
             <li>Paste your 12-digit UTR / transaction reference number below and submit.</li>
-            <li>Your coins are credited once we match the UTR against the payment received â€” usually within a few minutes.</li>
+            <li>Your coins are credited once we match the UTR against the payment received — usually within a few minutes.</li>
           </ol>
         </div>
 
@@ -575,10 +575,10 @@
   </div>
 
   <div class="footer">
-    bet1x â€” Cashier & Wallet. UPI Payment and UTR Verification system.
+    bet1x — Cashier & Wallet. UPI Payment and UTR Verification system.
   </div>
 
-  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
+  <script src="assets/js/demo-api.js?v=20261210-demo2"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -597,7 +597,7 @@
       renderTransactions();
 
       // Deep-link support for #deposit / #withdraw / #history (used by the profile modal's
-      // Recharge/Withdraw/History buttons) â€” defaults to the deposit tab already active in the
+      // Recharge/Withdraw/History buttons) — defaults to the deposit tab already active in the
       // markup when there is no hash, so this changes nothing for a plain cashier.html visit.
       const requestedTab = (location.hash || '').replace('#', '').toLowerCase();
       if (['deposit', 'withdraw', 'history'].includes(requestedTab)) {
@@ -650,7 +650,7 @@
 
     function refreshCashierWallet() {
       const balance = getWallet();
-      document.getElementById('cashierWalletDisplay').textContent = 'â‚¹ ' + balance.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+      document.getElementById('cashierWalletDisplay').textContent = '₹ ' + balance.toLocaleString('en-IN', { minimumFractionDigits: 2 });
       renderWalletChips();
     }
 
@@ -665,9 +665,9 @@
       }
     }
 
-    // The Transaction table is one shared ledger for every money movement on the site â€” a game bet
+    // The Transaction table is one shared ledger for every money movement on the site — a game bet
     // is a Withdrawal row, a game win is a Deposit row, exactly like a real cashier deposit or
-    // withdrawal is â€” so /api/wallet/transactions returns all of it undifferentiated. This wallet
+    // withdrawal is — so /api/wallet/transactions returns all of it undifferentiated. This wallet
     // history is meant to be cashier activity only (deposits/withdrawals); gameplay belongs in the
     // profile's separate Game History instead. Same detail-text patterns profile.php's
     // profile_classify_txn() already recognises server-side, mirrored here client-side so this one
@@ -707,7 +707,7 @@
           row.innerHTML = `
             <td><code>${escapeHtml(c.id)}</code></td>
             <td><b>${escapeHtml(c.type)}</b></td>
-            <td style="color:${amtColor}; font-weight:700; font-family:var(--font-mono);">${amtPrefix}â‚¹${parseFloat(c.amount).toFixed(2)}</td>
+            <td style="color:${amtColor}; font-weight:700; font-family:var(--font-mono);">${amtPrefix}₹${parseFloat(c.amount).toFixed(2)}</td>
             <td>${escapeHtml(c.details || '')}</td>
             <td><span class="badge ${badgeCls}">${escapeHtml(c.status || 'Completed')}</span></td>
             <td><span style="font-size:11.5px; color:var(--text-dim);">${escapeHtml(c.timestamp)}</span></td>
@@ -719,7 +719,7 @@
       
       // /api/wallet.php implements ONE thing: a balance adjustment keyed on `delta`. It has no
       // `action=transactions` branch, so this request used to return {"success":true,"new_balance":N}
-      // â€” not an array â€” and the `!Array.isArray(txns)` guard below rendered "No transactions found."
+      // — not an array — and the `!Array.isArray(txns)` guard below rendered "No transactions found."
       // every single time. The player's deposit and withdrawal history was therefore always empty,
       // however many rows the Transaction table actually held.
       //
@@ -754,7 +754,7 @@
           row.innerHTML = `
             <td><code>${escapeHtml(c.id)}</code></td>
             <td><b>${escapeHtml(c.type)}</b></td>
-            <td style="color:${amtColor}; font-weight:700; font-family:var(--font-mono);">${amtPrefix}â‚¹${parseFloat(c.amount).toFixed(2)}</td>
+            <td style="color:${amtColor}; font-weight:700; font-family:var(--font-mono);">${amtPrefix}₹${parseFloat(c.amount).toFixed(2)}</td>
             <td>${escapeHtml(c.details)}</td>
             <td><span class="badge ${badgeCls}">${escapeHtml(c.status)}</span></td>
             <td><span style="font-size:11.5px; color:var(--text-dim);">${escapeHtml(c.timestamp)}</span></td>
@@ -799,7 +799,7 @@
         if (previewBox) {
           previewBox.innerHTML = `
             <img src="${uploadedCustomQrData}" style="max-width:180px; max-height:180px; border-radius:8px; border:2px solid var(--gold); margin-bottom:8px; object-fit:contain;">
-            <div style="font-size:12px; color:var(--green); font-weight:700; margin-bottom:6px;">âœ“ QR / Receipt Image Uploaded from Gallery</div>
+            <div style="font-size:12px; color:var(--green); font-weight:700; margin-bottom:6px;">✓ QR / Receipt Image Uploaded from Gallery</div>
             <button type="button" class="btn btn-ghost" style="font-size:11px; padding:4px 10px;" onclick="document.getElementById('customQrFileInput').click()">Change File</button>
           `;
         }
@@ -817,11 +817,11 @@
 
       const amt = parseFloat(document.getElementById('customAmount').value);
       if (!amt || amt < 100) {
-        alert('Minimum deposit amount is â‚¹100.');
+        alert('Minimum deposit amount is ₹100.');
         return;
       }
       if (amt > 50000) {
-        alert('Maximum deposit amount is â‚¹50,000.');
+        alert('Maximum deposit amount is ₹50,000.');
         return;
       }
       
@@ -830,7 +830,7 @@
     }
 
     // Fetches the operator's configured UPI ID (set in admin.html's Payment Settings tab) and
-    // renders a real, scannable QR encoding it plus the current deposit amount â€” never a decorative
+    // renders a real, scannable QR encoding it plus the current deposit amount — never a decorative
     // placeholder. If the operator hasn't configured one yet, shows a clear message instead of a
     // broken QR, since there is nowhere for the payment to actually go.
     function loadPlatformUpiQr() {
@@ -854,7 +854,7 @@
 
     function openUpiQrGateway() {
       document.getElementById('qrUtrInput').value = '';
-      document.getElementById('upiPayableAmt').textContent = 'â‚¹ ' + selectedDepositAmt.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+      document.getElementById('upiPayableAmt').textContent = '₹ ' + selectedDepositAmt.toLocaleString('en-IN', { minimumFractionDigits: 2 });
       document.getElementById('qr-main-body').style.display = 'block';
       document.getElementById('qr-loading-body').classList.remove('active');
       document.getElementById('gateway-qr-overlay').classList.add('active');
@@ -895,7 +895,7 @@
       const descEl = document.getElementById('qrLoaderDesc');
       
       titleEl.textContent = 'Processing Deposit...';
-      descEl.textContent = `Verifying UTR #${utr} for amount â‚¹${selectedDepositAmt.toFixed(2)} under your account.`;
+      descEl.textContent = `Verifying UTR #${utr} for amount ₹${selectedDepositAmt.toFixed(2)} under your account.`;
 
       const currentUser = getCurrentUser();
 
@@ -934,7 +934,7 @@
           adjustWallet(selectedDepositAmt, `UPI Deposit: UTR #${utr} - ID: ${depId}`);
 
           closeGateway('qr');
-          showToast(`Deposit successful! â‚¹${selectedDepositAmt.toFixed(2)} has been credited to your wallet.`, 'success');
+          showToast(`Deposit successful! ₹${selectedDepositAmt.toFixed(2)} has been credited to your wallet.`, 'success');
           refreshCashierWallet();
           renderTransactions();
         }, 1200);
@@ -966,7 +966,7 @@
         // Deposits are credited by the operator once the transfer is verified, so the wallet does
         // not move here. The old flow credited instantly on any typed UTR, with nothing checking
         // that a payment had actually arrived.
-        showToast(data.message || `Deposit of â‚¹${selectedDepositAmt.toFixed(2)} submitted. It will be credited once the payment is verified.`, 'info');
+        showToast(data.message || `Deposit of ₹${selectedDepositAmt.toFixed(2)} submitted. It will be credited once the payment is verified.`, 'info');
         refreshCashierWallet();
         renderTransactions();
       })
@@ -1000,11 +1000,11 @@
 
       const amt = parseFloat(document.getElementById('withdrawAmount').value);
       if (!amt || amt < 200) {
-        alert('Minimum withdrawal amount is â‚¹200.');
+        alert('Minimum withdrawal amount is ₹200.');
         return;
       }
       if (amt > 50000) {
-        alert('Maximum withdrawal amount is â‚¹50,000.');
+        alert('Maximum withdrawal amount is ₹50,000.');
         return;
       }
       
@@ -1054,7 +1054,7 @@
         document.getElementById('bankIfsc').value = '';
         document.getElementById('bankName').value = '';
         
-        showToast(`Withdrawal request of â‚¹${amt.toFixed(2)} submitted. Status: Pending Admin Approval.`, 'info');
+        showToast(`Withdrawal request of ₹${amt.toFixed(2)} submitted. Status: Pending Admin Approval.`, 'info');
         refreshCashierWallet();
         renderTransactions();
         return;
@@ -1102,7 +1102,7 @@
         document.getElementById('bankIfsc').value = '';
         document.getElementById('bankName').value = '';
         
-        showToast(`Withdrawal request of â‚¹${amt.toFixed(2)} submitted! Status: Pending Admin Approval.`, 'info');
+        showToast(`Withdrawal request of ₹${amt.toFixed(2)} submitted! Status: Pending Admin Approval.`, 'info');
         
         syncSessionAndBalance();
         setTimeout(refreshCashierWallet, 800);

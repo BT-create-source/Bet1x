@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dice â€” bet1x</title>
+  <title>Dice — bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
   <link rel="stylesheet" href="assets/css/game-shell.css?v=20261014i">
   <link rel="stylesheet" href="assets/css/originals.css?v=20261110-amount-style">
@@ -32,9 +32,9 @@
     <div id="headerAuthArea"></div>
   </nav>
   <main class="og-wrap" id="og"></main>
-  <div class="footer">bet1x â€” play responsibly; 18+ only.</div>
+  <div class="footer">bet1x — play responsibly; 18+ only.</div>
 
-  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
+  <script src="assets/js/demo-api.js?v=20261210-demo2"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -66,8 +66,8 @@
       game: 'dice', title: 'Dice', sub: 'Roll over or under', playLabel: 'Roll',
       controls:
         '<div class="og-field"><div class="og-lbl"><span>Roll</span></div><div class="og-seg" id="dcDir"><button type="button" data-d="under" data-og-lock>Under</button><button type="button" data-d="over" data-og-lock>Over</button></div></div>' +
-        '<div class="og-field"><label class="og-lbl" for="dcChanceIn"><span>Win chance %</span><span>2 â€“ 98</span></label><input class="og-input" id="dcChanceIn" type="number" min="2" max="98" step="0.01" data-og-lock></div>' +
-        '<div class="og-stats"><div class="og-stat"><div class="k">Multiplier</div><div class="v" id="dcMult">â€”</div></div><div class="og-stat"><div class="k">Win</div><div class="v good" id="dcWinAmt">â€”</div></div></div>',
+        '<div class="og-field"><label class="og-lbl" for="dcChanceIn"><span>Win chance %</span><span>2 – 98</span></label><input class="og-input" id="dcChanceIn" type="number" min="2" max="98" step="0.01" data-og-lock></div>' +
+        '<div class="og-stats"><div class="og-stat"><div class="k">Multiplier</div><div class="v" id="dcMult">—</div></div><div class="og-stat"><div class="k">Win</div><div class="v good" id="dcWinAmt">—</div></div></div>',
       stage:
         '<div class="dc-box"><div style="text-align:center"><div class="dc-roll" id="dcRoll">50.00</div></div>' +
         '<div class="dc-track"><div class="dc-zone" id="dcZone"></div><div class="dc-handle" id="dcHandle"></div><div class="dc-marker" id="dcMarker"><span id="dcMarkerTxt"></span></div>' +
@@ -75,7 +75,7 @@
         '<div class="dc-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>' +
         '<div class="dc-info"><div class="og-stat"><div class="k">Multiplier</div><div class="v" id="dcMult2"></div></div><div class="og-stat"><div class="k">Target</div><div class="v" id="dcTarget"></div></div><div class="og-stat"><div class="k">Win chance</div><div class="v" id="dcChance"></div></div></div></div>',
       howto: (info, cfg) => 'Pick a <b>win chance</b> and whether the roll must be <b>under</b> or <b>over</b> the target. The roll is a number from 0.00 to 99.99. ' +
-        'Lower chance pays more: the multiplier is ' + (cfg.rtp * 100).toFixed(0) + ' Ã· chance (e.g. 50% pays ' + (Math.floor(cfg.rtp * 100 / 50 * 10000) / 10000).toFixed(2) + 'x, 10% pays ' +
+        'Lower chance pays more: the multiplier is ' + (cfg.rtp * 100).toFixed(0) + ' ÷ chance (e.g. 50% pays ' + (Math.floor(cfg.rtp * 100 / 50 * 10000) / 10000).toFixed(2) + 'x, 10% pays ' +
         (Math.floor(cfg.rtp * 100 / 10 * 10000) / 10000).toFixed(2) + 'x). Press <b>Space</b> to roll.',
       collect: () => ({ chance, direction: dir }),
       onAmount: draw,
@@ -90,7 +90,7 @@
       onLoad: draw,
       resultText: (r) => '<b>' + Number(r.result.roll).toFixed(2) + '</b> <span style="color:var(--text-dim)">' + (r.params.direction === 'under' ? '&lt; ' : '&gt; ') + Number(r.result.target).toFixed(2) + '</span>',
       verifyFloats: 1,
-      verify: (f, r) => 'Roll = floor(' + f[0].toFixed(8) + ' Ã— 10000) Ã· 100 = <b>' + (Math.floor(f[0] * 10000) / 100).toFixed(2) + '</b>',
+      verify: (f, r) => 'Roll = floor(' + f[0].toFixed(8) + ' × 10000) ÷ 100 = <b>' + (Math.floor(f[0] * 10000) / 100).toFixed(2) + '</b>',
       onResult: async (round) => {
         const roll = round.result.roll, win = round.result.win;
         const m = $('dcMarker'), el = $('dcRoll');

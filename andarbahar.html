@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Andar Bahar â€” bet1x</title>
+  <title>Andar Bahar — bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
   <link rel="stylesheet" href="assets/css/game-shell.css?v=20261014i">
   <link rel="stylesheet" href="assets/css/originals.css?v=20261110-amount-style">
@@ -33,9 +33,9 @@
     <div id="headerAuthArea"></div>
   </nav>
   <main class="og-wrap" id="og"></main>
-  <div class="footer">bet1x â€” play responsibly; 18+ only.</div>
+  <div class="footer">bet1x — play responsibly; 18+ only.</div>
 
-  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
+  <script src="assets/js/demo-api.js?v=20261210-demo2"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -49,8 +49,8 @@
     function spots() {
       const p = (Orig.state.info && Orig.state.info.pays) || { andar: {}, bahar: {}, cards: {} };
       const stack = (k) => bets[k] ? '<span class="og-stack">' + bets[k] + '</span>' : '';
-      $('abMain').innerHTML = '<div class="ab-spot andar" data-k="andar|"><b>ANDAR</b><small>' + (p.andar.pays || 'â€“') + 'x</small>' + stack('andar|') + '</div>' +
-        '<div class="ab-spot bahar" data-k="bahar|"><b>BAHAR</b><small>' + (p.bahar.pays || 'â€“') + 'x</small>' + stack('bahar|') + '</div>';
+      $('abMain').innerHTML = '<div class="ab-spot andar" data-k="andar|"><b>ANDAR</b><small>' + (p.andar.pays || '–') + 'x</small>' + stack('andar|') + '</div>' +
+        '<div class="ab-spot bahar" data-k="bahar|"><b>BAHAR</b><small>' + (p.bahar.pays || '–') + 'x</small>' + stack('bahar|') + '</div>';
       $('abSide').innerHTML = Object.keys(p.cards || {}).map((b) => '<div class="ab-spot cards" data-k="cards|' + b + '"><b>' + b + ' cards</b><small>' + p.cards[b].pays + 'x</small>' + stack('cards|' + b) + '</div>').join('');
       document.querySelectorAll('.ab-spot').forEach((s) => { s.onclick = () => place(s.dataset.k); });
       Orig.setTotal(Object.values(bets).reduce((a, b) => a + b, 0));
@@ -67,13 +67,13 @@
         '<div class="ab-row a" id="abA"><h4>ANDAR</h4><div class="ab-cards" id="abAC"></div></div>' +
         '<div class="ab-row b" id="abB"><h4>BAHAR</h4><div class="ab-cards" id="abBC"></div></div>' +
         '<div class="ab-spots" id="abMain"></div><div class="ab-side" id="abSide"></div>',
-      howto: (info, cfg) => 'The first card is the <b>Joker</b>. Cards are then dealt one at a time to <b>Andar</b> (first) and <b>Bahar</b>, alternately, until one matches the Joker\'s rank â€” that side wins. ' +
+      howto: (info, cfg) => 'The first card is the <b>Joker</b>. Cards are then dealt one at a time to <b>Andar</b> (first) and <b>Bahar</b>, alternately, until one matches the Joker\'s rank — that side wins. ' +
         'Because Andar gets the first card it wins slightly more often, so it pays a little less. Side bets: guess how many cards are dealt before the match. ' +
         'Every payout is the exact odds at <b>' + (cfg.rtp * 100).toFixed(0) + '%</b>, from a freshly shuffled 52-card pack.',
       collect: () => ({ bets: Object.keys(bets).map((k) => { const [type, value] = k.split('|'); return { type, value, amount: bets[k] }; }) }),
       onClear: () => { bets = {}; undo = []; spots(); },
       onUndo: () => { const u = undo.pop(); if (!u) return; bets[u[0]] -= u[1]; if (bets[u[0]] <= 0) delete bets[u[0]]; spots(); },
-      resultText: (r) => '<b style="color:' + (r.result.winner === 'andar' ? '#6aa2ff' : '#ff6b85') + '">' + r.result.winner.toUpperCase() + '</b> <span style="color:var(--text-dim)">Joker ' + r.result.joker + ' Â· ' + r.result.cards_dealt + ' cards</span>',
+      resultText: (r) => '<b style="color:' + (r.result.winner === 'andar' ? '#6aa2ff' : '#ff6b85') + '">' + r.result.winner.toUpperCase() + '</b> <span style="color:var(--text-dim)">Joker ' + r.result.joker + ' · ' + r.result.cards_dealt + ' cards</span>',
       verifyFloats: 4,
       verify: () => 'The pack is shuffled with Fisher-Yates using the round\'s random numbers in order (the first card after shuffling is the Joker).',
       onMount: spots,

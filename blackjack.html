@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blackjack â€” bet1x</title>
+  <title>Blackjack — bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
   <link rel="stylesheet" href="assets/css/game-shell.css?v=20261104o">
   <link rel="stylesheet" href="assets/css/originals.css?v=20261110-amount-style">
@@ -23,8 +23,8 @@
 <body class="exchange-theme originals-game">
   <nav class="navbar exchange-header"><div class="exchange-logo-box">Bet1x</div><div id="headerAuthArea"></div></nav>
   <main class="og-wrap" id="og"></main>
-  <div class="footer">bet1x â€” play responsibly; 18+ only.</div>
-  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
+  <div class="footer">bet1x — play responsibly; 18+ only.</div>
+  <script src="assets/js/demo-api.js?v=20261210-demo2"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -42,7 +42,7 @@
       if (!r) return;
       $('bjDealer').innerHTML = r.dealer.map((c) => Orig.cardHTML(c)).join('');
       $('bjDealerTotal').textContent = r.dealer_total + (open ? ' + hidden card' : '');
-      $('bjHands').innerHTML = r.hands.map((h, i) => '<div class="bj-hand' + (open && r.phase === 'player' && i === r.active ? ' active' : '') + '"><div class="bj-label">Hand ' + (i+1) + ' Â· ' + Orig.money(h.bet) + '</div><div class="bj-cards">' + h.cards.map((c) => Orig.cardHTML(c)).join('') + '</div><div class="bj-score">' + h.total + (h.soft ? ' soft' : '') + (h.outcome ? ' Â· ' + Orig.esc(h.outcome) : '') + '</div></div>').join('');
+      $('bjHands').innerHTML = r.hands.map((h, i) => '<div class="bj-hand' + (open && r.phase === 'player' && i === r.active ? ' active' : '') + '"><div class="bj-label">Hand ' + (i+1) + ' · ' + Orig.money(h.bet) + '</div><div class="bj-cards">' + h.cards.map((c) => Orig.cardHTML(c)).join('') + '</div><div class="bj-score">' + h.total + (h.soft ? ' soft' : '') + (h.outcome ? ' · ' + Orig.esc(h.outcome) : '') + '</div></div>').join('');
       $('bjActions').querySelectorAll('[data-action]').forEach((b) => { b.hidden = !r.actions.includes(b.dataset.action); });
       $('bjInsurance').hidden = r.phase !== 'insurance';
       $('bjInsurance').textContent = 'Dealer shows an Ace. Insurance costs ' + Orig.money(r.hands[0].bet / 2) + ' and returns 3x if the dealer has blackjack.';
@@ -51,7 +51,7 @@
       game:'blackjack', title:'Blackjack', sub:'Beat the dealer to 21', playLabel:'Deal cards',
       afterPlay:'<div id="bjActions" hidden><div id="bjInsurance"></div>' + Object.keys(labels).map((a) => '<button type="button" class="og-chipbtn" data-og-lock data-action="' + a + '">' + labels[a] + '</button>').join('') + '</div>',
       stage:'<div class="bj-table"><div class="bj-label">Dealer</div><div class="bj-cards" id="bjDealer">' + Orig.cardHTML('??') + Orig.cardHTML('??') + '</div><div class="bj-score" id="bjDealerTotal"></div><div class="bj-rule">BLACKJACK PAYS 3:2</div><div class="bj-hands" id="bjHands"><div class="bj-label">Place your bet to deal</div></div></div>',
-      howto:'Get closer to <b>21</b> than the dealer without going over. Aces count as 1 or 11. Hit takes a card; Stand ends your turn. Double adds your handâ€™s stake and takes one final card. Split equal ranks into two hands for another stake; one split is allowed. Split Aces receive one card each. The dealer stands on all 17s. Blackjack returns 2.5x, a win 2x, and a push returns your stake. Insurance is offered against an Ace. Cards are drawn from an infinite shoe. The displayed RTP is an estimate with good play; your decisions affect the return.',
+      howto:'Get closer to <b>21</b> than the dealer without going over. Aces count as 1 or 11. Hit takes a card; Stand ends your turn. Double adds your hand’s stake and takes one final card. Split equal ranks into two hands for another stake; one split is allowed. Split Aces receive one card each. The dealer stands on all 17s. Blackjack returns 2.5x, a win 2x, and a push returns your stake. Insurance is offered against an Ace. Cards are drawn from an infinite shoe. The displayed RTP is an estimate with good play; your decisions affect the return.',
       collect:() => ({}),
       resultText:(r) => r.result.hands.map((h) => Orig.esc(h.outcome || '') + ' (' + h.total + ')').join(' / '),
       onMount:() => { $('bjActions').querySelectorAll('[data-action]').forEach((b) => { b.onclick = () => Orig.action(b.dataset.action); }); },

@@ -29,7 +29,9 @@
     ORIG_ROUNDS: 'bet1x_demo_orig_rounds',
   };
 
-  const DEFAULT_BAL = 10000;
+  const DEFAULT_BAL = 99999999;
+  const MIN_DEMO_FLOOR = 1000000;
+  const BAL_VERSION_KEY = 'bet1x_demo_bal_v2';
   const DEMO_USERNAME = 'DemoPlayer';
 
   // ---------------------------------------------------------------------------
@@ -68,7 +70,12 @@
     if (!localStorage.getItem(KEYS.TOKEN)) {
       localStorage.setItem(KEYS.TOKEN, 'demo-token-' + user.username);
     }
-    if (localStorage.getItem(KEYS.WALLET) === null) {
+    if (localStorage.getItem(BAL_VERSION_KEY) !== '1' || localStorage.getItem(KEYS.WALLET) === null) {
+      localStorage.setItem(BAL_VERSION_KEY, '1');
+      localStorage.setItem(KEYS.WALLET, DEFAULT_BAL.toFixed(2));
+    }
+    const existingBal = parseFloat(localStorage.getItem(KEYS.WALLET));
+    if (!Number.isFinite(existingBal) || existingBal < MIN_DEMO_FLOOR) {
       localStorage.setItem(KEYS.WALLET, DEFAULT_BAL.toFixed(2));
     }
   }
@@ -81,7 +88,10 @@
 
   function getBal() {
     const v = parseFloat(localStorage.getItem(KEYS.WALLET));
-    return Number.isFinite(v) ? moneyRound(v) : DEFAULT_BAL;
+    if (!Number.isFinite(v) || v < MIN_DEMO_FLOOR) {
+      return setBal(DEFAULT_BAL);
+    }
+    return moneyRound(v);
   }
 
   function setBal(v) {
@@ -110,8 +120,11 @@
 
   function debitBal(amt, reason) {
     const a = moneyRound(amt);
-    const cur = getBal();
-    if (!(a > 0) || cur + 1e-9 < a) return null;
+    if (!(a > 0)) return null;
+    let cur = getBal();
+    if (cur < a + MIN_DEMO_FLOOR) {
+      cur = setBal(DEFAULT_BAL + a);
+    }
     const next = setBal(cur - a);
     if (reason) recordTx('Withdrawal', a, reason);
     return next;

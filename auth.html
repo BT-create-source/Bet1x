@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>bet1x â€” Log In / Sign Up</title>
+  <title>bet1x — Log In / Sign Up</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
 </head>
 <body class="exchange-theme">
@@ -18,22 +18,22 @@
   </nav>
 
   <div class="footer">
-    bet1x â€” live prediction exchange. Play responsibly; 18+ only.
+    bet1x — live prediction exchange. Play responsibly; 18+ only.
   </div>
 
-  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
+  <script src="assets/js/demo-api.js?v=20261210-demo2"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // This page is a dedicated home for the exact same login/signup form every other page opens
-      // as an overlay via openAuthModal() â€” same markup, same handleAuthSubmit/switchAuthTab/
+      // as an overlay via openAuthModal() — same markup, same handleAuthSubmit/switchAuthTab/
       // wireSignupVerification/wireForgotPassword logic, nothing duplicated or reimplemented. Only
       // its container (a standalone page instead of a dismissible overlay) differs.
       // Where handleAuthSubmit should send the player once credentials are accepted. Without
       // it that code falls back to reloading, and reloading THIS page re-opens the login form
-      // for a moment before the poller below redirects â€” the flash this replaces.
+      // for a moment before the poller below redirects — the flash this replaces.
       window.bet1xAuthRedirect = 'index.html';
 
       // Already signed in (returned to this URL, or logged in from another tab): go straight

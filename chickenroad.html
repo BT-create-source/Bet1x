@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chicken Road â€” bet1x</title>
+  <title>Chicken Road — bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
-  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
+  <script src="assets/js/demo-api.js?v=20261210-demo2"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -17,7 +17,7 @@
   <script src="assets/js/result-popup.js"></script>
   <style>
     /* ==========================================================================================
-       Chicken Road (traffic edition). The game frame â€” top bar, road and controls â€” is its own
+       Chicken Road (traffic edition). The game frame — top bar, road and controls — is its own
        fixed palette (warm grey asphalt, dark grey chrome), like Vimaan's sky and Teen Patti's felt;
        the page around it keeps the site theme.
        ========================================================================================== */
@@ -315,7 +315,7 @@
         <div class="cr-logo">Chicken Road</div>
         <div class="cr-bar-r">
           <button type="button" class="cr-chip-btn" id="crHowBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span class="cr-hide-sm">How to play?</span></button>
-          <span class="cr-chip-btn cr-bal"><span id="crBalance">0.00</span><i>â‚¹</i></span>
+          <span class="cr-chip-btn cr-bal"><span id="crBalance">0.00</span><i>₹</i></span>
           <button type="button" class="cr-chip-btn sq cr-hide-sm" id="crFullBtn" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           <button type="button" class="cr-chip-btn sq" id="crMenuBtn" aria-label="Rules and fairness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         </div>
@@ -331,7 +331,7 @@
         <div class="cr-box">
           <div class="cr-lbl"><span>Bet amount</span><span id="crLimits"></span></div>
           <div class="cr-amount">
-            <button type="button" id="crMinus" aria-label="Decrease bet">âˆ’</button>
+            <button type="button" id="crMinus" aria-label="Decrease bet">−</button>
             <input type="text" inputmode="decimal" id="crAmount" value="10" aria-label="Bet amount">
             <button type="button" id="crPlus" aria-label="Increase bet">+</button>
           </div>
@@ -344,7 +344,7 @@
         </div>
         <div class="cr-actions">
           <div class="cr-row" id="crActiveRow" hidden>
-            <button type="button" class="cr-btn cr-btn-cash" id="crCashBtn">Cash out<small id="crCashAmt">â‚¹0.00</small></button>
+            <button type="button" class="cr-btn cr-btn-cash" id="crCashBtn">Cash out<small id="crCashAmt">₹0.00</small></button>
             <button type="button" class="cr-btn cr-btn-go" id="crGoBtn">GO<small id="crGoNext"></small></button>
           </div>
           <button type="button" class="cr-btn cr-btn-go" id="crPlayBtn">Play<small id="crPlayNote">Place bet &amp; cross</small></button>
@@ -360,14 +360,14 @@
 
   <div class="cr-modal" id="crModal" role="dialog" aria-modal="true" aria-labelledby="crModalTitle">
     <div class="cr-modal-card">
-      <button type="button" class="cr-modal-close" id="crModalClose" aria-label="Close">Ã—</button>
+      <button type="button" class="cr-modal-close" id="crModalClose" aria-label="Close">×</button>
       <h2 id="crModalTitle">How to play</h2>
       <ol>
         <li>Choose your bet and a difficulty, then press <b>Play</b>. The hen steps onto the first lane.</li>
         <li>Every lane she crosses raises your multiplier. Press <b>GO</b> to hop into the next one.</li>
-        <li>On any lane a car might run her over â€” then the bet is lost.</li>
+        <li>On any lane a car might run her over — then the bet is lost.</li>
         <li>Each lane she survives gets a barrier, and the manhole she crossed turns into a gold coin.</li>
-        <li>Press <b>Cash out</b> at any time to take your bet Ã— the current multiplier.</li>
+        <li>Press <b>Cash out</b> at any time to take your bet × the current multiplier.</li>
         <li>Cross every lane to reach the <b>Golden Egg</b> and win the top multiplier.</li>
       </ol>
       <h3>Difficulty</h3>
@@ -378,7 +378,7 @@
       <h3>Provably fair</h3>
       <p style="margin:0 0 8px;">The whole road is decided when you place the bet, from a secret server seed. Its SHA-256 hash is shown
         before your first step, and the seed is revealed when the road ends. A car hits lane <i>n</i> when
-        <code>HMAC-SHA256(seed, "lane:n")</code> (first 13 hex digits Ã· 16Â¹Â³) is below <code>1 âˆ’ M(nâˆ’1) Ã· M(n)</code>,
+        <code>HMAC-SHA256(seed, "lane:n")</code> (first 13 hex digits ÷ 16¹³) is below <code>1 − M(n−1) ÷ M(n)</code>,
         where M is the lane's multiplier and M(0) is the RTP. Check your last road below.</p>
       <div class="cr-verify" id="crVerify">Finish a road to verify it here.</div>
     </div>
@@ -393,7 +393,7 @@
     const amountEl = $('crAmount'), playBtn = $('crPlayBtn'), goBtn = $('crGoBtn'), cashBtn = $('crCashBtn');
     const activeRow = $('crActiveRow'), msgEl = $('crMsg');
 
-    // Scene art (road, pavement, props, vehicles, effects) â€” assets/js/chicken-scene.js.
+    // Scene art (road, pavement, props, vehicles, effects) — assets/js/chicken-scene.js.
     CRScene.ensure();
     const FX = CRScene.fx;
     // Vehicle catalogue: symbol id, viewBox size, relative weight.
@@ -410,7 +410,7 @@
     let crash = null;             // the car scripted to hit the hen, when one is coming
     let nextSpawn = 0;
 
-    const fmt = (n) => 'â‚¹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmt = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmtBal = (n) => Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmtX = (m) => {
       m = Number(m);
@@ -783,14 +783,14 @@
 
       const info = diffInfo(live ? st.difficulty : difficulty);
       $('crLanesNote').textContent = info.lanes + ' lanes';
-      $('crDiffNote').innerHTML = 'Chance of being hit on lane 1: <b>' + (100 * info.lane1_risk).toFixed(1) + '%</b> Â· top x' + fmtX(info.ladder[info.ladder.length - 1]);
+      $('crDiffNote').innerHTML = 'Chance of being hit on lane 1: <b>' + (100 * info.lane1_risk).toFixed(1) + '%</b> · top x' + fmtX(info.ladder[info.ladder.length - 1]);
 
       const fair = $('crFair');
       if (st.round_ref) {
-        fair.innerHTML = '<span>Round ' + escapeHtml(st.round_ref) + '</span><span>Hash ' + escapeHtml((st.seed_hash || '').slice(0, 24)) + 'â€¦</span><a id="crFairLink">Verify fairness</a>';
+        fair.innerHTML = '<span>Round ' + escapeHtml(st.round_ref) + '</span><span>Hash ' + escapeHtml((st.seed_hash || '').slice(0, 24)) + '…</span><a id="crFairLink">Verify fairness</a>';
         $('crFairLink').onclick = openModal;
       } else {
-        fair.innerHTML = '<span>RTP ' + (config.rtp * 100).toFixed(1) + '% Â· Max win ' + fmt(config.max_win) + '</span><span>Provably fair</span>';
+        fair.innerHTML = '<span>RTP ' + (config.rtp * 100).toFixed(1) + '% · Max win ' + fmt(config.max_win) + '</span><span>Provably fair</span>';
       }
     }
 
@@ -843,7 +843,7 @@
         render(false);
         setBalance(state.balance);
         fillRulesTable();
-        if (state.status === 'active') setMsg('Your road is waiting â€” GO or Cash out.');
+        if (state.status === 'active') setMsg('Your road is waiting — GO or Cash out.');
         requestAnimationFrame(frame);
         loadLive(); setInterval(loadLive, 8000);
       } catch (e) {
@@ -880,7 +880,7 @@
         b.onclick = () => { setAmount(v); sfx('chipStack'); };
         box.appendChild(b);
       });
-      $('crLimits').textContent = 'â‚¹' + config.min_bet + ' â€“ â‚¹' + config.max_bet.toLocaleString('en-IN');
+      $('crLimits').textContent = '₹' + config.min_bet + ' – ₹' + config.max_bet.toLocaleString('en-IN');
     }
     $('crMinus').onclick = () => { const a = readAmount(); setAmount(a <= 10 ? a - 1 : a / 2); };
     $('crPlus').onclick = () => { const a = readAmount(); setAmount(a < 10 ? a + 1 : a * 2); };
@@ -908,7 +908,7 @@
       if (busy || !config) return;
       if (!signedIn) { if (window.openAuthModal) openAuthModal('login'); return; }
       const amount = readAmount();
-      if (amount < config.min_bet || amount > config.max_bet) { setMsg('Bet must be between â‚¹' + config.min_bet + ' and â‚¹' + config.max_bet + '.', true); return; }
+      if (amount < config.min_bet || amount > config.max_bet) { setMsg('Bet must be between ₹' + config.min_bet + ' and ₹' + config.max_bet + '.', true); return; }
       busy = true; renderControls(); setMsg('');
       homeRun++;          // cancel a walk-home / board reset still pending from the last cash-out
       boardReset = true;
@@ -1069,7 +1069,7 @@
       renderVerify();
       loadLive();
       // The game shows its own win / run-over card, as the original does, instead of the site-wide
-      // result popup â€” so the history panel below is refreshed through its own button rather than
+      // result popup — so the history panel below is refreshed through its own button rather than
       // through the popup hook it normally listens to.
       setTimeout(() => { const b = document.querySelector('#cr-history .gh-refresh'); if (b) b.click(); }, 800);
     }
@@ -1103,7 +1103,7 @@
         '<tr><td>' + d.label + '</td><td>' + d.lanes + '</td><td>' + (100 * d.lane1_risk).toFixed(1) + '%</td><td>x' +
         fmtX(d.ladder[0]) + '</td><td>x' + fmtX(d.ladder[d.ladder.length - 1]) + '</td></tr>').join('');
       $('crRulesFoot').textContent = 'Return to player ' + (config.rtp * 100).toFixed(1) + '% at every lane. Maximum win per round ' +
-        fmt(config.max_win) + ' â€” a road that reaches it is cashed out automatically.';
+        fmt(config.max_win) + ' — a road that reaches it is cashed out automatically.';
     }
     function openModal() { $('crModal').classList.add('open'); sfx('modalOpen'); renderVerify(); }
     function closeModal() { $('crModal').classList.remove('open'); sfx('modalClose'); }
@@ -1133,11 +1133,11 @@
       }
       const ok = r.status === 'busted' ? hitLane === r.fire_lane : (hitLane === 0 || hitLane > r.step);
       box.innerHTML =
-        'Round ' + escapeHtml(r.round_ref || '') + ' Â· ' + info.label + '<br>' +
+        'Round ' + escapeHtml(r.round_ref || '') + ' · ' + info.label + '<br>' +
         'Seed: ' + escapeHtml(r.server_seed) + '<br>' +
-        'Hash: ' + escapeHtml(r.seed_hash) + ' <span class="' + (hashOk ? 'ok' : 'bad') + '">' + (hashOk ? 'âœ“ matches' : 'âœ— mismatch') + '</span><br>' +
-        'Car lane from the seed: ' + (hitLane || 'none â€” the road was clear') +
-        ' <span class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'âœ“ consistent with your round' : 'âœ— inconsistent') + '</span>' +
+        'Hash: ' + escapeHtml(r.seed_hash) + ' <span class="' + (hashOk ? 'ok' : 'bad') + '">' + (hashOk ? '✓ matches' : '✗ mismatch') + '</span><br>' +
+        'Car lane from the seed: ' + (hitLane || 'none — the road was clear') +
+        ' <span class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ consistent with your round' : '✗ inconsistent') + '</span>' +
         '<br><span style="color:#8d8c94">(Checked at the current RTP of ' + (config.rtp * 100).toFixed(1) + '%.)</span>';
     }
 
