@@ -4,9 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ball by Ball — Live Cricket Prediction — bet1x</title>
+  <title>Ball by Ball â€” Live Cricket Prediction â€” bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
   <link rel="stylesheet" href="assets/css/cricket.css">
+  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -240,15 +241,15 @@
 
   <div class="ck-shell">
     <aside class="ck-side">
-      <div class="ck-side-h"><span>⋮</span><span>Sports</span></div>
-      <a href="cricket.html">Cricket <span class="chev">›</span></a>
-      <a href="youreleven.html">Your 11 (Fantasy) <span class="chev">›</span></a>
-      <a href="boundarybaazi.html" class="active">Ball by Ball <span class="chev">›</span></a>
+      <div class="ck-side-h"><span>â‹®</span><span>Sports</span></div>
+      <a href="cricket.html">Cricket <span class="chev">â€º</span></a>
+      <a href="youreleven.html">Your 11 (Fantasy) <span class="chev">â€º</span></a>
+      <a href="boundarybaazi.html" class="active">Ball by Ball <span class="chev">â€º</span></a>
       <div class="sub" id="sideMatches"></div>
-      <a href="aviator.html">Vimaan <span class="chev">›</span></a>
-      <a href="win.html">Colour Prediction <span class="chev">›</span></a>
-      <a href="teenpatti.html">Teen Patti <span class="chev">›</span></a>
-      <a href="mining.html">Mines <span class="chev">›</span></a>
+      <a href="aviator.html">Vimaan <span class="chev">â€º</span></a>
+      <a href="win.html">Colour Prediction <span class="chev">â€º</span></a>
+      <a href="teenpatti.html">Teen Patti <span class="chev">â€º</span></a>
+      <a href="mining.html">Mines <span class="chev">â€º</span></a>
     </aside>
   <div class="bb-wrap ck-main" style="max-width:none;padding:0;">
     <div id="disabledNote" class="bb-disabled" style="display:none;">Ball by Ball isn't available right now. Please check back soon.</div>
@@ -293,15 +294,15 @@
             <div class="bb-market-title" id="mkTitle">Next ball</div>
             <div class="bb-market-sub" id="mkSub"></div>
           </div>
-          <div class="bb-timer" id="mkTimerBox"><div class="bb-timer-ring" id="mkRing"><span id="mkSecs">–</span></div></div>
+          <div class="bb-timer" id="mkTimerBox"><div class="bb-timer-ring" id="mkRing"><span id="mkSecs">â€“</span></div></div>
         </div>
-        <div class="bb-runs-bar"><span>Runs ⓘ</span><span id="runsMinMax"></span></div>
+        <div class="bb-runs-bar"><span>Runs â“˜</span><span id="runsMinMax"></span></div>
         <div class="bb-tiles" id="tiles"></div>
         <div class="bb-note-results">Results follow the official ball-by-ball data feed. Prices are each outcome's live share of the pool.</div>
         <div class="bb-slip">
           <div>
             <div class="bb-stake">
-              <button class="step" id="stakeDown" type="button">−</button>
+              <button class="step" id="stakeDown" type="button">âˆ’</button>
               <input type="number" id="stakeInput" inputmode="decimal" value="100" min="10">
               <button class="step" id="stakeUp" type="button">+</button>
             </div>
@@ -370,7 +371,7 @@
 
     function $(id) { return document.getElementById(id); }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-    function money(n) { return '₹' + (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+    function money(n) { return 'â‚¹' + (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
     function now() { return Date.now() + clockSkew; }
     function api(path, opts) {
       return fetch(path, Object.assign({ cache: 'no-store' }, opts || {})).then(function (r) {
@@ -399,7 +400,7 @@
         var s = sc[short];
         return '<div class="bb-team-row"><span>' + esc(name) + '</span><span class="sc">' + (s ? s.runs + '/' + s.wickets + ' <small>(' + s.overs + ')</small>' : '') + '</span></div>';
       }
-      var foot = kind === 'live' ? '<div class="bb-card-cta"><span>' + (m.toss_text ? esc(m.toss_text) : 'In play') + '</span><span class="bet">Bet now ›</span></div>' :
+      var foot = kind === 'live' ? '<div class="bb-card-cta"><span>' + (m.toss_text ? esc(m.toss_text) : 'In play') + '</span><span class="bet">Bet now â€º</span></div>' :
                  kind === 'up' ? (m.start_time_ms ? 'Starts ' + new Date(m.start_time_ms).toLocaleString('en-IN', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) : 'Time TBC') :
                  esc(m.result_text || '');
       var pill = kind === 'live' ? '<span class="bb-pill live">' + (m.status === 'innings_break' ? 'Innings break' : 'Live') + '</span>' :
@@ -419,7 +420,7 @@
         var until = function (ms) { var mins = Math.max(0, Math.round((ms - Date.now()) / 60000)); return mins < 60 ? mins + 'm' : Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm'; };
         $('liveGrid').innerHTML = d.live.length ? d.live.map(function (m) { return card(m, 'live'); }).join('')
           : '<div class="bb-live-empty" style="grid-column:1/-1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></svg></div>'
-            + '<div><div class="a">No match in play right now</div><div class="b">' + (next ? 'Next: ' + esc(next.team_a_short) + ' v ' + esc(next.team_b_short) + ' · starts in ' + until(next.start_time_ms) + '. Ball by Ball opens at the first delivery.' : 'Ball by Ball opens at the first delivery of the next match.') + '</div></div></div>';
+            + '<div><div class="a">No match in play right now</div><div class="b">' + (next ? 'Next: ' + esc(next.team_a_short) + ' v ' + esc(next.team_b_short) + ' Â· starts in ' + until(next.start_time_ms) + '. Ball by Ball opens at the first delivery.' : 'Ball by Ball opens at the first delivery of the next match.') + '</div></div></div>';
         $('upGrid').innerHTML = d.upcoming.length ? d.upcoming.map(function (m) { return card(m, 'up'); }).join('') : '<div class="bb-empty">No upcoming matches scheduled.</div>';
         $('doneGrid').innerHTML = d.completed.length ? d.completed.map(function (m) { return card(m, 'done'); }).join('') : '<div class="bb-empty">Nothing finished recently.</div>';
         $('sideMatches').innerHTML = d.live.map(function (m) { return '<a href="#match/' + encodeURIComponent(m.match_key) + '">' + esc(m.team_a_short) + ' v ' + esc(m.team_b_short) + ' <span class="live">LIVE</span></a>'; }).join('');
@@ -436,14 +437,14 @@
       $('stState').innerHTML = (m.status === 'live' ? '<span class="bb-live-dot" style="display:inline-block;margin-right:6px;"></span>' : '') + (labels[m.status] || m.status);
       if (!cur) {
         $('stBatTeam').textContent = m.team_a + ' vs ' + m.team_b;
-        $('stScore').innerHTML = m.start_time_ms && m.status === 'not_started' ? 'Starts ' + new Date(m.start_time_ms).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : '—';
+        $('stScore').innerHTML = m.start_time_ms && m.status === 'not_started' ? 'Starts ' + new Date(m.start_time_ms).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : 'â€”';
         $('stSub').textContent = m.toss_text || '';
         $('stOther').innerHTML = ''; $('stCrease').innerHTML = ''; $('stOver').innerHTML = '';
       } else {
         $('stBatTeam').textContent = cur.team;
         $('stScore').innerHTML = cur.runs + '/' + cur.wickets + '<small>' + cur.overs + ' ov</small>';
         var sub = 'CRR <b>' + cur.run_rate + '</b>';
-        if (sb.chase) sub += ' · Need <b>' + sb.chase.need + '</b> off <b>' + sb.chase.balls_left + '</b>' + (sb.chase.rrr !== null ? ' · RRR <b>' + sb.chase.rrr + '</b>' : '');
+        if (sb.chase) sub += ' Â· Need <b>' + sb.chase.need + '</b> off <b>' + sb.chase.balls_left + '</b>' + (sb.chase.rrr !== null ? ' Â· RRR <b>' + sb.chase.rrr + '</b>' : '');
         $('stSub').innerHTML = sub;
         var other = sb.innings.filter(function (i) { return i.innings !== cur.innings; }).map(function (i) {
           return '<div style="font-size:12px;color:#aab3d8;">' + esc(i.team_short) + '</div><div style="font-family:var(--font-display);font-weight:700;color:#fff;">' + i.runs + '/' + i.wickets + ' <small style="color:#aab3d8;">(' + i.overs + ')</small></div>';
@@ -457,10 +458,10 @@
         // Newest ball first (the feed lists the over in bowling order), matching Recent Result.
         $('stOver').innerHTML = '<span class="lbl">This over</span>' + (sb.this_over || []).slice().reverse().map(function (t) { return '<span class="bb-ball ' + ballClass(t) + '">' + esc(t) + '</span>'; }).join('');
       }
-      var st = m.stalled ? 'Live data interrupted — markets are paused and open bets are refunded.' :
+      var st = m.stalled ? 'Live data interrupted â€” markets are paused and open bets are refunded.' :
                m.status === 'completed' ? (m.result_text || 'Match finished') :
                m.status === 'abandoned' ? (m.result_text || 'Match abandoned') :
-               m.status === 'innings_break' ? 'Innings break — the next market opens when play resumes.' :
+               m.status === 'innings_break' ? 'Innings break â€” the next market opens when play resumes.' :
                (m.toss_text || '');
       $('stStatus').textContent = st;
       $('stStatus').style.display = st ? '' : 'none';
@@ -478,8 +479,8 @@
       (state.my_bets || []).forEach(function (b) { mine[b.outcome] = (mine[b.outcome] || 0) + b.stake; });
       var open = r && r.status === 'OPEN' && r.seconds_left > 0;
 
-      $('mkTitle').textContent = r ? 'Next ball · ' + r.label : (state.match.status === 'live' ? 'Waiting for the next ball' : 'No market open');
-      $('mkSub').innerHTML = r ? ('Pool <b>' + money(r.book ? r.book.pool : 0) + '</b> · winners share it, ' + r.rake_pct + '% fee') :
+      $('mkTitle').textContent = r ? 'Next ball Â· ' + r.label : (state.match.status === 'live' ? 'Waiting for the next ball' : 'No market open');
+      $('mkSub').innerHTML = r ? ('Pool <b>' + money(r.book ? r.book.pool : 0) + '</b> Â· winners share it, ' + r.rake_pct + '% fee') :
         (state.match.status === 'live' ? 'The market opens the moment the last ball is recorded.' : 'Markets run while the match is live.');
 
       $('tiles').innerHTML = state.outcomes.map(function (o) {
@@ -487,18 +488,18 @@
         var win = state.last_round && state.last_round.outcome === o.key && !r;
         return '<div class="bb-tile k-' + esc(o.key) + (selected === o.key ? ' sel' : '') + (win ? ' win' : '') + '" data-k="' + esc(o.key) + '">'
           + (mine[o.key] ? '<span class="mine">' + money(mine[o.key]) + '</span>' : '')
-          + '<div class="px"><b>' + (b.multiplier ? b.multiplier.toFixed(2) : '—') + '</b><span>' + (b.stake ? money(b.stake) : 'no bets') + '</span></div>'
+          + '<div class="px"><b>' + (b.multiplier ? b.multiplier.toFixed(2) : 'â€”') + '</b><span>' + (b.stake ? money(b.stake) : 'no bets') + '</span></div>'
           + '<div class="lb">' + esc(o.label.toUpperCase()) + ' <small>' + (b.share_pct ? b.share_pct + '%' : '') + '</small></div></div>';
       }).join('');
 
       var susp = $('suspended');
       if (r && !open) {
         susp.classList.add('on');
-        $('suspendedSub').textContent = 'Betting is closed for ' + r.label + ' — waiting for the ball';
+        $('suspendedSub').textContent = 'Betting is closed for ' + r.label + ' â€” waiting for the ball';
       } else if (!r) {
         susp.classList.add('on');
         susp.querySelector('b').textContent = state.match.status === 'live' ? 'NEXT BALL' : (state.match.status === 'innings_break' ? 'INNINGS BREAK' : 'MARKET CLOSED');
-        $('suspendedSub').textContent = state.match.status === 'live' ? 'Opening the next market…' : '';
+        $('suspendedSub').textContent = state.match.status === 'live' ? 'Opening the next marketâ€¦' : '';
       } else {
         susp.classList.remove('on');
         susp.querySelector('b').textContent = 'BALL RUNNING';
@@ -510,7 +511,7 @@
 
       $('myBall').innerHTML = (state.my_bets || []).map(function (b) {
         var bk = bookBy[b.outcome];
-        var est = bk && bk.multiplier ? ' · est. return ' + money(b.stake * bk.multiplier) : '';
+        var est = bk && bk.multiplier ? ' Â· est. return ' + money(b.stake * bk.multiplier) : '';
         return '<div class="bb-mine-row"><span>' + money(b.stake) + ' on <b>' + esc((state.outcomes.find(function (o) { return o.key === b.outcome; }) || {}).label || b.outcome) + '</b>' + est + '</span><span class="bb-tag ' + b.status + '">' + b.status + '</span></div>';
       }).join('');
     }
@@ -524,7 +525,7 @@
       if (!selected) { btn.disabled = true; btn.firstChild.textContent = 'Select an outcome'; $('placeSub').textContent = ''; return; }
       btn.disabled = busy || stake <= 0;
       var o = (state.outcomes.find(function (x) { return x.key === selected; }) || {}).label || selected;
-      btn.firstChild.textContent = busy ? 'Placing…' : 'Bet ' + money(stake) + ' on ' + o;
+      btn.firstChild.textContent = busy ? 'Placingâ€¦' : 'Bet ' + money(stake) + ' on ' + o;
       // Projected return if the pool stayed as it is, including this stake.
       var bk = (r.book.outcomes.find(function (x) { return x.key === selected; }) || {});
       var pool = (r.book.pool || 0) + stake, onIt = (bk.stake || 0) + stake;
@@ -534,7 +535,7 @@
 
     function tickTimer() {
       var r = state && state.round;
-      if (!r || r.status !== 'OPEN') { $('mkSecs').textContent = r ? '0' : '–'; $('mkRing').style.setProperty('--p', 0); return; }
+      if (!r || r.status !== 'OPEN') { $('mkSecs').textContent = r ? '0' : 'â€“'; $('mkRing').style.setProperty('--p', 0); return; }
       var left = Math.max(0, (r.closes_ms - now()) / 1000);
       var total = Math.max(1, (r.closes_ms - r.opened_ms) / 1000);
       $('mkSecs').textContent = Math.ceil(left);
@@ -543,7 +544,7 @@
     }
 
     // The big flash shows each ball's result the moment the ball arrives (state.latest_ball). The money
-    // side — the round's settlement and the "You won" toast — follows after the confirmation hold.
+    // side â€” the round's settlement and the "You won" toast â€” follows after the confirmation hold.
     var lastBallUid = null;
     function flashBall(ball) {
       if (!ball || ball.uid === lastBallUid) return;
@@ -574,12 +575,12 @@
     function renderStrip() {
       $('strip').className = 'ck-recent';
       $('strip').innerHTML = '<b>Recent Result</b>' + (state.recent || []).slice().reverse().map(function (r) {
-        var t = r.void_reason ? '—' : shortOutcome(r.outcome);
+        var t = r.void_reason ? 'â€”' : shortOutcome(r.outcome);
         return '<span class="ck-ball ' + (r.void_reason ? 'bX' : outcomeClass(r.outcome)) + '" title="' + esc(r.label) + '">' + esc(t) + '</span>';
       }).join('');
       return;
       $('strip').innerHTML = (state.recent || []).slice().reverse().map(function (r) {
-        var t = r.void_reason ? '—' : shortOutcome(r.outcome);
+        var t = r.void_reason ? 'â€”' : shortOutcome(r.outcome);
         return '<div class="bb-res"><span class="bb-ball ' + (r.void_reason ? '' : outcomeClass(r.outcome)) + '">' + esc(t) + '</span>' + esc(r.over_no + '.' + r.ball_no) + '</div>';
       }).join('');
     }
@@ -598,7 +599,7 @@
       var sb = state.scoreboard;
       if (!sb.innings.length) { $('panel-scorecard').innerHTML = '<div class="bb-empty">The scorecard fills in once play starts.</div>'; return; }
       $('panel-scorecard').innerHTML = '<div class="bb-scorecard">' + sb.innings.map(function (inn) {
-        return '<div><h4>' + esc(inn.team) + ' — ' + inn.runs + '/' + inn.wickets + ' (' + inn.overs + ' ov) · Extras ' + inn.extras + '</h4>'
+        return '<div><h4>' + esc(inn.team) + ' â€” ' + inn.runs + '/' + inn.wickets + ' (' + inn.overs + ' ov) Â· Extras ' + inn.extras + '</h4>'
           + '<table class="bb-table"><thead><tr><th>Batter</th><th></th><th style="text-align:right">R</th><th style="text-align:right">B</th><th style="text-align:right">4s</th><th style="text-align:right">6s</th><th style="text-align:right">SR</th></tr></thead><tbody>'
           + inn.batting.map(function (b) { return '<tr><td>' + esc(b.name) + '</td><td style="color:var(--text-dim);font-size:12px;">' + esc(b.out || 'not out') + '</td><td class="num">' + b.runs + '</td><td class="num">' + b.balls + '</td><td class="num">' + b.fours + '</td><td class="num">' + b.sixes + '</td><td class="num">' + b.sr + '</td></tr>'; }).join('')
           + '</tbody></table><table class="bb-table" style="margin-top:8px;"><thead><tr><th>Bowler</th><th style="text-align:right">O</th><th style="text-align:right">R</th><th style="text-align:right">W</th><th style="text-align:right">Econ</th></tr></thead><tbody>'
@@ -611,12 +612,12 @@
       var l = state.limits;
       $('panel-rules').innerHTML = '<div class="bb-rules">'
         + '<h4>How it works</h4><ul><li>Pick what the next delivery will produce: <b>0, 1, 2, 3, 4 or 6 runs</b>, a <b>Wicket</b>, or an <b>Extra</b> (wide or no-ball).</li>'
-        + '<li>Each ball has its own market. It opens as soon as the previous ball is recorded and closes after ' + l.window_seconds + ' seconds — well before the next ball is bowled. While the ball is in play the market shows <b>BALL RUNNING</b>.</li>'
-        + '<li>Stakes from ₹' + l.min_stake + ' to ₹' + l.max_stake + ' per bet, up to ₹' + l.max_user_stake_per_ball + ' per ball. You can back more than one outcome.</li></ul>'
-        + '<h4>Payouts — a shared pool</h4><ul><li>All stakes on a ball form one pool. A ' + l.rake_pct + '% fee is taken and the rest is shared by everyone who picked the right outcome, in proportion to their stake.</li>'
+        + '<li>Each ball has its own market. It opens as soon as the previous ball is recorded and closes after ' + l.window_seconds + ' seconds â€” well before the next ball is bowled. While the ball is in play the market shows <b>BALL RUNNING</b>.</li>'
+        + '<li>Stakes from â‚¹' + l.min_stake + ' to â‚¹' + l.max_stake + ' per bet, up to â‚¹' + l.max_user_stake_per_ball + ' per ball. You can back more than one outcome.</li></ul>'
+        + '<h4>Payouts â€” a shared pool</h4><ul><li>All stakes on a ball form one pool. A ' + l.rake_pct + '% fee is taken and the rest is shared by everyone who picked the right outcome, in proportion to their stake.</li>'
         + '<li>The multiplier on each tile is what it would pay right now; it moves as people bet and is final when betting closes.</li>'
         + '<li>If nobody picked the right outcome, every bet on that ball loses. A winner is never paid back less than their stake.</li></ul>'
-        + '<h4>How a ball is settled</h4><ul><li><b>Extra</b>: any wide or no-ball — including a no-ball hit for six, or a stumping off a wide.</li>'
+        + '<h4>How a ball is settled</h4><ul><li><b>Extra</b>: any wide or no-ball â€” including a no-ball hit for six, or a stumping off a wide.</li>'
         + '<li><b>Wicket</b>: any dismissal on a legal ball, run-outs included. Retired hurt is not a wicket.</li>'
         + '<li><b>Runs</b>: the total the ball added, byes and leg-byes included. A ball worth 5 or 7+ runs is not listed, so that market is voided and refunded.</li></ul>'
         + '<h4>When a market is voided (full refund)</h4><ul><li>The ball arrived before betting could be confirmed closed (a very quick delivery or a delayed data update).</li>'
@@ -628,8 +629,8 @@
       if (!window.getCurrentUser || !getCurrentUser()) { $('panel-mybets').innerHTML = '<div class="bb-empty">Log in to see your bets.</div>'; return; }
       api('api/cricket/bbb/my-bets?limit=60').then(function (d) {
         var rows = d.bets.filter(function (b) { return b.match_key === matchKey; }).map(function (b) {
-          var amt = b.status === 'WON' ? '+' + money(b.payout) : (b.status === 'REFUNDED' ? money(b.payout) : (b.status === 'LOST' ? '−' + money(b.stake) : ''));
-          return '<tr><td>' + esc(b.label) + '</td><td>' + esc(b.outcome_label) + '</td><td class="num">' + money(b.stake) + '</td><td>' + (b.result_label ? esc(b.result_label) : (b.void_reason ? 'Void' : '—')) + '</td><td><span class="bb-tag ' + b.status + '">' + b.status + '</span></td><td class="num">' + amt + '</td></tr>';
+          var amt = b.status === 'WON' ? '+' + money(b.payout) : (b.status === 'REFUNDED' ? money(b.payout) : (b.status === 'LOST' ? 'âˆ’' + money(b.stake) : ''));
+          return '<tr><td>' + esc(b.label) + '</td><td>' + esc(b.outcome_label) + '</td><td class="num">' + money(b.stake) + '</td><td>' + (b.result_label ? esc(b.result_label) : (b.void_reason ? 'Void' : 'â€”')) + '</td><td><span class="bb-tag ' + b.status + '">' + b.status + '</span></td><td class="num">' + amt + '</td></tr>';
         }).join('');
         $('panel-mybets').innerHTML = rows ? '<table class="bb-table"><thead><tr><th>Ball</th><th>Pick</th><th style="text-align:right">Stake</th><th>Result</th><th></th><th style="text-align:right">P/L</th></tr></thead><tbody>' + rows + '</tbody></table>'
           : '<div class="bb-empty">No bets on this match yet.</div>';
@@ -670,7 +671,7 @@
       var stake = Number($('stakeInput').value);
       $('betErr').textContent = '';
       if (!r || !selected) return;
-      if (!(stake >= state.limits.min_stake)) { $('betErr').textContent = 'Minimum stake is ₹' + state.limits.min_stake + '.'; return; }
+      if (!(stake >= state.limits.min_stake)) { $('betErr').textContent = 'Minimum stake is â‚¹' + state.limits.min_stake + '.'; return; }
       busy = true; updatePlaceButton();
       api('api/cricket/bbb/' + encodeURIComponent(matchKey) + '/bet', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },

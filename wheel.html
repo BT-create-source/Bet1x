@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wheel — bet1x</title>
+  <title>Wheel â€” bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
   <link rel="stylesheet" href="assets/css/game-shell.css?v=20261014i">
   <link rel="stylesheet" href="assets/css/originals.css?v=20261110-amount-style">
@@ -27,8 +27,9 @@
     <div id="headerAuthArea"></div>
   </nav>
   <main class="og-wrap" id="og"></main>
-  <div class="footer">bet1x — play responsibly; 18+ only.</div>
+  <div class="footer">bet1x â€” play responsibly; 18+ only.</div>
 
+  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -66,13 +67,13 @@
       controls:
         '<div class="og-field"><div class="og-lbl"><span>Risk</span></div><div class="og-seg" id="whRisk"><button type="button" data-v="low" data-og-lock>Low</button><button type="button" data-v="medium" data-og-lock>Medium</button><button type="button" data-v="high" data-og-lock>High</button></div></div>' +
         '<div class="og-field"><div class="og-lbl"><span>Segments</span></div><div class="og-seg" id="whSegs"><button type="button" data-v="10" data-og-lock>10</button><button type="button" data-v="20" data-og-lock>20</button><button type="button" data-v="30" data-og-lock>30</button></div></div>',
-      stage: '<div class="wh-box"><div class="wh-pointer"></div><svg class="wh-svg" id="whSvg" viewBox="0 0 200 200"></svg><div class="wh-hub"><span id="whHub">—</span><small>multiplier</small></div></div><div class="wh-legend" id="whLegend"></div>',
+      stage: '<div class="wh-box"><div class="wh-pointer"></div><svg class="wh-svg" id="whSvg" viewBox="0 0 200 200"></svg><div class="wh-hub"><span id="whHub">â€”</span><small>multiplier</small></div></div><div class="wh-legend" id="whLegend"></div>',
       howto: (info, cfg) => 'Choose a <b>risk</b> and how many <b>segments</b>, then spin. You win the multiplier the pointer stops on. ' +
         'Low risk wins often with small multipliers; High risk mostly misses but carries the biggest prize. Every layout pays back <b>' + (cfg.rtp * 100).toFixed(0) + '%</b> on average.',
       collect: () => ({ risk, segments: segs }),
-      resultText: (r) => '<b>' + Orig.fmtMult(r.result.multiplier) + '</b> <span style="color:var(--text-dim)">' + r.params.risk + ' · ' + r.params.segments + '</span>',
+      resultText: (r) => '<b>' + Orig.fmtMult(r.result.multiplier) + '</b> <span style="color:var(--text-dim)">' + r.params.risk + ' Â· ' + r.params.segments + '</span>',
       verifyFloats: 1,
-      verify: (f, r) => 'Segment = floor(' + f[0].toFixed(8) + ' × ' + r.params.segments + ') = <b>' + Math.floor(f[0] * r.params.segments) + '</b> (counted clockwise from the top)',
+      verify: (f, r) => 'Segment = floor(' + f[0].toFixed(8) + ' Ã— ' + r.params.segments + ') = <b>' + Math.floor(f[0] * r.params.segments) + '</b> (counted clockwise from the top)',
       onMount: () => {
         document.querySelectorAll('#whRisk button').forEach((b) => { b.onclick = () => { risk = b.dataset.v; draw(); Orig.sound('click'); }; });
         document.querySelectorAll('#whSegs button').forEach((b) => { b.onclick = () => { segs = +b.dataset.v; draw(); Orig.sound('click'); }; });
@@ -84,7 +85,7 @@
         const target = -(round.result.position_degrees != null ? round.result.position_degrees : (i + 0.5) * step);
         const base = rot - (rot % 360);
         rot = base + 360 * 5 + ((target % 360) + 360) % 360;
-        $('whHub').textContent = '…';
+        $('whHub').textContent = 'â€¦';
         $('whSvg').style.transform = 'rotate(' + rot + 'deg)';
         Orig.sound('tick');
         await Orig.sleep(3450);

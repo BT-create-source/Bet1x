@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>bet1x — Live Prediction Exchange</title>
+  <title>bet1x â€” Live Prediction Exchange</title>
 
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
   <link rel="stylesheet" href="assets/css/game-shell.css?v=20261014i">
@@ -17,8 +17,8 @@
   <!-- Dismissible top promo strip (docs/NEW-DESIGN section 4.1) -->
   <div class="promo-strip" id="promoStrip">
     <button type="button" class="promo-strip-close"
-      onclick="document.getElementById('promoStrip').style.display='none';" aria-label="Dismiss">×</button>
-    <span class="promo-strip-text">Get the bet1x experience — all your favourite games, one account</span>
+      onclick="document.getElementById('promoStrip').style.display='none';" aria-label="Dismiss">Ã—</button>
+    <span class="promo-strip-text">Get the bet1x experience â€” all your favourite games, one account</span>
     <a href="#games" class="promo-strip-cta">Explore</a>
   </div>
 
@@ -26,7 +26,7 @@
   <nav class="navbar exchange-header">
     <div style="display:flex; align-items:center; gap:12px;">
       <button class="mobile-hamburger-btn" onclick="toggleMobileDrawer()"
-        style="background:none; border:none; color:var(--text); font-size:24px; cursor:pointer; padding:0; display:flex; align-items:center; justify-content:center; height:32px; width:32px;">☰</button>
+        style="background:none; border:none; color:var(--text); font-size:24px; cursor:pointer; padding:0; display:flex; align-items:center; justify-content:center; height:32px; width:32px;">â˜°</button>
       <div class="exchange-logo-box">
         Bet1x
       </div>
@@ -48,7 +48,7 @@
 
       <!-- Live Winning Ticker -->
       <div class="ticker-wrap">
-        <div class="ticker-title">🔊</div>
+        <div class="ticker-title">ðŸ”Š</div>
         <div class="ticker-container">
           <div class="ticker-track" id="liveTickerTrack">
             <span class="ticker-item">Welcome to bet1x Live Exchange! Play responsibly.</span>
@@ -71,8 +71,8 @@
         </div>
         <!-- Prev/Next arrows -->
         <button type="button" class="banner-arrow banner-arrow--prev" id="bannerPrev"
-          aria-label="Previous slide">‹</button>
-        <button type="button" class="banner-arrow banner-arrow--next" id="bannerNext" aria-label="Next slide">›</button>
+          aria-label="Previous slide">â€¹</button>
+        <button type="button" class="banner-arrow banner-arrow--next" id="bannerNext" aria-label="Next slide">â€º</button>
         <!-- Navigation dots -->
         <div class="banner-dots" id="bannerDots">
           <span class="banner-dot active" data-index="0"></span>
@@ -106,7 +106,7 @@
       <!-- Cricket match odds, between the game tabs and the Universe Games bar: the next 5 matches (live first), same feed as cricket.html. Hidden entirely
            when the cricket games are switched off or nothing is scheduled. -->
       <section class="hck" id="homeCricket" hidden>
-        <div class="hck-h"><span>Cricket · Match Odds</span><a href="cricket.html">View all ›</a></div>
+        <div class="hck-h"><span>Cricket Â· Match Odds</span><a href="cricket.html">View all â€º</a></div>
         <div class="hck-cols hck-head"><div></div><div></div><div class="h">1</div><div class="h"></div><div class="h">2</div><div class="h"></div></div>
         <div id="homeCricketRows"></div>
       </section>
@@ -119,7 +119,7 @@
         .hck-head .h { text-align: center; font-size: 12px; font-weight: 800; color: var(--text-dim, #9aa3c7); padding: 2px 0; }
         .hck-row { border-top: 1px solid rgba(255,255,255,.07); cursor: pointer; }
         .hck-row:hover { background: rgba(255,255,255,.03); }
-        /* The full match name always shows: it wraps onto a second line rather than being cut with "…". */
+        /* The full match name always shows: it wraps onto a second line rather than being cut with "â€¦". */
         .hck-row .nm { padding: 6px 12px; font-size: 15px; line-height: 1.25; min-width: 0; white-space: normal; overflow-wrap: anywhere; font-weight: 700; color: var(--text, #fff); }
         .hck-row .nm small { display: block; color: var(--text-dim, #9aa3c7); font-weight: 600; font-size: 12.5px; margin-top: 2px; }
         .hck-mk { display: flex; align-items: center; gap: 4px; padding: 0 8px 0 4px; }
@@ -133,7 +133,7 @@
         .hck-px { display: flex; align-items: center; justify-content: center; font-family: var(--font-mono, monospace); font-weight: 700; font-size: 14.5px; color: #fff; margin: 3px 0; border-radius: 4px; }
         .hck-px.b { background: #2f6fd6; } .hck-px.l { background: #d2507d; }
         .hck-px.s { background: rgba(255,255,255,.03); color: var(--text-dim, #9aa3c7); font-size: 12px; grid-column: span 4; }
-        /* Phones: no prices on the home screen — the full name and the market badges; tap for the match. */
+        /* Phones: no prices on the home screen â€” the full name and the market badges; tap for the match. */
         @media (max-width: 760px) {
           .hck-cols { grid-template-columns: minmax(0, 1fr) auto; }
           .hck-head { display: none; }
@@ -148,11 +148,11 @@
           function row(m, live) {
             var o = m.odds, a = o && o.runners && o.runners[0], b = o && o.runners && o.runners[1];
             var cell = function (v, cls) { return '<div class="hck-px ' + cls + (v ? '' : ' e') + '">' + (v ? esc(v) : '0') + '</div>'; };
-            // Prices show whenever the match has them — including between balls, when the market is briefly
+            // Prices show whenever the match has them â€” including between balls, when the market is briefly
             // suspended; the home screen does not show a suspension status.
             // Priced = the match really has prices: a live match (its prices show between balls too), or an
             // upcoming one whose pre-match market is OPEN. An unpriced fixture still carries the engine's
-            // placeholder numbers with the market closed ("Opens when play starts") — those do not count.
+            // placeholder numbers with the market closed ("Opens when play starts") â€” those do not count.
             var priced = !!(a && b && a.back && b.back && (live || (o && o.open)));
             var cells = priced ? cell(a.back, 'b') + cell(a.lay, 'l') + cell(b.back, 'b') + cell(b.lay, 'l')
               : cell(null, 'b') + cell(null, 'l') + cell(null, 'b') + cell(null, 'l');   // not priced yet: listed, with empty boxes
@@ -161,11 +161,11 @@
             var key = encodeURIComponent(m.match_key);
             var badges = '<div class="hck-mk">'
               + '<a class="bm" href="cricket.html#match/' + key + '" title="Bookmaker">BM</a>'
-              + '<a class="f" href="cricket.html#match/' + key + '" title="Fancy' + (live ? '' : ' — opens when play starts') + '">F</a>'
-              + '<a class="s" href="boundarybaazi.html#match/' + key + '" title="Ball by Ball' + (live ? '' : ' — opens at the first ball') + '">S</a>'
+              + '<a class="f" href="cricket.html#match/' + key + '" title="Fancy' + (live ? '' : ' â€” opens when play starts') + '">F</a>'
+              + '<a class="s" href="boundarybaazi.html#match/' + key + '" title="Ball by Ball' + (live ? '' : ' â€” opens at the first ball') + '">S</a>'
               + '</div>';
             var when = live
-              ? '<span class="inplay">● In-Play</span> ' + esc((m.score || []).map(function (s) { return s.team_short + ' ' + s.runs + '/' + s.wickets + ' (' + s.overs + ')'; }).join(' · '))
+              ? '<span class="inplay">â— In-Play</span> ' + esc((m.score || []).map(function (s) { return s.team_short + ' ' + s.runs + '/' + s.wickets + ' (' + s.overs + ')'; }).join(' Â· '))
               : (m.start_time_ms ? esc(new Date(m.start_time_ms).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: 'numeric', minute: '2-digit' })) : '');
             return '<div class="hck-cols hck-row" data-key="' + esc(m.match_key) + '"><div class="nm">' + esc(m.team_a) + ' v ' + esc(m.team_b)
               + '<small>' + when + '</small></div>' + badges + cells + '</div>';
@@ -200,12 +200,12 @@
         Universe Games
       </div>
       <div class="exchange-tabs-bar" id="gameCategoryTabs">
-        <button class="exchange-tab-btn active" data-filter="all">🔥 All Games</button>
-        <button class="exchange-tab-btn" data-filter="crash">⚡ Crash & Fast</button>
+        <button class="exchange-tab-btn active" data-filter="all">ðŸ”¥ All Games</button>
+        <button class="exchange-tab-btn" data-filter="crash">âš¡ Crash & Fast</button>
         <button class="exchange-tab-btn" data-filter="originals">Originals</button>
-        <button class="exchange-tab-btn" data-filter="cards">🃏 Live Cards</button>
-        <button class="exchange-tab-btn" data-feature="cricket" data-filter="cricket">🏏 Cricket</button>
-        <button class="exchange-tab-btn" data-filter="color">🎨 Color Win</button>
+        <button class="exchange-tab-btn" data-filter="cards">ðŸƒ Live Cards</button>
+        <button class="exchange-tab-btn" data-feature="cricket" data-filter="cricket">ðŸ Cricket</button>
+        <button class="exchange-tab-btn" data-filter="color">ðŸŽ¨ Color Win</button>
       </div>
 
       <!-- Rich Contextual Game Showcase (Cover Image Boxes, No Emojis) -->
@@ -281,7 +281,7 @@
 
           <!-- Game 4b: Chicken Road -->
           <a href="chickenroad.html" class="game-cover-card" data-category="all crash popular"
-            title="Chicken Road — cross the traffic, cash out before a car gets you">
+            title="Chicken Road â€” cross the traffic, cash out before a car gets you">
             <img class="game-cover-card-bg" data-src="assets/game_chickenroad.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
             <div class="game-cover-card-overlay"></div>
             <div class="game-cover-top">
@@ -298,7 +298,7 @@
 
           <!-- Game 4d: Tower Rush -->
           <a href="towerrush.html" class="game-cover-card" data-category="all crash popular"
-            title="Tower Rush — stack floors, multiply your bet, cash out before it falls">
+            title="Tower Rush â€” stack floors, multiply your bet, cash out before it falls">
             <img class="game-cover-card-bg" data-src="assets/game_towerrush.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
             <div class="game-cover-card-overlay"></div>
             <div class="game-cover-top">
@@ -494,14 +494,14 @@
 
       <!-- Compact Global Quick Stats Bar.
            Values are computed from the clock by updateQuickStats() at the bottom of this file, not
-           hardcoded — the previous fixed 14,812 / 345,129 / 4.8M / 97.2% never moved, so anyone who
+           hardcoded â€” the previous fixed 14,812 / 345,129 / 4.8M / 97.2% never moved, so anyone who
            opened the site twice could see it was decoration. The markup ships empty placeholders so
            a stale figure can never be what a visitor is left looking at if the script fails. -->
       <div class="exchange-quick-stats">
-        <div class="quick-stat-item">👥 Active: <strong style="color:var(--green)" id="qsActive">—</strong></div>
-        <div class="quick-stat-item">🎯 Bets Today: <strong style="color:var(--gold-deep)" id="qsBets">—</strong></div>
-        <div class="quick-stat-item">💰 Volume: <strong style="color:var(--violet)" id="qsVolume">—</strong></div>
-        <div class="quick-stat-item">⚡ Payout: <strong style="color:#00e676" id="qsPayout">—</strong></div>
+        <div class="quick-stat-item">ðŸ‘¥ Active: <strong style="color:var(--green)" id="qsActive">â€”</strong></div>
+        <div class="quick-stat-item">ðŸŽ¯ Bets Today: <strong style="color:var(--gold-deep)" id="qsBets">â€”</strong></div>
+        <div class="quick-stat-item">ðŸ’° Volume: <strong style="color:var(--violet)" id="qsVolume">â€”</strong></div>
+        <div class="quick-stat-item">âš¡ Payout: <strong style="color:#00e676" id="qsPayout">â€”</strong></div>
       </div>
     </main>
 
@@ -513,34 +513,34 @@
       <ul class="exchange-menu-list">
         <li class="exchange-menu-item"
           style="background: rgba(201,160,84,0.12); border: 1px solid var(--gold); border-radius:4px; margin-bottom:6px;">
-          <a href="cashier.html" style="color:var(--gold-deep); font-weight:800;">💰 Wallet & Deposit <span
-              class="exchange-menu-chevron">›</span></a>
+          <a href="cashier.html" style="color:var(--gold-deep); font-weight:800;">ðŸ’° Wallet & Deposit <span
+              class="exchange-menu-chevron">â€º</span></a>
         </li>
         <li class="exchange-menu-item"><a href="aviator.html">Vimaan (Aviator) <span
-              class="exchange-menu-chevron">›</span></a></li>
+              class="exchange-menu-chevron">â€º</span></a></li>
         <li class="exchange-menu-item"><a href="win.html">Sapre (30s Color) <span
-              class="exchange-menu-chevron">›</span></a></li>
+              class="exchange-menu-chevron">â€º</span></a></li>
         <li class="exchange-menu-item"><a href="win1.html">Becone (1m Color) <span
-              class="exchange-menu-chevron">›</span></a></li>
+              class="exchange-menu-chevron">â€º</span></a></li>
         <li class="exchange-menu-item"><a href="win2.html">Emred (3m Color) <span
-              class="exchange-menu-chevron">›</span></a></li>
+              class="exchange-menu-chevron">â€º</span></a></li>
         <li class="exchange-menu-item"><a href="win3.html">VIP (5m Color) <span
-              class="exchange-menu-chevron">›</span></a></li>
+              class="exchange-menu-chevron">â€º</span></a></li>
         <li class="exchange-menu-item"><a href="teenpatti.html">Teen Patti <span
-              class="exchange-menu-chevron">›</span></a></li>
+              class="exchange-menu-chevron">â€º</span></a></li>
         <li class="exchange-menu-item"><a href="mining.html">Mines Game <span
-              class="exchange-menu-chevron">›</span></a></li>
+              class="exchange-menu-chevron">â€º</span></a></li>
         <li class="exchange-menu-item"><a href="chickenroad.html">Chicken Road <span
-              class="exchange-menu-chevron">›</span></a></li>
+              class="exchange-menu-chevron">â€º</span></a></li>
         <li class="exchange-menu-item"><a href="towerrush.html">Tower Rush <span
-              class="exchange-menu-chevron">›</span></a></li>
+              class="exchange-menu-chevron">â€º</span></a></li>
         <li class="exchange-menu-item"><a href="astronaut.html">Astronaut <span
-              class="exchange-menu-chevron">›</span></a></li>
-        <li data-feature="cricket" class="exchange-menu-item"><a href="cricket.html">Cricket — Match Odds, Bookmaker &amp; Fancy</a></li>
+              class="exchange-menu-chevron">â€º</span></a></li>
+        <li data-feature="cricket" class="exchange-menu-item"><a href="cricket.html">Cricket â€” Match Odds, Bookmaker &amp; Fancy</a></li>
         <li data-feature="cricket" class="exchange-menu-item"><a href="youreleven.html">Your 11 (Fantasy Cricket)
-            <span class="exchange-menu-chevron">›</span></a></li>
+            <span class="exchange-menu-chevron">â€º</span></a></li>
         <li data-feature="cricket" class="exchange-menu-item"><a href="boundarybaazi.html">Ball by Ball <span
-              class="exchange-menu-chevron">›</span></a></li>
+              class="exchange-menu-chevron">â€º</span></a></li>
       </ul>
 
       <!-- Simulated Live Chat Box -->
@@ -566,14 +566,15 @@
   </div>
 
   <div class="footer">
-    bet1x — live prediction exchange. Play responsibly; 18+ only.
+    bet1x â€” live prediction exchange. Play responsibly; 18+ only.
   </div>
 
+  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js?v=2"></script>
   <script>
-    // ═══════ Banner Slideshow (Guaranteed Auto-Sliding Track) ═══════
+    // â•â•â•â•â•â•â• Banner Slideshow (Guaranteed Auto-Sliding Track) â•â•â•â•â•â•â•
     (function () {
       const track = document.getElementById('bannerTrack');
       const dots = document.querySelectorAll('.banner-dot');
@@ -809,7 +810,7 @@
       function renderChatArray(arr) {
         chatMessages.innerHTML = arr.map(msg => {
           // Chat is free-form, attacker-controlled text rendered into every visitor's browser.
-          // Both fields MUST be escaped — see escapeHtml() in ui-common.js. uColor is derived from
+          // Both fields MUST be escaped â€” see escapeHtml() in ui-common.js. uColor is derived from
           // a fixed palette by hash, so it is not user-controlled and needs no escaping.
           const uName = escapeHtml(msg.username || 'Anonymous');
           const text = escapeHtml(msg.message || '');
@@ -879,13 +880,13 @@
        and it was the only element requiring the body bottom padding in the <=768px media
        query, which is removed alongside it in assets/css/style.css. -->
 
-  <!-- Floating action stack (docs/NEW-DESIGN section: visual pattern only — see chat reply for
+  <!-- Floating action stack (docs/NEW-DESIGN section: visual pattern only â€” see chat reply for
        why the reference's Telegram/Facebook/WhatsApp icons aren't reproduced here). Both point at
        real, already-existing destinations on this page. -->
   <div class="fab-stack">
     <a href="#liveChatMessages" class="fab-btn fab-btn--support" title="Live chat"
-      onclick="document.getElementById('liveChatMessages')?.scrollIntoView({behavior:'smooth'}); document.getElementById('liveChatInput')?.focus();">💬</a>
-    <a href="cashier.html" class="fab-btn fab-btn--bonus" title="Wallet & Deposit">💰</a>
+      onclick="document.getElementById('liveChatMessages')?.scrollIntoView({behavior:'smooth'}); document.getElementById('liveChatInput')?.focus();">ðŸ’¬</a>
+    <a href="cashier.html" class="fab-btn fab-btn--bonus" title="Wallet & Deposit">ðŸ’°</a>
   </div>
 
   <!-- Mobile Sidebar Drawer Overlay -->
@@ -901,30 +902,30 @@
     <ul class="exchange-menu-list"
       style="flex:1; overflow-y:auto; margin:0; border:none; border-radius:0; background:var(--surface);">
       <li class="exchange-menu-item"><a href="aviator.html">Vimaan (Aviator) <span
-            class="exchange-menu-chevron">›</span></a></li>
+            class="exchange-menu-chevron">â€º</span></a></li>
       <li class="exchange-menu-item"><a href="win.html">Sapre (30s Color) <span
-            class="exchange-menu-chevron">›</span></a></li>
+            class="exchange-menu-chevron">â€º</span></a></li>
       <li class="exchange-menu-item"><a href="win1.html">Becone (1m Color) <span
-            class="exchange-menu-chevron">›</span></a></li>
+            class="exchange-menu-chevron">â€º</span></a></li>
       <li class="exchange-menu-item"><a href="win2.html">Emred (3m Color) <span
-            class="exchange-menu-chevron">›</span></a></li>
-      <li class="exchange-menu-item"><a href="win3.html">VIP (5m Color) <span class="exchange-menu-chevron">›</span></a>
+            class="exchange-menu-chevron">â€º</span></a></li>
+      <li class="exchange-menu-item"><a href="win3.html">VIP (5m Color) <span class="exchange-menu-chevron">â€º</span></a>
       </li>
       <li class="exchange-menu-item"><a href="teenpatti.html">Teen Patti <span
-            class="exchange-menu-chevron">›</span></a></li>
-      <li class="exchange-menu-item"><a href="mining.html">Mines Game <span class="exchange-menu-chevron">›</span></a>
+            class="exchange-menu-chevron">â€º</span></a></li>
+      <li class="exchange-menu-item"><a href="mining.html">Mines Game <span class="exchange-menu-chevron">â€º</span></a>
       </li>
-      <li class="exchange-menu-item"><a href="chickenroad.html">Chicken Road <span class="exchange-menu-chevron">›</span></a>
+      <li class="exchange-menu-item"><a href="chickenroad.html">Chicken Road <span class="exchange-menu-chevron">â€º</span></a>
       </li>
-      <li class="exchange-menu-item"><a href="towerrush.html">Tower Rush <span class="exchange-menu-chevron">›</span></a>
+      <li class="exchange-menu-item"><a href="towerrush.html">Tower Rush <span class="exchange-menu-chevron">â€º</span></a>
       </li>
-      <li class="exchange-menu-item"><a href="astronaut.html">Astronaut <span class="exchange-menu-chevron">›</span></a>
+      <li class="exchange-menu-item"><a href="astronaut.html">Astronaut <span class="exchange-menu-chevron">â€º</span></a>
       </li>
-      <li data-feature="cricket" class="exchange-menu-item"><a href="cricket.html">Cricket — Match Odds, Bookmaker &amp; Fancy</a></li>
+      <li data-feature="cricket" class="exchange-menu-item"><a href="cricket.html">Cricket â€” Match Odds, Bookmaker &amp; Fancy</a></li>
       <li data-feature="cricket" class="exchange-menu-item"><a href="youreleven.html">Your 11 (Fantasy Cricket) <span
-            class="exchange-menu-chevron">›</span></a></li>
+            class="exchange-menu-chevron">â€º</span></a></li>
       <li data-feature="cricket" class="exchange-menu-item"><a href="boundarybaazi.html">Ball by Ball <span
-            class="exchange-menu-chevron">›</span></a></li>
+            class="exchange-menu-chevron">â€º</span></a></li>
     </ul>
   </div>
 
@@ -935,8 +936,8 @@
        These four figures used to be hardcoded (14,812 active / 345,129 bets / 4.8M / 97.2%). They
        never changed, so anyone who opened the site twice could see they were decoration.
 
-       They are still illustrative rather than a live count of real players — the platform does not
-       expose a public metrics feed — but they now behave the way a real counter behaves:
+       They are still illustrative rather than a live count of real players â€” the platform does not
+       expose a public metrics feed â€” but they now behave the way a real counter behaves:
 
          - Everything is derived from the CLOCK, not from Math.random(). Two visitors loading the
            page at the same moment see the same numbers, which a random figure could never manage,

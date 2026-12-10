@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plinko — bet1x</title>
+  <title>Plinko â€” bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
   <link rel="stylesheet" href="assets/css/game-shell.css?v=20261014i">
   <link rel="stylesheet" href="assets/css/originals.css?v=20261110-amount-style">
@@ -21,8 +21,9 @@
     <div id="headerAuthArea"></div>
   </nav>
   <main class="og-wrap" id="og"></main>
-  <div class="footer">bet1x — play responsibly; 18+ only.</div>
+  <div class="footer">bet1x â€” play responsibly; 18+ only.</div>
 
+  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -72,8 +73,8 @@
       const cellWidth = (cv.clientWidth - 2 * pad - (t.length - 1)) / t.length;
       el.style.fontSize = Math.min(12, (cellWidth - 1) / (Math.max(...labels.map((l) => l.length)) * 0.63)) + 'px';
       el.innerHTML = t.map((m, i) => '<button type="button" class="pk-b' + (i === hit ? ' hit' : '') + '" title="' + Orig.fmtMult(m) + '" aria-label="Bucket ' + i + ': ' + Orig.fmtMult(m) + '" style="background:' + bucketColor(i, t.length) + '">' + labels[i] + '</button>').join('');
-      el.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { $('pkBucketInfo').textContent = 'Bucket ' + i + ' · ' + Orig.fmtMult(t[i]); }; });
-      $('pkBucketInfo').textContent = hit == null ? 'Tap a bucket for its exact multiplier.' : 'Bucket ' + hit + ' · ' + Orig.fmtMult(t[hit]);
+      el.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { $('pkBucketInfo').textContent = 'Bucket ' + i + ' Â· ' + Orig.fmtMult(t[i]); }; });
+      $('pkBucketInfo').textContent = hit == null ? 'Tap a bucket for its exact multiplier.' : 'Bucket ' + hit + ' Â· ' + Orig.fmtMult(t[hit]);
       document.querySelectorAll('#pkRisk button').forEach((b) => b.classList.toggle('on', b.dataset.v === risk));
       $('pkRowsVal').textContent = rows;
       $('pkRows').value = rows;
@@ -114,11 +115,11 @@
         '<div class="og-field"><div class="og-lbl"><span>Rows</span><span id="pkRowsVal">16</span></div><input type="range" id="pkRows" min="8" max="16" step="1" value="16" data-og-lock style="accent-color:var(--gold)"></div>',
       stage: '<div class="pk-box"><canvas class="pk-canvas" id="pkCanvas"></canvas><div class="pk-buckets" id="pkBuckets"></div><div id="pkBucketInfo" class="og-howto" role="status" style="margin-top:12px"></div></div>',
       howto: (info, cfg) => 'Pick a <b>risk</b> and the number of <b>rows</b>, then drop the ball. At every pin it goes left or right with equal chance and lands in a bucket at the bottom. ' +
-        'Edge buckets are rare and pay the most — up to <b>1000x</b> on 16 rows at High risk. Every board pays back <b>' + (cfg.rtp * 100).toFixed(0) + '%</b> on average.',
+        'Edge buckets are rare and pay the most â€” up to <b>1000x</b> on 16 rows at High risk. Every board pays back <b>' + (cfg.rtp * 100).toFixed(0) + '%</b> on average.',
       collect: () => ({ risk, rows }),
-      resultText: (r) => '<b>' + Orig.fmtMult(r.result.multiplier) + '</b> <span style="color:var(--text-dim)">' + r.params.risk + ' · ' + r.params.rows + ' rows</span>',
+      resultText: (r) => '<b>' + Orig.fmtMult(r.result.multiplier) + '</b> <span style="color:var(--text-dim)">' + r.params.risk + ' Â· ' + r.params.rows + ' rows</span>',
       verifyFloats: 16,
-      verify: (f, r) => 'Path (0.5 or more = right): ' + f.slice(0, r.params.rows).map((x) => x >= 0.5 ? 'R' : 'L').join('') + ' → bucket <b>' + f.slice(0, r.params.rows).filter((x) => x >= 0.5).length + '</b>',
+      verify: (f, r) => 'Path (0.5 or more = right): ' + f.slice(0, r.params.rows).map((x) => x >= 0.5 ? 'R' : 'L').join('') + ' â†’ bucket <b>' + f.slice(0, r.params.rows).filter((x) => x >= 0.5).length + '</b>',
       onMount: () => {
         document.querySelectorAll('#pkRisk button').forEach((b) => { b.onclick = () => { risk = b.dataset.v; drawBuckets(); Orig.sound('click'); }; });
         $('pkRows').addEventListener('input', (e) => { rows = +e.target.value; render(); drawBuckets(); });

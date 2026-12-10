@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mines Game — bet1x</title>
+  <title>Mines Game â€” bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
+  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -217,7 +218,7 @@
         <input type="number" id="betAmount" value="100" min="1" step="1">
       </div>
       <div>
-        <label>Number of mines (1–24)</label>
+        <label>Number of mines (1â€“24)</label>
         <input type="number" id="minesCount" value="3" min="1" max="24" step="1">
       </div>
       <button class="action" id="startBtn">Start Game</button>
@@ -288,7 +289,7 @@
     buildGrid();
 
     // Must stay identical to calculate_mines_multiplier()/mines_max_multiplier() in
-    // php-backend/games/mines.php — the server is authoritative for every real round; this copy
+    // php-backend/games/mines.php â€” the server is authoritative for every real round; this copy
     // only drives the offline fallback, and a mismatch would show the player one figure and pay
     // another.
     //
@@ -341,7 +342,7 @@
         const res = await fetch(`api/mines/state?username=${encodeURIComponent(username)}`);
         const data = await res.json();
         if (data.ok) {
-          // Opening the page must always offer a fresh board with Start ready — never the leftover
+          // Opening the page must always offer a fresh board with Start ready â€” never the leftover
           // reveal from a round that already finished (possibly days ago). This function only runs
           // once, at load; the board shown straight after a bust or cash-out is rendered from that
           // request's own response, so the result is still displayed normally when it happens.
@@ -373,18 +374,18 @@
 
     let minesLastStatus = null;
     let minesLastRevealedCount = 0;
-    // Guards start/reveal/cashout against rapid repeat clicks. None of the three had one before —
+    // Guards start/reveal/cashout against rapid repeat clicks. None of the three had one before â€”
     // startBtn.disabled only got set reactively inside render(), i.e. after a response already
     // came back, so clicking fast enough fired several concurrent requests whose responses could
     // then arrive out of order and overwrite the current state with a stale one.
     let minesRequestInFlight = false;
     function render(state) {
-      balanceEl.textContent = '₹' + state.balance.toFixed(2);
+      balanceEl.textContent = 'â‚¹' + state.balance.toFixed(2);
       multiplierEl.textContent = state.multiplier.toFixed(2) + 'x';
-      payoutEl.textContent = '₹' + state.potential_payout.toFixed(2);
+      payoutEl.textContent = 'â‚¹' + state.potential_payout.toFixed(2);
 
       // Sound cues: a new safe tile revealed (pitch rises with the streak, like a
-      // slot machine building anticipation), or the round just ended (busted/cashed —
+      // slot machine building anticipation), or the round just ended (busted/cashed â€”
       // a big multiplier cash-out gets the fuller jackpot fanfare instead of a plain one).
       const revealedCount = (state.revealed || []).length;
       if (state.status === 'active' && revealedCount > minesLastRevealedCount) {
@@ -411,26 +412,26 @@
 
         if (revealedSet.has(i)) {
           tile.classList.add('safe');
-          tile.textContent = '💎';
+          tile.textContent = 'ðŸ’Ž';
         }
         // At game over every tile that is not shown as a mine is shown as a gem, rather than left
         // blank. The server sends a display-only mine layout of exactly the count the player chose
         // (see mines_display_mine_positions in php-backend/games/mines.php), so the finished board
-        // has to read as an ordinary board of that size — leaving the remaining tiles blank would
+        // has to read as an ordinary board of that size â€” leaving the remaining tiles blank would
         // single out the ones being hidden just as plainly as showing them.
         if (gameOver && !revealedSet.has(i)) {
           tile.classList.add('safe');
-          tile.textContent = '💎';
+          tile.textContent = 'ðŸ’Ž';
         }
         if (gameOver && state.mine_positions && state.mine_positions.includes(i)) {
           tile.classList.remove('safe');
           tile.classList.add('mine');
-          tile.textContent = '💣';
+          tile.textContent = 'ðŸ’£';
         }
       });
 
       // The label tracks the real game status alongside the disabled flag, so it is correct however
-      // the round ended — cash-out, bomb, or a state refresh — without each of those paths having
+      // the round ended â€” cash-out, bomb, or a state refresh â€” without each of those paths having
       // to remember to reset it. A greyed-out button alone gave no indication that the tap had
       // registered or that a round was underway.
       const roundActive = state.status === 'active';
@@ -442,9 +443,9 @@
       seedInfo.textContent = state.session_ref ? `Session reference: ${state.session_ref}` : '';
 
       if (state.status === 'busted') {
-        msgEl.textContent = '💥 Hit a mine — bet lost.';
+        msgEl.textContent = 'ðŸ’¥ Hit a mine â€” bet lost.';
       } else if (state.status === 'cashed') {
-        msgEl.textContent = `✅ Cashed out for ₹${state.potential_payout.toFixed(2)}`;
+        msgEl.textContent = `âœ… Cashed out for â‚¹${state.potential_payout.toFixed(2)}`;
       }
 
       if (typeof renderWalletChips === 'function') {
@@ -474,7 +475,7 @@
           });
           const data = await res.json();
           if (data.ok) {
-            msgEl.textContent = 'Game started — reveal a tile!';
+            msgEl.textContent = 'Game started â€” reveal a tile!';
             SoundFX.play('betPlace');
             render(data.state);
             renderedFreshState = true;
@@ -525,7 +526,7 @@
               balance: getWallet()
             };
 
-            msgEl.textContent = 'Game started — reveal a tile!';
+            msgEl.textContent = 'Game started â€” reveal a tile!';
             SoundFX.play('betPlace');
             render(offlineMinesState);
             renderedFreshState = true;
@@ -537,7 +538,7 @@
         // Guards against the exact rapid-click race that used to send several concurrent
         // /api/mines/start requests and let an out-of-order response overwrite a newer one.
         // startBtn's disabled state is otherwise fully owned by render() (it reflects the real
-        // game status), so this only forces it back on when no fresh state actually rendered —
+        // game status), so this only forces it back on when no fresh state actually rendered â€”
         // an error or an early-return, where render() never ran and the button would otherwise
         // stay stuck disabled.
         minesRequestInFlight = false;
@@ -568,7 +569,7 @@
         const data = await res.json();
         if (data.ok) {
           render(data.state);
-          if (data.hit_mine) msgEl.textContent = '💥 Boom — you hit a mine.';
+          if (data.hit_mine) msgEl.textContent = 'ðŸ’¥ Boom â€” you hit a mine.';
         } else {
           msgEl.textContent = data.error;
         }
@@ -635,7 +636,7 @@
 
           if (hitMine) {
             offlineMinesState.status = 'busted';
-            msgEl.textContent = '💥 Boom — you hit a mine.';
+            msgEl.textContent = 'ðŸ’¥ Boom â€” you hit a mine.';
             render(offlineMinesState);
             return;
           }
@@ -668,7 +669,7 @@
           });
           const data = await res.json();
           if (data.ok) {
-            msgEl.textContent = `🎉 Cashed out for ₹${data.payout.toFixed(2)}`;
+            msgEl.textContent = `ðŸŽ‰ Cashed out for â‚¹${data.payout.toFixed(2)}`;
             render(data.state);
             renderedFreshState = true;
           } else {
@@ -682,7 +683,7 @@
             offlineMinesState.status = 'cashed';
             offlineMinesState.balance = getWallet();
 
-            msgEl.textContent = `🎉 Cashed out for ₹${offlineMinesState.potential_payout.toFixed(2)}`;
+            msgEl.textContent = `ðŸŽ‰ Cashed out for â‚¹${offlineMinesState.potential_payout.toFixed(2)}`;
             render(offlineMinesState);
             renderedFreshState = true;
           } else {

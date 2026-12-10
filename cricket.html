@@ -4,9 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cricket — Match Odds, Bookmaker & Fancy — bet1x</title>
+  <title>Cricket â€” Match Odds, Bookmaker & Fancy â€” bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
   <link rel="stylesheet" href="assets/css/cricket.css">
+  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -35,15 +36,15 @@
   <div class="ck-shell">
     <!-- left: sports -->
     <aside class="ck-side" id="side">
-      <div class="ck-side-h"><span>⋮</span><span>Sports</span></div>
-      <a href="cricket.html" class="active">Cricket <span class="chev">›</span></a>
+      <div class="ck-side-h"><span>â‹®</span><span>Sports</span></div>
+      <a href="cricket.html" class="active">Cricket <span class="chev">â€º</span></a>
       <div class="sub" id="sideMatches"></div>
-      <a href="youreleven.html">Your 11 (Fantasy) <span class="chev">›</span></a>
-      <a href="boundarybaazi.html">Ball by Ball <span class="chev">›</span></a>
-      <a href="aviator.html">Vimaan <span class="chev">›</span></a>
-      <a href="win.html">Colour Prediction <span class="chev">›</span></a>
-      <a href="teenpatti.html">Teen Patti <span class="chev">›</span></a>
-      <a href="mining.html">Mines <span class="chev">›</span></a>
+      <a href="youreleven.html">Your 11 (Fantasy) <span class="chev">â€º</span></a>
+      <a href="boundarybaazi.html">Ball by Ball <span class="chev">â€º</span></a>
+      <a href="aviator.html">Vimaan <span class="chev">â€º</span></a>
+      <a href="win.html">Colour Prediction <span class="chev">â€º</span></a>
+      <a href="teenpatti.html">Teen Patti <span class="chev">â€º</span></a>
+      <a href="mining.html">Mines <span class="chev">â€º</span></a>
     </aside>
 
     <!-- centre -->
@@ -55,8 +56,8 @@
         <div class="ck-recent" id="recent"></div>
         <div id="marketsBox"></div>
         <a class="ck-promo" id="bbbPromo" href="boundarybaazi.html">
-          <div><b>BALL BY BALL</b><span>Win on every ball — bet on runs, wickets &amp; extras</span></div>
-          <span class="go">Play now ›</span>
+          <div><b>BALL BY BALL</b><span>Win on every ball â€” bet on runs, wickets &amp; extras</span></div>
+          <span class="go">Play now â€º</span>
         </a>
       </div>
     </main>
@@ -80,7 +81,7 @@
 
   <div class="ck-modal" id="bookModal">
     <div class="ck-modal-c">
-      <div class="ck-panel-h"><span id="bookTitle">Book</span><button class="ck-btn cancel" id="bookClose" style="padding:3px 10px;">×</button></div>
+      <div class="ck-panel-h"><span id="bookTitle">Book</span><button class="ck-btn cancel" id="bookClose" style="padding:3px 10px;">Ã—</button></div>
       <div id="bookBody"></div>
     </div>
   </div>
@@ -93,7 +94,7 @@
 
     function $(id) { return document.getElementById(id); }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-    function money(n) { return '₹' + (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+    function money(n) { return 'â‚¹' + (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
     function kfmt(n) { n = Number(n) || 0; return n >= 100000 ? (n / 100000).toFixed(n % 100000 ? 1 : 0) + 'L' : n >= 1000 ? (n / 1000).toFixed(n % 1000 ? 1 : 0) + 'K' : String(n); }
     function now() { return Date.now() + skew; }
     function api(path, opts) {
@@ -114,19 +115,19 @@
     function ballRunning(reason) { return /ball running/i.test(reason || ''); }
     function lobbyRow(m, live) {
       var o = m.odds, a = o && o.runners[0], b = o && o.runners[1];
-      var cell = function (v, cls) { return v ? '<div class="ck-lob-px ' + cls + '">' + v + '</div>' : '<div class="ck-lob-px s">–</div>'; };
+      var cell = function (v, cls) { return v ? '<div class="ck-lob-px ' + cls + '">' + v + '</div>' : '<div class="ck-lob-px s">â€“</div>'; };
       var cells = (o && (o.open || ballRunning(o.reason))) ? cell(a.back, 'b') + cell(a.lay, 'l x') + cell(b.back, 'b') + cell(b.lay, 'l x')
         : '<div class="ck-lob-px s" style="grid-column: span 4;">' + esc(o ? (o.reason || 'Suspended') : 'Not offered') + '</div>';
-      var when = live ? '<span class="inplay">● In-Play</span> ' + esc((m.score || []).map(function (s) { return s.team_short + ' ' + s.runs + '/' + s.wickets + ' (' + s.overs + ')'; }).join(' · '))
+      var when = live ? '<span class="inplay">â— In-Play</span> ' + esc((m.score || []).map(function (s) { return s.team_short + ' ' + s.runs + '/' + s.wickets + ' (' + s.overs + ')'; }).join(' Â· '))
         : (m.start_time_ms ? new Date(m.start_time_ms).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
       return '<div class="ck-lob-cols ck-lob-row" data-key="' + esc(m.match_key) + '"><div class="nm">' + esc(m.team_a) + ' v ' + esc(m.team_b)
-        + '<small>' + when + (m.fancy_count ? ' · <b style="color:var(--gold-deep)">F</b>' : '') + '</small></div>' + cells + '</div>';
+        + '<small>' + when + (m.fancy_count ? ' Â· <b style="color:var(--gold-deep)">F</b>' : '') + '</small></div>' + cells + '</div>';
     }
     function loadLobby() {
       return api('api/cricket/exchange-lobby').then(function (d) {
         $('mockNote').style.display = (d.virtual || d.source === 'mock') ? '' : 'none';
         var head = '<div class="ck-lob-cols"><div class="h"></div><div class="h">1</div><div class="h x"></div><div class="h">2</div><div class="h x"></div></div>';
-        var html = '<div class="ck-market"><div class="ck-lob-h"><span>● In-Play</span><span>' + d.live.length + '</span></div>' + head
+        var html = '<div class="ck-market"><div class="ck-lob-h"><span>â— In-Play</span><span>' + d.live.length + '</span></div>' + head
           + (d.live.length ? d.live.map(function (m) { return lobbyRow(m, true); }).join('') : '<div class="ck-empty">No match in play right now.</div>') + '</div>';
         html += '<div class="ck-market"><div class="ck-lob-h"><span>Upcoming</span><span>' + d.upcoming.length + '</span></div>' + head
           + (d.upcoming.length ? d.upcoming.map(function (m) { return lobbyRow(m, false); }).join('') : '<div class="ck-empty">No upcoming matches.</div>') + '</div>';
@@ -152,14 +153,14 @@
       }
       var info = [];
       if (sb.current) info.push('CRR <b>' + sb.current.run_rate + '</b>');
-      if (sb.chase) info.push('Need <b>' + sb.chase.need + '</b> off <b>' + sb.chase.balls_left + '</b>' + (sb.chase.rrr !== null ? ' · RRR <b>' + sb.chase.rrr + '</b>' : ''));
+      if (sb.chase) info.push('Need <b>' + sb.chase.need + '</b> off <b>' + sb.chase.balls_left + '</b>' + (sb.chase.rrr !== null ? ' Â· RRR <b>' + sb.chase.rrr + '</b>' : ''));
       if (m.toss_text) info.push(esc(m.toss_text));
       if (m.result_text) info.push('<b>' + esc(m.result_text) + '</b>');
       var open = g.open || ballRunning(g.reason);
       $('banner').innerHTML = '<div class="ck-banner-top"><span class="state ' + (open ? 'open' : 'susp') + '">' + (open ? 'OPEN' : esc((g.reason || 'Suspended').toUpperCase())) + '</span>'
         + '<span>' + (m.start_time_ms ? 'Game time ' + new Date(m.start_time_ms).toLocaleString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '') + '</span></div>'
         + '<div class="ck-banner-mid">' + team(m.team_a_short, m.team_a, false) + '<div class="ck-vs">' + esc(m.format) + '<br>VS</div>' + team(m.team_b_short, m.team_b, true) + '</div>'
-        + '<div class="ck-banner-bot"><span>' + info.join(' &nbsp;·&nbsp; ') + '</span>'
+        + '<div class="ck-banner-bot"><span>' + info.join(' &nbsp;Â·&nbsp; ') + '</span>'
         + (page.pricing.fav_price ? '<span style="opacity:.75">Pre-match: ' + esc(page.pricing.fav_side === 'a' ? m.team_a_short : m.team_b_short) + ' fav @' + page.pricing.fav_price + '</span>' : '') + '</div>';
       // Newest ball first (the feed lists them oldest first), so the latest result is always in view.
       $('recent').innerHTML = '<b>Recent Result</b>' + ((sb.last_balls || []).length ? sb.last_balls.slice().reverse().map(function (x) { return '<span class="ck-ball ' + ballCls(x.token) + '">' + esc(x.token) + '</span>'; }).join('') : '<span style="color:#8f98c4;font-size:12px;">No balls yet</span>');
@@ -170,7 +171,7 @@
       var id = mk + ':' + side + ':' + sel + ':' + cls;
       var flash = lastPx[id] !== undefined && lastPx[id] !== price ? ' flash' : '';
       lastPx[id] = price;
-      if (price === null || price === undefined) return '<div class="ck-px ' + cls + ' dim"><b>–</b><span>&nbsp;</span></div>';
+      if (price === null || price === undefined) return '<div class="ck-px ' + cls + ' dim"><b>â€“</b><span>&nbsp;</span></div>';
       return '<div class="ck-px ' + cls + flash + '" data-mk="' + mk + '" data-side="' + side + '" data-sel="' + sel + '" data-price="' + price + '" data-label="' + esc(label) + '"><b>' + price + '</b><span>' + kfmt(size) + '</span></div>';
     }
 
@@ -180,7 +181,7 @@
       var coBtn = '<button class="ck-cashout" data-cashout="' + m.key + '"' + (co && co.open ? '' : ' disabled') + '><span class="dot"></span>Cash Out'
         + (co ? ' <span class="val">' + (cashArm === m.key ? 'Confirm ' : '') + money(co.value) + '</span>' : '') + '</button>';
       var h = '<div class="ck-market"><div class="ck-mhead"><div style="display:flex;align-items:center;"><div class="ck-mtab">' + esc(m.name) + ' <i>i</i></div>' + coBtn + '</div>'
-        + '<div class="ck-minmax">Min/Max ' + kfmt(m.min) + '–' + kfmt(m.max) + '</div></div>';
+        + '<div class="ck-minmax">Min/Max ' + kfmt(m.min) + 'â€“' + kfmt(m.max) + '</div></div>';
       h += '<div class="ck-grid ck-hrow"><div></div><div class="x"></div><div class="x"></div><div class="hb">Back</div><div class="hl">Lay</div><div class="x"></div><div class="x"></div></div>';
       m.runners.forEach(function (r) {
         var pos = m.position ? m.position[r.side] : null;
@@ -212,7 +213,7 @@
         h += '<div class="ck-fgrid ck-row"><div class="nm">' + esc(f.name) + '</div>'
           + '<button class="ck-fbook" data-book="' + esc(f.key) + '">Book</button>'
           + pxFancy('l1', f, 'NO', f.no_line, f.no_rate) + pxFancy('b1', f, 'YES', f.yes_line, f.yes_rate)
-          + '<div class="ck-fmm">' + kfmt(f.min) + ' – ' + kfmt(f.max) + '</div>'
+          + '<div class="ck-fmm">' + kfmt(f.min) + ' â€“ ' + kfmt(f.max) + '</div>'
           + (f.open ? '' : ballRunning(f.reason) ? '<div class="ck-fsusp quiet"></div>' : '<div class="ck-fsusp">' + esc(f.reason || 'Suspended') + '</div>') + '</div>';
       });
       return h + '</div>';
@@ -240,7 +241,7 @@
     }
     function betRow(b) {
       var px = b.type === 'FANCY' ? (b.line + ' @' + b.rate) : (b.type === 'BOOKMAKER' ? b.rate : b.odds);
-      var res = b.status === 'PENDING' ? 'risk ' + money(b.liability) : (b.status === 'WON' ? '+' + money(b.payout - b.liability) : b.status === 'LOST' ? '−' + money(b.liability) : money(b.payout));
+      var res = b.status === 'PENDING' ? 'risk ' + money(b.liability) : (b.status === 'WON' ? '+' + money(b.payout - b.liability) : b.status === 'LOST' ? 'âˆ’' + money(b.liability) : money(b.payout));
       return '<div class="ck-bet ' + b.side + '"><span class="m">' + esc(b.market) + '</span><span><b>' + b.side + '</b> ' + esc(b.type === 'FANCY' ? '' : b.selection) + ' @ ' + px
         + '</span><span class="r">' + money(b.stake) + '</span><span><span class="ck-tag ' + b.status + '">' + b.status.replace('_', ' ') + '</span>'
         + (b.void_reason ? ' <small style="color:var(--text-dim)">' + esc(b.void_reason) + '</small>' : '') + '</span><span class="r">' + res + '</span></div>';
@@ -267,13 +268,13 @@
       if (!slip) { $('slip').innerHTML = '<div class="ck-empty">Click a price to place a bet.</div>'; return; }
       var t = slipTerms();
       var priceTxt = slip.type === 'FANCY' ? (slip.line + ' @ ' + slip.rate) : slip.price;
-      $('slip').innerHTML = '<div class="ck-slip ' + slip.side.toLowerCase() + '"><div class="ck-slip-t">' + slip.side + ' · ' + esc(slip.label) + '</div>'
+      $('slip').innerHTML = '<div class="ck-slip ' + slip.side.toLowerCase() + '"><div class="ck-slip-t">' + slip.side + ' Â· ' + esc(slip.label) + '</div>'
         + '<div class="ck-slip-s">' + esc(slip.name) + '</div>'
         + '<div class="ck-slip-row"><div><label>' + (slip.type === 'FANCY' ? 'Line @ rate' : slip.type === 'BOOKMAKER' ? 'Rate' : 'Odds') + '</label><div class="v">' + priceTxt + '</div></div>'
         + '<div><label>Stake</label><input type="number" id="slipStake" value="' + slip.stake + '" min="' + slip.min + '" max="' + slip.max + '"></div></div>'
         + '<div class="ck-chips">' + [100, 500, 1000, 2000, 5000, 10000, 25000, 50000].map(function (v) { return '<button data-chip="' + v + '">' + kfmt(v) + '</button>'; }).join('') + '</div>'
         + '<div class="ck-slip-calc"><span>Risk <b>' + money(t.liab) + '</b></span><span>Profit <b style="color:var(--green)">' + money(t.prof) + '</b></span></div>'
-        + '<div class="ck-slip-actions"><button class="ck-btn cancel" id="slipCancel">Cancel</button><button class="ck-btn place" id="slipPlace"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Placing…' : 'Place Bet') + '</button></div>'
+        + '<div class="ck-slip-actions"><button class="ck-btn cancel" id="slipCancel">Cancel</button><button class="ck-btn place" id="slipPlace"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Placingâ€¦' : 'Place Bet') + '</button></div>'
         + '<div class="ck-err">' + esc(err || '') + '</div></div>';
     }
     function placeBet() {
@@ -311,7 +312,7 @@
       var pos = f && f.position;
       $('bookBody').innerHTML = pos ? '<table><tr><th>Runs</th><th style="text-align:right">Your P&amp;L</th></tr>' + pos.map(function (r, i) {
         var next = pos[i + 1];
-        var label = i === 0 ? r.runs + ' or less' : (next ? r.runs + (next.runs - 1 > r.runs ? '–' + (next.runs - 1) : '') : r.runs + ' or more');
+        var label = i === 0 ? r.runs + ' or less' : (next ? r.runs + (next.runs - 1 > r.runs ? 'â€“' + (next.runs - 1) : '') : r.runs + ' or more');
         return '<tr><td>' + label + '</td><td style="text-align:right;font-family:var(--font-mono);color:' + (r.pnl >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (r.pnl >= 0 ? '+' : '') + money(r.pnl) + '</td></tr>';
       }).join('') + '</table>' : '<div class="ck-empty">You have no bets on this line yet.</div>';
       $('bookModal').classList.add('on');

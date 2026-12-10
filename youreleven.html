@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your 11 — Fantasy Cricket — bet1x</title>
+  <title>Your 11 â€” Fantasy Cricket â€” bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
+  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -1380,7 +1381,7 @@
 
   <script>
     /* ===============================================================================================
-       Your 11 — lobby and squad view.  Phase 1 of the PHP port.
+       Your 11 â€” lobby and squad view.  Phase 1 of the PHP port.
        -----------------------------------------------------------------------------------------------
        Talks to the two read-only endpoints in php-backend/routes/fantasy.php:
   
@@ -1393,7 +1394,7 @@
   
        Contests, team building, points and the leaderboard are later phases. Their markup is still in
        the page but their tabs are hidden, so this file deliberately wires up only what the backend can
-       actually answer today — a screen that offers something the server cannot do yet is worse than
+       actually answer today â€” a screen that offers something the server cannot do yet is worse than
        one that offers less.
        =============================================================================================== */
     (function () {
@@ -1438,7 +1439,7 @@
       // ---------------------------------------------------------------------------------------------
 
       /**
-       * "2d 04h", "03h 24m", "12m 30s" — the unit pair always narrows as the deadline approaches, so
+       * "2d 04h", "03h 24m", "12m 30s" â€” the unit pair always narrows as the deadline approaches, so
        * the number on screen stays meaningful instead of showing seconds two days out.
        */
       function formatCountdown(ms) {
@@ -1550,7 +1551,7 @@
           + '<div class="y11-card-top">'
           + '<div class="y11-top-left">'
           + '<span class="y11-format-badge">' + format + '</span>'
-          + (venue ? '<span class="y11-venue-txt" title="' + venue + '">📍 ' + venue + '</span>' : '')
+          + (venue ? '<span class="y11-venue-txt" title="' + venue + '">ðŸ“ ' + venue + '</span>' : '')
           + '</div>'
           + (when ? '<span class="y11-date-txt">' + esc(when) + '</span>' : '')
           + '</div>'
@@ -1577,7 +1578,7 @@
           + '<div class="y11-card-footer">'
           + (m.lineups_announced
               ? '<span class="y11-tagp lineups"><span class="y11-live-dot"></span> Lineups Out</span>'
-              : '<span class="y11-contest-badge-txt"><span class="y11-badge-ico">🏆</span> <span class="y11-contest-tag-pill">Mega</span> <span class="y11-contest-tag-pill">H2H</span></span>')
+              : '<span class="y11-contest-badge-txt"><span class="y11-badge-ico">ðŸ†</span> <span class="y11-contest-tag-pill">Mega</span> <span class="y11-contest-tag-pill">H2H</span></span>')
           + '<span class="y11-action-btn">Create Team &rsaquo;</span>'
           + '</div>'
           + '</div>';
@@ -1605,7 +1606,7 @@
           var grp = groups[i];
           html += '<div class="y11-series-head">'
             + '<div class="y11-series-left">'
-            + '<span class="y11-series-icon">🏆</span>'
+            + '<span class="y11-series-icon">ðŸ†</span>'
             + '<span class="y11-series-name">' + esc(grp.series_name) + '</span>'
             + '</div>'
             + '<span class="y11-series-count">' + grp.matches.length
@@ -1647,7 +1648,7 @@
           renderFixtures(data.groups || []);
         }).catch(function (err) {
           // With FANTASY_ENABLED off the route is not mounted at all, so the module is genuinely
-          // absent rather than erroring — say so plainly instead of showing a generic failure.
+          // absent rather than erroring â€” say so plainly instead of showing a generic failure.
           if (err && err.status === 404) {
             $('disabledNote').style.display = '';
             $('fixtureGrid').innerHTML = '';
@@ -1695,7 +1696,7 @@
           return;
         }
         $('squadList').innerHTML = list.map(function (p) {
-          // is_playing is null until a confirmed XI is published, which is different from "benched" —
+          // is_playing is null until a confirmed XI is published, which is different from "benched" â€”
           // so the badge only appears when we actually know.
           var badge = playTag(p);
           return '<div class="y11-player-row">'
@@ -1718,7 +1719,7 @@
         return '';
       }
 
-      /** "Delhi Dragons vs Mumbai Mariners · Starts 6:50 pm, 6 Oct" — the match the squad and builder belong to. */
+      /** "Delhi Dragons vs Mumbai Mariners Â· Starts 6:50 pm, 6 Oct" â€” the match the squad and builder belong to. */
       var squadLoadedAt = null;
       function matchLabel() {
         var m = squadCache && squadCache.match;
@@ -1726,19 +1727,19 @@
         // seconds_to_start is relative to the server clock at load time; the shown time is in the viewer's zone.
         var start = (typeof m.seconds_to_start === 'number') ? (squadLoadedAt || serverNow()) + m.seconds_to_start * 1000 : null;
         var when = start ? new Date(start).toLocaleString('en-IN', { hour: 'numeric', minute: '2-digit', day: 'numeric', month: 'short' }) : '';
-        return m.team_a + ' vs ' + m.team_b + (when ? ' · Starts ' + when : '');
+        return m.team_a + ' vs ' + m.team_b + (when ? ' Â· Starts ' + when : '');
       }
 
       function renderMatchHeader() {
         var m = squadCache.match;
-        var sl = $('squadMatchLabel'); if (sl) sl.textContent = ' — ' + m.team_a + ' vs ' + m.team_b;
+        var sl = $('squadMatchLabel'); if (sl) sl.textContent = ' â€” ' + m.team_a + ' vs ' + m.team_b;
         var lockAt = serverNow() + (Number(m.seconds_to_lock) * 1000);
         $('matchHeader').innerHTML =
           '<div class="y11-fixture-teams" style="font-size:19px;">' + esc(m.team_a) + ' vs ' + esc(m.team_b) + '</div>'
           + '<div class="y11-fixture-meta">' + esc(m.series_name) + '</div>'
           + '<div class="y11-fixture-meta">' + esc(m.format || '') + (m.venue ? ' &middot; ' + esc(m.venue) : '') + '</div>'
-          + (m.toss_text ? '<div class="y11-fixture-meta">🪙 ' + esc(m.toss_text) + '</div>' : '')
-          + (m.lineups_announced ? '<div style="margin-top:6px;"><span class="y11-tagp lineups">✓ Lineups out</span></div>' : '')
+          + (m.toss_text ? '<div class="y11-fixture-meta">ðŸª™ ' + esc(m.toss_text) + '</div>' : '')
+          + (m.lineups_announced ? '<div style="margin-top:6px;"><span class="y11-tagp lineups">âœ“ Lineups out</span></div>' : '')
           + (m.match_status_text && m.status !== 'UPCOMING' ? '<div class="y11-fixture-meta">' + esc(m.match_status_text) + '</div>' : '')
           + '<div class="y11-countdown" data-lock-at="' + lockAt + '">&nbsp;</div>';
         tick();
@@ -1749,7 +1750,7 @@
         $('viewMatch').style.display = '';
         // A different match needs its own contest picker, so the cached one is thrown away.
         pickerFilled = false;
-        $('matchHeader').innerHTML = '<div class="y11-empty">Loading…</div>';
+        $('matchHeader').innerHTML = '<div class="y11-empty">Loadingâ€¦</div>';
         $('squadRules').innerHTML = '';
         $('roleTabs').innerHTML = '';
         $('squadList').innerHTML = '';
@@ -1766,7 +1767,7 @@
           updateCreateButton();
           showTab('contests');
           // Teams must be loaded before contests are usable, because the Join button's behaviour
-          // depends on how many teams the player has — so contests are loaded after, not in parallel.
+          // depends on how many teams the player has â€” so contests are loaded after, not in parallel.
           // Signed-out visitors get a 401 here, which loadMyTeams() swallows.
           loadMyTeams().then(loadContests);
         }).catch(function (err) {
@@ -1831,7 +1832,7 @@
       // a browser cannot produce a team the server would accept.
       //
       // Hard maxima (squad size, per-role max, per-team max, budget) block a tap outright, with the
-      // reason shown. Minima cannot block a tap — you have to be allowed to build up to them — so they
+      // reason shown. Minima cannot block a tap â€” you have to be allowed to build up to them â€” so they
       // gate the submit button instead and show live in the role counter.
 
       var ROLES = ['WK', 'BAT', 'ALL', 'BOWL'];
@@ -1884,7 +1885,7 @@
 
         // Would this pick leave too few slots to still reach every role minimum? Without this check a
         // player can fill up on batsmen and then find no legal XI is reachable, with nothing on screen
-        // explaining why — the maxima alone do not prevent it.
+        // explaining why â€” the maxima alone do not prevent it.
         var after = {};
         for (var r in counts) after[r] = counts[r];
         after[p.role] = (after[p.role] || 0) + 1;
@@ -1973,7 +1974,7 @@
             + '</div>';
         }).join('') || '<div class="y11-empty">No players in this role.</div>';
 
-        // Captain / vice-captain, only once the XI is full — picking them earlier just gets undone.
+        // Captain / vice-captain, only once the XI is full â€” picking them earlier just gets undone.
         var cvc = $('builderCvcSection');
         if (bSel.length === bSize()) {
           cvc.style.display = '';
@@ -2120,7 +2121,7 @@
       var pendingContestId = 0;
 
       function money(n) {
-        return '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+        return 'â‚¹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
       }
 
       function contestCard(c) {
@@ -2136,10 +2137,10 @@
 
         // The labels every fantasy app puts on a contest card.
         var tags = [];
-        if (c.is_practice) tags.push('<span class="y11-ctag">Practice · no prizes</span>');
+        if (c.is_practice) tags.push('<span class="y11-ctag">Practice Â· no prizes</span>');
         else if (c.is_guaranteed) tags.push('<span class="y11-ctag g">Guaranteed</span>');
-        else tags.push('<span class="y11-ctag f" title="Refunded in full if fewer than ' + c.min_entries + ' teams join">Flexible · min ' + c.min_entries + '</span>');
-        if (c.winners) tags.push('<span class="y11-ctag">🏆 ' + c.winners + ' winner' + (c.winners === 1 ? '' : 's') + '</span>');
+        else tags.push('<span class="y11-ctag f" title="Refunded in full if fewer than ' + c.min_entries + ' teams join">Flexible Â· min ' + c.min_entries + '</span>');
+        if (c.winners) tags.push('<span class="y11-ctag">ðŸ† ' + c.winners + ' winner' + (c.winners === 1 ? '' : 's') + '</span>');
         tags.push('<span class="y11-ctag m">' + (maxPer > 1 ? 'Up to ' + maxPer + ' teams' : 'Single entry') + '</span>');
 
         return '<div class="y11-contest-card">'
@@ -2147,7 +2148,7 @@
           + '<div class="y11-ctags">' + tags.join('') + '</div>'
           + '<div class="y11-contest-pool">' + (c.is_practice ? 'Free' : money(c.max_prize_pool)) + '</div>'
           + (c.is_practice ? '' : '<div class="y11-contest-row"><span>In the pool now</span><span>' + money(c.prize_pool) + '</span></div>'
-            + '<div class="y11-contest-row"><span>1st prize</span><span>' + (c.first_prize > 0 ? money(c.first_prize) : '—') + '</span></div>')
+            + '<div class="y11-contest-row"><span>1st prize</span><span>' + (c.first_prize > 0 ? money(c.first_prize) : 'â€”') + '</span></div>')
           + '<div class="y11-contest-row"><span>Entry</span><span>' + (c.entry_fee > 0 ? money(c.entry_fee) : 'Free') + '</span></div>'
           + '<div class="y11-contest-row"><span>Spots</span><span>' + (c.total_spots - c.filled_spots) + ' left of ' + c.total_spots + '</span></div>'
           + '<div class="y11-spot-bar"><span style="width:' + pct.toFixed(1) + '%;"></span></div>'
@@ -2207,7 +2208,7 @@
             else if (typeof setWallet === 'function') setWallet(data.new_balance);
           }
           if (window.showToast) {
-            showToast(data.entry_fee > 0 ? ('Joined — ' + money(data.entry_fee) + ' paid.') : 'Joined.', 'success');
+            showToast(data.entry_fee > 0 ? ('Joined â€” ' + money(data.entry_fee) + ' paid.') : 'Joined.', 'success');
           }
           closePickTeam();
           return Promise.all([loadContests(), loadMyTeams()]);
@@ -2228,15 +2229,15 @@
         var fee = c ? Number(c.entry_fee) : 0;
         var bal = typeof getWallet === 'function' ? getWallet() : 0;
         pendingConfirm = { contestId: contestId, teamId: teamId };
-        $('cjContest').textContent = c ? c.title + ' · prize pool up to ' + money(c.max_prize_pool) : '';
+        $('cjContest').textContent = c ? c.title + ' Â· prize pool up to ' + money(c.max_prize_pool) : '';
         $('cjTeam').textContent = t ? t.team_name : 'Team';
         $('cjFee').textContent = fee > 0 ? money(fee) : 'Free';
         $('cjBal').textContent = money(bal);
-        $('cjPay').textContent = fee > 0 ? money(fee) : '₹0';
+        $('cjPay').textContent = fee > 0 ? money(fee) : 'â‚¹0';
         var short = fee > bal;
         $('cjNote').textContent = short ? 'Your balance is not enough for this entry. Add money to join.'
           : (c && !c.is_guaranteed && !c.is_practice ? 'Flexible contest: refunded in full if fewer than ' + c.min_entries + ' teams join.' : '');
-        $('cjJoin').textContent = short ? 'Add money' : (fee > 0 ? 'Join Contest — pay ' + money(fee) : 'Join Contest');
+        $('cjJoin').textContent = short ? 'Add money' : (fee > 0 ? 'Join Contest â€” pay ' + money(fee) : 'Join Contest');
         $('cjJoin').disabled = false;
         $('cjJoin').setAttribute('data-short', short ? '1' : '');
         $('cjError').style.display = 'none';
@@ -2275,7 +2276,7 @@
         switchEntryId = 0;
         $('pickTeamError').textContent = '';
         $('pickTeamError').style.display = 'none';
-        $('pickTeamList').innerHTML = '<div class="y11-empty">Loading…</div>';
+        $('pickTeamList').innerHTML = '<div class="y11-empty">Loadingâ€¦</div>';
         $('pickTeamModal').classList.add('active');
         loadMatchEntries().then(function (entries) {
           var inThis = entries.filter(function (e) { return e.contest_id === contestId; });
@@ -2284,7 +2285,7 @@
             // One entry: switch it. Several: ask which entry first, the way the apps do.
             if (inThis.length === 1) switchEntryId = inThis[0].id;
             if (!switchEntryId) {
-              $('pickTeamContest').textContent = (c ? c.title : '') + ' · which entry do you want to change?';
+              $('pickTeamContest').textContent = (c ? c.title : '') + ' Â· which entry do you want to change?';
               $('pickTeamList').innerHTML = inThis.map(function (e) {
                 var t = myTeamsCache.filter(function (x) { return x.id === e.user_team_id; })[0];
                 return '<div class="y11-player-row" style="cursor:pointer;" data-switch-entry="' + e.id + '">'
@@ -2293,10 +2294,10 @@
               }).join('');
               return;
             }
-            $('pickTeamContest').textContent = (c ? c.title : '') + ' · pick the team to use instead';
+            $('pickTeamContest').textContent = (c ? c.title : '') + ' Â· pick the team to use instead';
           } else {
-            $('pickTeamContest').textContent = c ? (c.title + ' · entry ' + (c.entry_fee > 0 ? money(c.entry_fee) : 'free')
-              + (c.max_entries_per_user > 1 ? ' · up to ' + c.max_entries_per_user + ' teams' : '')) : '';
+            $('pickTeamContest').textContent = c ? (c.title + ' Â· entry ' + (c.entry_fee > 0 ? money(c.entry_fee) : 'free')
+              + (c.max_entries_per_user > 1 ? ' Â· up to ' + c.max_entries_per_user + ' teams' : '')) : '';
           }
           $('pickTeamList').innerHTML = teamRows(used)
             + '<div style="margin-top:10px;"><button class="btn btn-ghost btn-block" type="button" data-pick-new="1">+ Create a new team</button></div>';
@@ -2357,8 +2358,8 @@
         var bits = [];
         if (s.did_bat || s.runs > 0 || s.balls > 0) {
           bits.push(s.runs + (s.is_out ? '' : '*') + ' (' + s.balls + ')');
-          if (s.fours) bits.push(s.fours + '×4');
-          if (s.sixes) bits.push(s.sixes + '×6');
+          if (s.fours) bits.push(s.fours + 'Ã—4');
+          if (s.sixes) bits.push(s.sixes + 'Ã—6');
         }
         if (s.overs > 0 || s.wickets > 0) {
           bits.push(s.wickets + '/' + s.runs_conceded + ' in ' + s.overs);
@@ -2368,22 +2369,22 @@
         if (s.catches) bits.push(s.catches + ' ct');
         if (s.stumpings) bits.push(s.stumpings + ' st');
         if (s.runouts_direct || s.runouts_shared) bits.push((s.runouts_direct + s.runouts_shared) + ' ro');
-        return bits.join(' · ');
+        return bits.join(' Â· ');
       }
 
-      /** "Runs 41 · Boundary bonus 20 · …" — exactly how a total was made up, per the scoring table. */
+      /** "Runs 41 Â· Boundary bonus 20 Â· â€¦" â€” exactly how a total was made up, per the scoring table. */
       function breakdownLine(bd) {
         if (!bd) return '';
         var parts = [];
         for (var k in bd) if (Object.prototype.hasOwnProperty.call(bd, k)) parts.push(esc(k) + ' ' + (bd[k] > 0 ? '+' : '') + fmtPts(bd[k]));
-        return parts.length ? '<div class="y11-pbd">' + parts.join(' · ') + '</div>' : '';
+        return parts.length ? '<div class="y11-pbd">' + parts.join(' Â· ') + '</div>' : '';
       }
 
       function renderScoreboard(data) {
         var box = $('scoreboardBox');
         var head = '';
 
-        // What the SOURCE says, kept visibly distinct from whether the contests have been settled —
+        // What the SOURCE says, kept visibly distinct from whether the contests have been settled â€”
         // "the game is over" and "you have been paid" are different statements.
         if (data.source_status) {
           head += '<div class="y11-lb-banner">' + esc(data.source_status) + '</div>';
@@ -2400,7 +2401,7 @@
             + '</div>';
         }
 
-        // The player's own teams first — that is what they came to look at.
+        // The player's own teams first â€” that is what they came to look at.
         var mine = '';
         if (myTeamsCache.length) {
           mine = '<h4 class="y11-sub-head">Your teams</h4>'
@@ -2425,8 +2426,8 @@
             return '<div class="y11-player-row">'
               + '<div class="y11-player-main">'
               + '<div class="y11-player-name">' + esc(p.name) + '</div>'
-              + '<div class="y11-player-meta">' + esc(p.team_name) + ' · ' + esc(p.role)
-              + (statLine(p.stats) ? ' · ' + esc(statLine(p.stats)) : '') + '</div>'
+              + '<div class="y11-player-meta">' + esc(p.team_name) + ' Â· ' + esc(p.role)
+              + (statLine(p.stats) ? ' Â· ' + esc(statLine(p.stats)) : '') + '</div>'
               + breakdownLine(p.breakdown)
               + '</div>'
               + '<div class="y11-points-big">' + fmtPts(p.points) + '</div>'
@@ -2439,7 +2440,7 @@
 
       function loadScoreboard() {
         if (!squadCache) return Promise.resolve();
-        $('scoreboardBox').innerHTML = '<div class="y11-empty">Loading…</div>';
+        $('scoreboardBox').innerHTML = '<div class="y11-empty">Loadingâ€¦</div>';
         // Teams first so their totals are current, then the board.
         return loadMyTeams()
           .then(function () {
@@ -2456,7 +2457,7 @@
        * One team's breakdown, fetched only when asked for.
        *
        * Shows each player's base points, their multiplier and the result, because a total nobody can
-       * take apart is a total nobody can check — and the armband is exactly where a player will want to
+       * take apart is a total nobody can check â€” and the armband is exactly where a player will want to
        * see the arithmetic.
        */
       function toggleTeamBreakdown(teamId) {
@@ -2464,14 +2465,14 @@
         if (!box) return;
         if (!box.hidden) { box.hidden = true; return; }
         box.hidden = false;
-        box.innerHTML = '<div class="y11-empty">Loading…</div>';
+        box.innerHTML = '<div class="y11-empty">Loadingâ€¦</div>';
 
         apiGet('api/fantasy/teams/' + encodeURIComponent(teamId) + '/points').then(function (data) {
           box.innerHTML = data.players.map(function (p) {
             var tag = p.is_captain ? '<span class="y11-arm c">C</span>'
               : (p.is_vice_captain ? '<span class="y11-arm vc">VC</span>' : '');
             var maths = p.multiplier !== 1
-              ? fmtPts(p.base_points) + ' × ' + p.multiplier
+              ? fmtPts(p.base_points) + ' Ã— ' + p.multiplier
               : '';
             return '<div class="y11-bd-row">'
               + '<span class="y11-bd-name">' + esc(p.name) + tag + '</span>'
@@ -2500,17 +2501,17 @@
         // Provisional standings must not be mistaken for the final result. Saying which it is, plainly,
         // is the difference between a projection and a promise.
         var banner = data.provisional
-          ? '<div class="y11-lb-banner">Provisional — these standings update while the match is on, and'
+          ? '<div class="y11-lb-banner">Provisional â€” these standings update while the match is on, and'
           + ' prizes are only final once the contest is settled.</div>'
-          : '<div class="y11-lb-banner settled">Settled — these are the ranks and prizes that were'
+          : '<div class="y11-lb-banner settled">Settled â€” these are the ranks and prizes that were'
           + ' paid.</div>';
 
         var pool = data.pool || {};
         var meta = '<div class="y11-fixture-meta" style="margin-bottom:10px;">'
-          + esc(data.contest.title) + ' · prize pool ' + money(pool.prize_pool || 0)
-          + ' · ' + data.total_entries + ' of ' + data.contest.total_spots + ' spots'
+          + esc(data.contest.title) + ' Â· prize pool ' + money(pool.prize_pool || 0)
+          + ' Â· ' + data.total_entries + ' of ' + data.contest.total_spots + ' spots'
           + (data.contest.min_entries > 0 && !data.contest.meets_minimum
-            ? ' · <span style="color:var(--red);">needs ' + data.contest.min_entries
+            ? ' Â· <span style="color:var(--red);">needs ' + data.contest.min_entries
             + ' entries or fees are refunded</span>'
             : '')
           + '</div>';
@@ -2523,12 +2524,12 @@
         var rows = data.entries.map(function (e) {
           var isMe = me !== '' && String(e.username).toLowerCase() === me;
           return '<div class="y11-player-row y11-lb-click' + (isMe ? ' y11-me' : '') + '" data-entry-team="' + e.id + '" title="View this team">'
-            + '<span class="y11-lb-rank">' + (e.rank === null ? '—' : '#' + e.rank) + '</span>'
+            + '<span class="y11-lb-rank">' + (e.rank === null ? 'â€”' : '#' + e.rank) + '</span>'
             + '<div class="y11-player-main">'
             + '<div class="y11-player-name">' + esc(e.team_name) + (isMe ? ' (you)' : '') + '</div>'
             + '<div class="y11-player-meta">' + esc(e.username) + '</div>'
             + '</div>'
-            + '<span class="y11-lb-prize">' + (e.prize > 0 ? money(e.prize) : '—') + '</span>'
+            + '<span class="y11-lb-prize">' + (e.prize > 0 ? money(e.prize) : 'â€”') + '</span>'
             + '<span class="y11-points-big">' + fmtPts(e.points) + '</span>'
             + '</div>';
         }).join('');
@@ -2539,11 +2540,11 @@
       function openTeamView(entryId) {
         $('teamViewTitle').textContent = 'Team';
         $('teamViewMeta').textContent = '';
-        $('teamViewBody').innerHTML = '<div class="y11-empty">Loading…</div>';
+        $('teamViewBody').innerHTML = '<div class="y11-empty">Loadingâ€¦</div>';
         $('teamViewModal').classList.add('active');
         apiGet('api/fantasy/entries/' + encodeURIComponent(entryId) + '/team').then(function (d) {
-          $('teamViewTitle').textContent = d.team_name + ' · ' + d.username;
-          $('teamViewMeta').textContent = (d.rank ? 'Rank #' + d.rank + ' · ' : '') + fmtPts(d.total) + ' points';
+          $('teamViewTitle').textContent = d.team_name + ' Â· ' + d.username;
+          $('teamViewMeta').textContent = (d.rank ? 'Rank #' + d.rank + ' Â· ' : '') + fmtPts(d.total) + ' points';
           var order = { WK: 0, BAT: 1, ALL: 2, BOWL: 3 };
           var ps = d.players.slice().sort(function (a, b) { return (order[a.role] - order[b.role]) || (b.points - a.points); });
           $('teamViewBody').innerHTML = ps.map(function (p) {
@@ -2568,8 +2569,8 @@
         var list = myMatchesCache[myMatchesTab] || [];
         $('myMatchesList').innerHTML = list.length ? list.map(function (m) {
           var line = myMatchesTab === 'completed'
-            ? (m.status === 'CANCELLED' ? 'Cancelled — entry fees refunded' : (m.my_winnings > 0 ? 'You won ' + money(m.my_winnings) : 'No winnings'))
-            : (m.my_teams + ' team' + (m.my_teams === 1 ? '' : 's') + ' · ' + m.my_contests + ' contest' + (m.my_contests === 1 ? '' : 's'));
+            ? (m.status === 'CANCELLED' ? 'Cancelled â€” entry fees refunded' : (m.my_winnings > 0 ? 'You won ' + money(m.my_winnings) : 'No winnings'))
+            : (m.my_teams + ' team' + (m.my_teams === 1 ? '' : 's') + ' Â· ' + m.my_contests + ' contest' + (m.my_contests === 1 ? '' : 's'));
           return '<div class="y11-mm-card" data-mm-match="' + m.id + '">'
             + '<div class="t">' + esc(m.team_a_short || m.team_a) + ' vs ' + esc(m.team_b_short || m.team_b) + '</div>'
             + '<div class="s">' + esc(m.match_status_text || m.series_name || '') + '</div>'
@@ -2596,7 +2597,7 @@
             '<div class="y11-empty">Pick a contest to see its standings.</div>';
           return Promise.resolve();
         }
-        $('leaderboardBox').innerHTML = '<div class="y11-empty">Loading…</div>';
+        $('leaderboardBox').innerHTML = '<div class="y11-empty">Loadingâ€¦</div>';
         return apiGet('api/fantasy/contests/' + encodeURIComponent(contestId) + '/leaderboard?limit=200')
           .then(renderLeaderboard)
           .catch(function (err) {
@@ -2616,7 +2617,7 @@
         var rest = contestsCache.filter(function (c) { return !c.has_entered; });
         var opt = function (c) {
           return '<option value="' + c.id + '">' + esc(c.title)
-            + (c.has_entered ? ' — you are in this' : '')
+            + (c.has_entered ? ' â€” you are in this' : '')
             + ' (' + c.filled_spots + '/' + c.total_spots + ')</option>';
         };
         sel.innerHTML = mine.map(opt).join('') + rest.map(opt).join('');
@@ -2834,7 +2835,7 @@
         $('cjJoin').addEventListener('click', function () {
           if (!pendingConfirm) return;
           if (this.getAttribute('data-short')) { window.location.href = 'cashier.html'; return; }
-          var btn = this; btn.disabled = true; btn.textContent = 'Joining…';
+          var btn = this; btn.disabled = true; btn.textContent = 'Joiningâ€¦';
           var pc = pendingConfirm;
           postJoin(pc.contestId, pc.teamId).then(function () { closeConfirmJoin(); }).catch(function (err) {
             btn.disabled = false; btn.textContent = 'Join Contest';

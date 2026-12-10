@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tower Rush — bet1x</title>
+  <title>Tower Rush â€” bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
+  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -153,7 +154,7 @@
     .tr-scrim.show { opacity: 1; pointer-events: auto; }
 
     /* ---- side panel (desktop) ------------------------------------------------------------------ */
-    /* The rules / multipliers / fairness panel is not shown beside the game; the ⋯ button on the game opens
+    /* The rules / multipliers / fairness panel is not shown beside the game; the â‹¯ button on the game opens
        the same content in a popup (it is copied from here), so the markup stays. */
     .tr-side { display: none; }
     .tr-card { background: var(--surface); border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: 14px; padding: 14px 16px; }
@@ -272,7 +273,7 @@
           Tower <b>Rush</b>
         </div>
         <div class="tr-bar-r">
-          <span class="tr-chip-btn tr-bal"><span id="trBalance">—</span><i>₹</i></span>
+          <span class="tr-chip-btn tr-bal"><span id="trBalance">â€”</span><i>â‚¹</i></span>
           <button type="button" class="tr-chip-btn sq tr-hide-sm" id="trFullBtn" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         </div>
       </div>
@@ -284,14 +285,14 @@
         <div class="tr-results" id="trResults"><span class="lbl">Results</span></div>
         <div class="tr-pop" id="trPop"></div>
         <div class="tr-perfect" id="trPerfect">PERFECT!</div>
-        <div class="tr-win" id="trWin"><div class="t">Cashed out</div><div class="v" id="trWinV">₹0</div><div class="m" id="trWinM"></div></div>
+        <div class="tr-win" id="trWin"><div class="t">Cashed out</div><div class="v" id="trWinV">â‚¹0</div><div class="m" id="trWinM"></div></div>
       </div>
 
       <div class="tr-deck" id="trDeck">
         <div class="tr-row" id="trBetRow">
           <button type="button" class="tr-pill" id="trAllIn">ALL IN</button>
           <div class="tr-amount">
-            <button type="button" id="trMinus" aria-label="Decrease bet">−</button>
+            <button type="button" id="trMinus" aria-label="Decrease bet">âˆ’</button>
             <div class="val" id="trAmountBtn" role="button" tabindex="0" aria-label="Edit bet amount"><span id="trAmount">10</span><small>INR</small></div>
             <button type="button" id="trPlus" aria-label="Increase bet">+</button>
           </div>
@@ -323,7 +324,7 @@
         </div>
         <div class="tr-keys bot">
           <button type="button" class="tr-key" data-k="0">0</button><button type="button" class="tr-key" data-k=".">.</button>
-          <button type="button" class="tr-key" data-k="back" aria-label="Backspace">⌫</button><button type="button" class="tr-key ok" data-k="ok">OK</button>
+          <button type="button" class="tr-key" data-k="back" aria-label="Backspace">âŒ«</button><button type="button" class="tr-key ok" data-k="ok">OK</button>
         </div>
       </div>
     </div>
@@ -333,11 +334,11 @@
         <h3>How to play</h3>
         <ol>
           <li>Set your bet and press <b>BUILD</b>. The crane drops its swinging block onto your tower.</li>
-          <li>Every floor that lands shows a multiplier. Floors <b>multiply</b> together — some raise your total, some (below x1) lower it.</li>
-          <li>Press <b>CASHOUT</b> at any time to take your bet × the running total.</li>
+          <li>Every floor that lands shows a multiplier. Floors <b>multiply</b> together â€” some raise your total, some (below x1) lower it.</li>
+          <li>Press <b>CASHOUT</b> at any time to take your bet Ã— the running total.</li>
           <li>If a floor shows <b>x0</b> the tower falls and the bet is lost.</li>
         </ol>
-        <p style="margin:8px 0 0;">Shortcuts: <b>Space</b> build · <b>C</b> cash out</p>
+        <p style="margin:8px 0 0;">Shortcuts: <b>Space</b> build Â· <b>C</b> cash out</p>
       </div>
       <div class="tr-card">
         <h3>Floor multipliers</h3>
@@ -348,7 +349,7 @@
         <h3>Provably fair</h3>
         <p style="margin:0 0 8px;">Every floor is decided when you place the bet, from a secret server seed whose SHA-256 is shown before the
           first drop. The seed is revealed when the tower ends: floor <i>n</i> uses <code>HMAC-SHA256(seed, "floor:n")</code>
-          (first 13 hex digits ÷ 16¹³) — below the collapse chance is x0, otherwise it picks a multiplier by the weights above.</p>
+          (first 13 hex digits Ã· 16Â¹Â³) â€” below the collapse chance is x0, otherwise it picks a multiplier by the weights above.</p>
         <div class="tr-verify" id="trVerify">Finish a tower to verify it here.</div>
       </div>
     </aside>
@@ -359,7 +360,7 @@
 
   <div class="tr-modal" id="trModal" role="dialog" aria-modal="true" aria-labelledby="trModalTitle">
     <div class="tr-modal-card">
-      <button type="button" class="tr-modal-close" id="trModalClose" aria-label="Close">×</button>
+      <button type="button" class="tr-modal-close" id="trModalClose" aria-label="Close">Ã—</button>
       <h2 id="trModalTitle">Tower Rush</h2>
       <div id="trModalBody"></div>
     </div>
@@ -463,7 +464,7 @@
       const tb = $('trPay').querySelector('tbody');
       tb.innerHTML = config.factors.slice().sort((a, b) => b.factor - a.factor).map((r) =>
         `<tr><td><span class="x${r.factor === 0 ? ' zero' : r.factor < 1 ? ' dn' : ''}">${fmtX(r.factor)}</span></td><td>${(r.chance * 100).toFixed(2)}%</td></tr>`).join('');
-      $('trPayFoot').textContent = `RTP ${(config.rtp * 100).toFixed(1)}% per floor · bets ₹${fmtAmt(config.min_bet)}–₹${fmtAmt(config.max_bet)} · max win ₹${Number(config.max_win).toLocaleString('en-IN')}`;
+      $('trPayFoot').textContent = `RTP ${(config.rtp * 100).toFixed(1)}% per floor Â· bets â‚¹${fmtAmt(config.min_bet)}â€“â‚¹${fmtAmt(config.max_bet)} Â· max win â‚¹${Number(config.max_win).toLocaleString('en-IN')}`;
     }
 
     /** The big multiplier popping at the tower's top. */
@@ -489,7 +490,7 @@
 
     function showWin(value, mult) {
       $('trPop').classList.remove('go');
-      $('trWinV').textContent = '₹' + fmtBal(value);
+      $('trWinV').textContent = 'â‚¹' + fmtBal(value);
       $('trWinM').textContent = fmtX(mult) + ' total';
       $('trWin').classList.add('show');
       setTimeout(() => $('trWin').classList.remove('show'), 2200);
@@ -531,7 +532,7 @@
     // ---- play ----------------------------------------------------------------------------------
     async function build() {
       if (busy) return;
-      if (!config) { setMsg('Loading the game…'); load(false); return; }
+      if (!config) { setMsg('Loading the gameâ€¦'); load(false); return; }
       if (!signedIn) { if (window.openAuthModal) openAuthModal('login'); return; }
       const active = state && state.status === 'active';
       if (!active && balance !== null && bet > balance) { setMsg('Insufficient balance for this bet.', true); return; }
@@ -574,7 +575,7 @@
         lastRef = state.round_ref; lastFinished = Object.assign({}, state);
         await sleep(500);
         snd('cashout'); scene.burst(); showWin(state.payout, state.multiplier);
-        setMsg('Maximum win reached — cashed out automatically.');
+        setMsg('Maximum win reached â€” cashed out automatically.');
         await sleep(1200);
         await scene.clear();
         finishRound();
@@ -724,8 +725,8 @@
         if (Math.abs(f - r.factors[n - 1]) > 1e-9) allOk = false;
         out.push(fmtX(f));
       }
-      box.innerHTML = head + `Floors: ${out.join(' · ') || '—'}<br>` +
-        (hashOk && allOk ? '<span class="ok">✓ Verified — the seed matches its hash and every floor.</span>' : '<span class="bad">✗ Mismatch</span>');
+      box.innerHTML = head + `Floors: ${out.join(' Â· ') || 'â€”'}<br>` +
+        (hashOk && allOk ? '<span class="ok">âœ“ Verified â€” the seed matches its hash and every floor.</span>' : '<span class="bad">âœ— Mismatch</span>');
     }
 
     load(false);

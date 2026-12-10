@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coinflip — bet1x</title>
+  <title>Coinflip â€” bet1x</title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
   <link rel="stylesheet" href="assets/css/game-shell.css?v=20261014i">
   <link rel="stylesheet" href="assets/css/originals.css?v=20261110-amount-style">
@@ -36,8 +36,9 @@
     <div id="headerAuthArea"></div>
   </nav>
   <main class="og-wrap" id="og"></main>
-  <div class="footer">bet1x — play responsibly; 18+ only.</div>
+  <div class="footer">bet1x â€” play responsibly; 18+ only.</div>
 
+  <script src="assets/js/demo-api.js?v=20261210-demo"></script>
   <script src="assets/js/ui-common.js?v=20261109-performance"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
@@ -80,13 +81,13 @@
       stage: '<div class="cf-scene"><div class="cf-coin" id="cfCoin"><div class="cf-face h">H<small>HEADS</small></div><div class="cf-face t">T<small>TAILS</small></div></div></div>' +
         '<div class="cf-ladder" id="cfLadder"></div><div class="cf-flips" id="cfFlips"></div>',
       howto: (info) => 'Call <b>Heads</b> or <b>Tails</b> and flip. Every correct call doubles your multiplier (minus a small edge once): ' +
-        (info.ladder || []).slice(0, 4).map(Orig.fmtMult).join(' → ') + ' … up to <b>' + Orig.fmtMult((info.ladder || [0]).slice(-1)[0]) + '</b> for ten in a row. ' +
-        'After any win, <b>cash out</b> or flip again — a wrong call loses the stake.',
+        (info.ladder || []).slice(0, 4).map(Orig.fmtMult).join(' â†’ ') + ' â€¦ up to <b>' + Orig.fmtMult((info.ladder || [0]).slice(-1)[0]) + '</b> for ten in a row. ' +
+        'After any win, <b>cash out</b> or flip again â€” a wrong call loses the stake.',
       collect: () => ({ side }),
       noBanner: false,
       resultText: (r) => (r.result.flips || []).map((f) => f.side === 'heads' ? 'H' : 'T').join('') + ' <span style="color:var(--text-dim)">' + (r.result.ended || '') + '</span>',
       verifyFloats: 3,
-      verify: (f) => 'Flips: ' + f.slice(0, 3).map((x) => (x < 0.5 ? 'Heads' : 'Tails') + ' (' + x.toFixed(4) + ')').join(', ') + ' — under 0.5 is Heads.',
+      verify: (f) => 'Flips: ' + f.slice(0, 3).map((x) => (x < 0.5 ? 'Heads' : 'Tails') + ' (' + x.toFixed(4) + ')').join(', ') + ' â€” under 0.5 is Heads.',
       onMount: () => {
         document.querySelectorAll('#cfSide button').forEach((b) => { b.onclick = () => { setSide(b.dataset.s); Orig.sound('click'); }; });
         $('cfCash').onclick = () => Orig.action('cashout');
