@@ -1846,11 +1846,6 @@ function injectAuthModal() {
   modal.innerHTML = `
     <div class="auth-modal-card">
       <button class="auth-modal-close" onclick="closeAuthModal()">&times;</button>
-      <div class="auth-welcome">
-        <div class="auth-brand">Bet<span>1x</span></div>
-        <h2>Ready, player? Game on.</h2>
-        <p>One account. Your entire Bet1x experience.</p>
-      </div>
       <div class="auth-tabs" id="auth-tabs-bar">
         <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Log In</button>
         <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
