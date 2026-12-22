@@ -2970,6 +2970,28 @@ body.exchange-theme .footer {
 }
 .exchange-tabs-bar::-webkit-scrollbar { display: none; }
 
+#gameCategoryTabs .exchange-tab-btn {
+  flex: 0 0 auto;
+  flex-direction: row;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background-color: #192238;
+  border-color: #303b53;
+}
+#gameCategoryTabs .category-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+#gameCategoryTabs .exchange-tab-btn.active {
+  background: #a9233e;
+  border-color: #dc4561;
+}
+
 .exchange-tab-btn {
   background: transparent;
   border: 1px solid transparent;
@@ -2997,10 +3019,10 @@ body.exchange-theme .footer {
   box-shadow: 0 2px 10px rgba(200, 16, 46, 0.4);
 }
 
-/* 4-column compact grid on desktop, 2-column on mobile */
+/* Compact desktop cards, with fewer columns on smaller screens. */
 .game-cards-showcase {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 16px;
 }
@@ -3179,6 +3201,12 @@ body.exchange-theme .footer {
   font-family: var(--font-display);
 }
 
+@media (max-width: 1100px) {
+  .game-cards-showcase {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .game-cards-showcase {
     grid-template-columns: repeat(3, 1fr);
@@ -3192,7 +3220,8 @@ body.exchange-theme .footer {
     gap: 8px;
   }
   .game-cover-card {
-    min-height: 115px;
+    aspect-ratio: 8 / 5;
+    min-height: 96px;
     padding: 8px;
   }
   .game-cover-title {
@@ -3929,4 +3958,243 @@ body.exchange-theme .footer {
 @media (max-width: 430px) {
   body.exchange-theme .exchange-logo-box { font-size: 0 !important; gap: 0 !important; }   /* just the logo mark: room for the balance */
   body.exchange-theme .exchange-logo-box::before { width: 30px !important; height: 30px !important; }
+}
+
+/* Branded login and signup screen. Scoped away from account settings. */
+#bet1x-auth-modal {
+  padding: 20px;
+  background: radial-gradient(ellipse at 50% 25%, rgba(35, 207, 121, .08), transparent 52%), #0b0e1d;
+}
+#bet1x-auth-modal .auth-modal-card {
+  max-width: 440px;
+  padding: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(139, 159, 203, .19);
+  background: linear-gradient(155deg, #191f3d, #13172f 65%);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .04);
+  scrollbar-width: thin;
+  scrollbar-color: #374262 transparent;
+}
+#bet1x-auth-modal .auth-modal-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 32px;
+  right: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #23cf7999, transparent);
+  pointer-events: none;
+}
+#bet1x-auth-modal.active .auth-modal-card {
+  animation: auth-card-arrive .55s cubic-bezier(.2, .8, .2, 1) both, auth-card-glow 7s ease-in-out .55s infinite;
+}
+#bet1x-auth-modal .auth-form.active { animation: auth-content-arrive .3s ease-out both; }
+@keyframes auth-card-arrive {
+  from { opacity: 0; transform: translateY(16px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes auth-content-arrive {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes auth-card-glow {
+  0%, 100% { box-shadow: 0 28px 90px #0006, 0 0 32px #23cf7904, inset 0 1px 0 #ffffff0a; }
+  50% { box-shadow: 0 28px 90px #0006, 0 0 48px #23cf7910, inset 0 1px 0 #ffffff0a; }
+}
+#bet1x-auth-modal .auth-welcome { text-align: left; margin-bottom: 26px; padding-right: 12px; }
+#bet1x-auth-modal .auth-brand { color: #fff; font-size: 26px; font-weight: 800; letter-spacing: -1px; margin-bottom: 22px; }
+#bet1x-auth-modal .auth-brand span { color: var(--green); }
+#bet1x-auth-modal .auth-welcome h2 { margin: 0 0 9px; font-size: 23px; line-height: 1.3; letter-spacing: -.6px; color: #f4f7ff; }
+#bet1x-auth-modal .auth-welcome p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-dim); }
+#bet1x-auth-modal .auth-tabs { padding: 5px; gap: 5px; border: 1px solid var(--border); border-radius: 5px; background: #0c1126; margin-bottom: 25px; }
+#bet1x-auth-modal .auth-tab { border: 0; border-radius: 3px; padding: 11px; font-size: 14px; transition: background .2s, color .2s, box-shadow .2s; }
+#bet1x-auth-modal .auth-tab.active { background: #252e4c; color: #fff; box-shadow: 0 2px 8px #0003, inset 0 0 0 1px #ffffff0d; }
+#bet1x-auth-modal .auth-form-group { gap: 8px; margin-bottom: 18px; }
+#bet1x-auth-modal .auth-form-group label { font-size: 11px; letter-spacing: .08em; color: #a4b2d3; }
+#bet1x-auth-modal .auth-form-group input { min-height: 48px; margin: 0; padding: 12px 14px; border-radius: 4px; background: #0d1227; border-color: #2c3551; font-size: 14px; }
+#bet1x-auth-modal .auth-form-group input:focus { border-color: var(--green); box-shadow: 0 0 0 3px #23cf7918; }
+#bet1x-auth-modal .auth-modal-close { width: 30px; height: 30px; top: 20px; right: 20px; border-radius: 50%; background: #ffffff06; font-size: 22px; }
+#bet1x-auth-modal .auth-form button[type="submit"] { min-height: 48px; border-radius: 4px; font-size: 15px; font-weight: 750; box-shadow: 0 6px 20px #23cf791a; transition: transform .2s, box-shadow .2s; }
+#bet1x-auth-modal .auth-form button[type="submit"]:hover { transform: translateY(-1px); box-shadow: 0 8px 26px #23cf7930; }
+#bet1x-auth-modal .auth-form button[type="submit"]:active { transform: translateY(0); }
+#bet1x-auth-modal .auth-form a { text-underline-offset: 4px; }
+@media (max-width: 480px) {
+  #bet1x-auth-modal { padding: 12px; }
+  #bet1x-auth-modal .auth-modal-card { padding: 25px 21px; border-radius: 8px; max-height: 94dvh; }
+  #bet1x-auth-modal .auth-welcome h2 { font-size: 21px; }
+  #bet1x-auth-modal .auth-form-group input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bet1x-auth-modal.active .auth-modal-card,
+  #bet1x-auth-modal .auth-form.active { animation: none; }
+  #bet1x-auth-modal .auth-form button[type="submit"] { transition: none; transform: none; }
+}
+
+/* Continuous ambient motion behind the authentication form. */
+#bet1x-auth-modal { isolation: isolate; overflow: hidden; }
+#bet1x-auth-modal::before,
+#bet1x-auth-modal::after {
+  content: '';
+  position: absolute;
+  inset: -35%;
+  pointer-events: none;
+  z-index: -1;
+}
+#bet1x-auth-modal::before {
+  background: radial-gradient(ellipse at 32% 38%, #23cf7921, transparent 35%), radial-gradient(ellipse at 68% 62%, #647dff19, transparent 36%);
+  filter: blur(45px);
+  animation: auth-aurora-drift 18s ease-in-out infinite alternate;
+}
+#bet1x-auth-modal::after {
+  background-image: radial-gradient(circle, #8fe8b878 1px, transparent 2px), radial-gradient(circle, #a6b6ef40 1px, transparent 2px);
+  background-size: 147px 191px, 239px 277px;
+  background-position: 0 0, 74px 83px;
+  opacity: .28;
+  animation: auth-starlight-drift 38s linear infinite;
+  mask-image: radial-gradient(ellipse at center, transparent 15%, #000 80%);
+}
+#bet1x-auth-modal .auth-modal-card {
+  background: linear-gradient(155deg, #191f3df5, #13172ff8 65%) padding-box,
+              linear-gradient(110deg, #889fc63d, #23cf7990, #7182c540, #889fc63d) border-box;
+  background-size: 100% 100%, 300% 300%;
+  border-color: transparent;
+}
+#bet1x-auth-modal.active .auth-modal-card {
+  animation: auth-card-arrive .55s cubic-bezier(.2,.8,.2,1) both,
+             auth-card-glow 7s ease-in-out .55s infinite,
+             auth-border-flow 9s ease-in-out infinite;
+}
+#bet1x-auth-modal .auth-modal-card::before {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, transparent 25%, #83f4b9 50%, transparent 75%, transparent 100%);
+  background-size: 200% 100%;
+  animation: auth-accent-travel 5s ease-in-out infinite;
+}
+#bet1x-auth-modal .auth-brand span {
+  display: inline-block;
+  animation: auth-brand-light 5s ease-in-out infinite;
+}
+@keyframes auth-aurora-drift {
+  0% { transform: translate(-7%, -4%) rotate(-12deg) scale(1); }
+  50% { transform: translate(6%, 3%) rotate(8deg) scale(1.12); }
+  100% { transform: translate(-2%, 7%) rotate(20deg) scale(1.05); }
+}
+@keyframes auth-starlight-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-191px); }
+}
+@keyframes auth-border-flow {
+  0%, 100% { background-position: 0 0, 0% 50%; }
+  50% { background-position: 0 0, 100% 50%; }
+}
+@keyframes auth-accent-travel {
+  0%, 100% { background-position: 150% 0; opacity: .4; }
+  50% { background-position: -50% 0; opacity: 1; }
+}
+@keyframes auth-brand-light {
+  0%, 100% { text-shadow: 0 0 0 transparent; }
+  50% { text-shadow: 0 0 22px #23cf7970; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bet1x-auth-modal::before, #bet1x-auth-modal::after,
+  #bet1x-auth-modal.active .auth-modal-card,
+  #bet1x-auth-modal .auth-modal-card::before,
+  #bet1x-auth-modal .auth-brand span { animation: none; }
+}
+
+/* Restrained perimeter light: the form stays still while a short border highlight travels. */
+@property --auth-border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+#bet1x-auth-modal {
+  background: radial-gradient(ellipse at 50% 40%, #151b30 0%, #0b0e1d 65%);
+}
+#bet1x-auth-modal::before,
+#bet1x-auth-modal::after { content: none; animation: none; }
+#bet1x-auth-modal .auth-modal-card {
+  border: 1px solid transparent;
+  background: linear-gradient(#151a32, #12172c) padding-box,
+    conic-gradient(from var(--auth-border-angle), #30384e 0deg, #30384e 285deg, #23cf7940 315deg, #68efaa 340deg, #30384e 360deg) border-box;
+  box-shadow: 0 24px 70px #0005;
+}
+#bet1x-auth-modal.active .auth-modal-card {
+  animation: auth-card-arrive .45s ease-out both, auth-perimeter-orbit 7s linear infinite;
+}
+#bet1x-auth-modal .auth-modal-card::before { content: none; animation: none; }
+#bet1x-auth-modal .auth-brand span { animation: none; text-shadow: none; }
+@keyframes auth-perimeter-orbit {
+  from { --auth-border-angle: 0deg; }
+  to { --auth-border-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bet1x-auth-modal.active .auth-modal-card { animation: none; }
+}
+
+/* A single soft green glow moves behind the stationary form. */
+#bet1x-auth-modal::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 38% 42%, #23cf7928 0%, #23cf7910 23%, transparent 49%);
+  filter: blur(55px);
+  animation: auth-green-drift 12s ease-in-out infinite alternate;
+}
+@keyframes auth-green-drift {
+  0% { transform: translate(-9%, -6%) scale(.95); opacity: .6; }
+  50% { transform: translate(8%, 2%) scale(1.12); opacity: .95; }
+  100% { transform: translate(-2%, 10%) scale(1.02); opacity: .7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bet1x-auth-modal::before { animation: none; }
+}
+
+/* Broader ambient travel without moving the form itself. */
+#bet1x-auth-modal::before {
+  background: radial-gradient(ellipse at 50% 50%, #23cf7930 0%, #23cf7912 22%, transparent 46%);
+  animation-duration: 10s;
+}
+@keyframes auth-green-drift {
+  0% { transform: translate(-24%, -16%) scale(.9); opacity: .65; }
+  33% { transform: translate(23%, -8%) scale(1.15); opacity: 1; }
+  66% { transform: translate(17%, 20%) scale(1.05); opacity: .85; }
+  100% { transform: translate(-22%, 15%) scale(1.2); opacity: .7; }
+}
+#gameCategoryTabs .category-icon { width: 22px; height: 22px; }
+@media (prefers-reduced-motion: reduce) {
+  #bet1x-auth-modal::before { animation: none; }
+}
+
+/* Vivid category accents with the compact navigation proportions preserved. */
+#gameCategoryTabs { background: linear-gradient(110deg, #1d2548, #17223a); padding: 8px 10px; gap: 8px; }
+#gameCategoryTabs .exchange-tab-btn {
+  --category-rgb: 120, 165, 255;
+  color: #e9efff;
+  background: linear-gradient(135deg, rgba(var(--category-rgb), .2), rgba(var(--category-rgb), .07));
+  border-color: rgba(var(--category-rgb), .32);
+  box-shadow: inset 0 1px 0 #ffffff0c;
+}
+#gameCategoryTabs [data-filter="crash"] { --category-rgb: 255, 190, 66; }
+#gameCategoryTabs [data-filter="originals"] { --category-rgb: 178, 123, 255; }
+#gameCategoryTabs [data-filter="cards"] { --category-rgb: 255, 110, 157; }
+#gameCategoryTabs [data-filter="cricket"] { --category-rgb: 67, 229, 177; }
+#gameCategoryTabs [data-filter="color"] { --category-rgb: 75, 207, 255; }
+#gameCategoryTabs .category-icon {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 2px 5px rgba(var(--category-rgb), .35));
+}
+#gameCategoryTabs .exchange-tab-btn:hover {
+  color: #fff;
+  border-color: rgba(var(--category-rgb), .7);
+  background: linear-gradient(135deg, rgba(var(--category-rgb), .3), rgba(var(--category-rgb), .12));
+}
+#gameCategoryTabs .exchange-tab-btn.active {
+  color: #fff;
+  background: linear-gradient(125deg, #d52b53, #f34c65);
+  border-color: #ff829c;
+  box-shadow: 0 3px 12px #f1376033, inset 0 1px 0 #ffffff26;
 }
