@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>bet1x — Log In / Sign Up</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261109-performance">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222-auth">
 </head>
 <body class="exchange-theme">
 
@@ -22,7 +22,7 @@
   </div>
 
   <script src="assets/js/demo-api.js?v=20261210-demo2"></script>
-  <script src="assets/js/ui-common.js?v=20261109-performance"></script>
+  <script src="assets/js/ui-common.js?v=20261222-auth"></script>
   <script src="assets/js/password-eye.js?v=20261104b"></script>
   <script src="assets/js/sound-fx.js"></script>
   <script>
@@ -38,12 +38,13 @@
 
       // Already signed in (returned to this URL, or logged in from another tab): go straight
       // to the lobby rather than painting a login form that is about to be redirected away.
-      if (localStorage.getItem('bet1x_current_user')) {
+      const params = new URLSearchParams(window.location.search);
+      const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && params.get('preview') === '1';
+      if (!localPreview && localStorage.getItem('bet1x_current_user')) {
         window.location.replace('index.html');
         return;
       }
 
-      const params = new URLSearchParams(window.location.search);
       const initialTab = params.get('tab') === 'signup' ? 'signup' : 'login';
       openAuthModal(initialTab);
 
@@ -53,6 +54,7 @@
       const closeBtn = document.querySelector('.auth-modal-close');
       if (closeBtn) closeBtn.onclick = () => { window.location.href = 'index.html'; };
 
+      if (localPreview) return;
       const redirectOnceLoggedIn = setInterval(() => {
         if (localStorage.getItem('bet1x_current_user')) {
           clearInterval(redirectOnceLoggedIn);
