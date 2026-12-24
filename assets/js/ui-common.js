@@ -34,7 +34,7 @@ window.BET1X_TOKEN_KEY = window.BET1X_ADMIN_CONSOLE ? 'bet1x_admin_token' : 'bet
  * lands on a different page than the one that opens the auth modal.
  *
  * A fresh referral click also redirects straight to the dedicated signup page (auth.html) with the
- * code already filled in, rather than leaving the visitor to find the Sign Up button themselves.
+ * code already filled in, rather than leaving the visitor to find the Register button themselves.
  * Guarded to fire only once, for a genuine new click (the ?ref= param present on THIS page load,
  * not merely carried over in sessionStorage from an earlier one), and never for a browser that
  * already has someone signed in or for the operator console — an existing player or an admin
@@ -496,7 +496,7 @@ function updateAuthHeaderUI() {
     authArea.innerHTML = `
       <div class="header-guest-wrap" style="display:flex; align-items:center; gap:8px;">
         <a href="${prefix}auth.html?tab=login" class="btn btn-ghost header-login-btn" style="padding:6px 14px; font-size:13px; font-weight:700; border:1px solid var(--border); border-radius:4px; color:var(--text); background:var(--surface-2); cursor:pointer; transition:all 0.2s; text-decoration:none; display:inline-flex; align-items:center;">Log In</a>
-        <a href="${prefix}auth.html?tab=signup" class="btn btn-primary header-signup-btn" style="padding:6px 14px; font-size:13px; font-weight:800; background:var(--red); color:#ffffff; border:none; border-radius:4px; cursor:pointer; box-shadow:0 0 12px var(--red-soft); transition:all 0.2s; text-decoration:none; display:inline-flex; align-items:center;">Sign Up</a>
+        <a href="${prefix}auth.html?tab=signup" class="btn btn-primary header-signup-btn" style="padding:6px 14px; font-size:13px; font-weight:800; background:var(--red); color:#ffffff; border:none; border-radius:4px; cursor:pointer; box-shadow:0 0 12px var(--red-soft); transition:all 0.2s; text-decoration:none; display:inline-flex; align-items:center;">Register</a>
       </div>
     `;
   }
@@ -1847,30 +1847,32 @@ function injectAuthModal() {
     <div class="auth-modal-card">
       <button class="auth-modal-close" onclick="closeAuthModal()">&times;</button>
       <div class="auth-welcome">
-        <div class="auth-brand">Bet<span>1x</span></div>
-        <h2>Ready, player? Game on.</h2>
-        <p>One account. Your entire Bet1x experience.</p>
+        <div class="auth-brand exchange-logo-box">Bet1x</div>
+        <h2>Welcome Back!</h2>
+        <p>Log in to your account</p>
       </div>
       <div class="auth-tabs" id="auth-tabs-bar">
         <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Log In</button>
-        <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+        <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Register</button>
       </div>
 
       <!-- Login Form -->
       <form id="form-login" class="auth-form active" onsubmit="handleAuthSubmit(event, 'login')">
         <div class="auth-form-group">
           <label for="login-username">Username</label>
-          <input type="text" id="login-username" placeholder="Enter username" required autocomplete="username">
+          <input type="text" id="login-username" placeholder="Username" required autocomplete="username">
         </div>
         <div class="auth-form-group">
           <label for="login-password">Password</label>
-          <input type="password" id="login-password" placeholder="Enter password" required autocomplete="current-password">
+          <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
         </div>
         <div id="login-error" class="auth-error-msg">Incorrect username or password.</div>
-        <div style="text-align:right; margin-top:6px;">
+        <div class="login-options"><label><input id="remember-login" type="checkbox"> Remember Me</label>
           <a href="#" id="show-forgot-password" style="font-size:12.5px; color:var(--text-dim);">Forgot password?</a>
         </div>
-        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px; color: #000; font-weight:700;">Sign In</button>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px; color: #000; font-weight:700;"><span aria-hidden="true">&#128081;</span> Login &rsaquo;</button>
+        <div class="login-divider">OR</div>
+        <button type="button" class="login-register" onclick="switchAuthTab('signup')">Register Now</button>
       </form>
       
       <!-- Signup Form -->
@@ -1934,7 +1936,7 @@ function injectAuthModal() {
         </div>
 
         <div id="signup-error" class="auth-error-msg">Passwords do not match.</div>
-        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px; color: #000; font-weight:700;">Create Account</button>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px; color: #000; font-weight:700;">Register</button>
       </form>
 
       <!-- Forgot Password — not part of the tab bar; reached via the link under the login form
@@ -1978,6 +1980,19 @@ function injectAuthModal() {
     </div>
   `;
   document.body.appendChild(modal);
+  const usernameInput = modal.querySelector('#login-username');
+  const rememberLogin = modal.querySelector('#remember-login');
+  const rememberedUsername = localStorage.getItem('bet1x_remembered_username');
+  if (rememberedUsername) {
+    usernameInput.value = rememberedUsername;
+    rememberLogin.checked = true;
+  }
+  rememberLogin.onchange = () => {
+    if (!rememberLogin.checked) localStorage.removeItem('bet1x_remembered_username');
+  };
+  usernameInput.form.addEventListener('submit', () => {
+    if (rememberLogin.checked) localStorage.setItem('bet1x_remembered_username', usernameInput.value.trim());
+  });
 
   // The modal is injected once per page, so this is also the right place to hook up the phone and
   // email fields and ask the backend whether email verification should be shown.
@@ -2053,7 +2068,7 @@ function updateNavbarAuth() {
           authButtons.className = 'nav-auth-buttons';
           authButtons.innerHTML = `
             <button class="btn btn-ghost" style="padding: 6px 12px; font-size: 13px;" onclick="openAuthModal('login')">Log In</button>
-            <button class="btn btn-primary" style="padding: 6px 12px; font-size: 13px; color: #000; font-weight:700;" onclick="openAuthModal('signup')">Sign Up</button>
+            <button class="btn btn-primary" style="padding: 6px 12px; font-size: 13px; color: #000; font-weight:700;" onclick="openAuthModal('signup')">Register</button>
           `;
           navLinks.appendChild(authButtons);
         }
@@ -2067,7 +2082,7 @@ function updateNavbarAuth() {
           topbarAuth = document.createElement('button');
           topbarAuth.className = 'btn btn-primary topbar-auth';
           topbarAuth.style.cssText = 'padding: 6px 12px; font-size: 13px; color: #000; font-weight:700;';
-          topbarAuth.textContent = 'Log In / Sign Up';
+          topbarAuth.textContent = 'Log In / Register';
           topbarAuth.onclick = () => openAuthModal('login');
           topbar.appendChild(topbarAuth);
         }
@@ -2143,7 +2158,7 @@ document.addEventListener('click', (e) => {
   if (isBetBtn && !getCurrentUser()) {
     e.preventDefault();
     e.stopPropagation();
-    showToast('Please log in or sign up to play and place wagers!', 'info');
+    showToast('Please log in or register to play and place wagers!', 'info');
     openAuthModal('login');
   }
 }, true);
@@ -2893,7 +2908,7 @@ window.shareReferralLink = function () {
   // automatically on signup, so there is nothing left for the friend to copy/paste by hand.
   // Pass text only, not a separate url — several share targets append `url` after `text`
   // themselves, which with both set doubled the link up with no space between the two copies.
-  const text = 'Join bet1x! Sign up using my link: ' + link;
+  const text = 'Join bet1x! Register using my link: ' + link;
   if (navigator.share) {
     navigator.share({ title: 'bet1x', text: text }).catch(() => {});
   } else if (navigator.clipboard) {
