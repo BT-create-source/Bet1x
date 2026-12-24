@@ -1847,7 +1847,7 @@ function injectAuthModal() {
     <div class="auth-modal-card">
       <button class="auth-modal-close" onclick="closeAuthModal()">&times;</button>
       <div class="auth-welcome">
-        <div class="auth-brand exchange-logo-box">Bet1x</div>
+        <div class="auth-brand exchange-logo-box"><b class="login-wordmark">BET<i>1X</i></b></div>
         <h2>Welcome Back!</h2>
         <p>Log in to your account</p>
       </div>
@@ -1870,9 +1870,10 @@ function injectAuthModal() {
         <div class="login-options"><label><input id="remember-login" type="checkbox"> Remember Me</label>
           <a href="#" id="show-forgot-password" style="font-size:12.5px; color:var(--text-dim);">Forgot password?</a>
         </div>
-        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px; color: #000; font-weight:700;"><span aria-hidden="true">&#128081;</span> Login &rsaquo;</button>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px; color: #000; font-weight:700;"><svg class="login-edge-crown" aria-hidden="true" viewBox="0 0 28 20"><path fill="#fff0a2" stroke="#573006" stroke-width="1.9" stroke-linejoin="round" d="m2 5 6 4 5-8 5 8 8-5-4 12H6z M6 17h16v2H6z"/></svg>Login &rsaquo;</button>
         <div class="login-divider">OR</div>
         <button type="button" class="login-register" onclick="switchAuthTab('signup')">Register Now</button>
+        <p class="login-security"><span aria-hidden="true">&#10003;</span> Your data is safe and 100% secure.</p>
       </form>
       
       <!-- Signup Form -->

@@ -4219,3 +4219,29 @@ body.exchange-theme .footer {
 #form-login .login-divider::before, #form-login .login-divider::after { content:""; flex:1; height:1px; background:#515361; }
 #form-login .login-register { width:100%; border:2px solid #47d986; border-radius:999px; min-height:48px; background:transparent; color:white; cursor:pointer; font:italic 600 17px system-ui; }
 #bet1x-auth-modal:not(:has(#form-login.active)) .auth-welcome h2, #bet1x-auth-modal:not(:has(#form-login.active)) .auth-welcome p { display:none; }
+
+#bet1x-auth-modal .auth-modal-card:has(#form-login.active) {
+  max-height: none;
+  overflow: visible;
+  padding: clamp(12px, 2.8dvh, 26px) clamp(18px, 5vw, 32px);
+}
+#bet1x-auth-modal .auth-brand .login-wordmark {
+  display: inline-block; font: 1000 clamp(34px, 7dvh, 54px)/1 "Arial Black", Arial, sans-serif;
+  letter-spacing: -.07em; transform: skew(-13deg); color: #f7f7fb;
+}
+.login-wordmark i { color: #ffc230; font-style: normal; }
+#bet1x-auth-modal .auth-welcome { margin-bottom: clamp(8px, 2dvh, 18px); }
+#bet1x-auth-modal .auth-brand.exchange-logo-box { margin-bottom: clamp(5px, 1.3dvh, 12px); }
+#bet1x-auth-modal #form-login .auth-form-group { margin-bottom: clamp(8px, 1.6dvh, 14px); }
+#bet1x-auth-modal #form-login button[type="submit"] { position: relative; overflow: visible; }
+.login-edge-crown { position: absolute; width: 38px; left: 0; top: 0; transform-origin: bottom center; transform: translateY(-85%) rotate(-15deg); overflow: visible; pointer-events: none; }
+.login-security { margin:12px 0 0; text-align:center; font-size:12px; color:#c6cad6; }
+.login-security span { display:inline-grid; place-items:center; width:17px; height:19px; margin-right:4px; background:#40dd91; color:#092317; clip-path:polygon(50% 0,95% 18%,87% 67%,70% 88%,50% 100%,30% 88%,13% 67%,5% 18%); }
+@media(max-height:600px) {
+  #bet1x-auth-modal #form-login .auth-form-group input { min-height:38px; padding-block:8px; }
+  #bet1x-auth-modal #form-login button[type="submit"], #form-login .login-register { min-height:36px; padding-block:5px; }
+  #form-login .login-divider { margin:6px 0; }
+}
+@media(max-height:440px) and (min-width:520px) {
+  #bet1x-auth-modal .auth-modal-card:has(#form-login.active) { display:grid; grid-template-columns: 1fr 1.65fr; align-items:center; gap:20px; max-width:640px; }
+}
